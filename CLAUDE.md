@@ -13,6 +13,8 @@ Diseño técnico aprobado, que se debe seguir al construir:
 - [docs/02-arquitectura.md](docs/02-arquitectura.md): pila tecnológica (AD-01 a AD-16), capas, estructura de archivos, servicios, componentes y orden de construcción por olas.
 - [docs/03-modelo-de-datos.md](docs/03-modelo-de-datos.md): estructura JSON exacta, campos de control, invariantes INV-01 a INV-17 y composición de la semilla.
 
+- [docs/04-plan-de-implementacion.md](docs/04-plan-de-implementacion.md): plan de construcción en 20 iteraciones (IMP-01 a IMP-20), una funcionalidad por vez, y fases de pruebas, auditoría, documentación y despliegue en GitHub Pages. Seguir su plantilla y su definición de terminado.
+
 Si el código y estos documentos discrepan, o hay que cambiar una decisión, actualizar primero el documento y avisar al usuario.
 
 ## Convenciones del repositorio
