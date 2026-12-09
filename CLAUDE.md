@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 El repositorio aún no tiene código ni `package.json`: solo documentación y el archivo de datos `barrios_cochabamba.json` (raíz; se moverá a `data/source/`). No hay comandos de build, lint o test definidos; agregarlos aquí cuando se cree el proyecto Vite.
 
-La fuente de verdad del alcance es [docs/01-vision-y-alcance.md](docs/01-vision-y-alcance.md), actualizado con las decisiones del levantamiento. Los requerimientos se están generando en [docs/requirements/](docs/requirements/00-business-overview.md) (archivos 00 a 15). El registro de decisiones vigentes (D-01 a D-41) está en `docs/requirements/13-open-questions.md`. Leer ambos antes de proponer funcionalidades.
+La fuente de verdad del alcance es [docs/01-vision-y-alcance.md](docs/01-vision-y-alcance.md), actualizado con las decisiones del levantamiento. Los requerimientos se están generando en [docs/requirements/](docs/requirements/00-business-overview.md) (archivos 00 a 15). El registro de decisiones vigentes (D-01 a D-41) está en `docs/requirements/13-open-questions.md`. Leer ambos antes de proponer funcionalidades. La identidad visual (paleta Acid Lime / Plum / Chalk / Black, estilo Cover Flow, navegación, wireframes y componentes) está en [docs/04-prototipado-visual.md](docs/04-prototipado-visual.md).
 
 Diseño técnico aprobado, que se debe seguir al construir:
 
