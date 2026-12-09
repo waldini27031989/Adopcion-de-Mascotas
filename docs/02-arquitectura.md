@@ -124,13 +124,15 @@ Las pruebas unitarias viven junto al archivo que prueban (`*.test.ts`). `e2e/` c
 
 ### 5.1 Claves
 
+La forma exacta de cada clave está en [03-modelo-de-datos](03-modelo-de-datos.md).
+
 | Almacén | Clave | Contenido | Compartido |
 |---|---|---|---|
 | LocalStorage | `adopt.db` | `{ schemaVersion, rev, users, pets, requests, favorites }` | Sí |
-| LocalStorage | `adopt.photos` | Fotos de las mascotas, indexadas por identificador | Sí |
-| SessionStorage | `adopt.session` | Identificador del usuario activo de esta pestaña | No |
-| SessionStorage | `adopt.passed` | Mascotas «pasadas» en esta pestaña (RN-017) | No |
-| SessionStorage | `adopt.filters` | Filtros activos de esta pestaña (RF-012) | No |
+| LocalStorage | `adopt.photos` | `{ schemaVersion, photos }`: arreglo de fotos, cada una con `petId` | Sí |
+| SessionStorage | `adopt.session` | `{ userId }`: usuario activo de esta pestaña | No |
+| SessionStorage | `adopt.passed` | Arreglo de `id` de mascotas «pasadas» en esta pestaña (RN-017) | No |
+| SessionStorage | `adopt.filters` | `{ species, lifeStage, zoneId }` de esta pestaña (RF-012) | No |
 
 Las zonas no se guardan: son un catálogo de referencia empaquetado con la aplicación (ENT-04, D-41).
 
@@ -167,7 +169,7 @@ Expone, por colección: `get`, `getById`, `create`, `update`, `delete`, `subscri
 |---|---|
 | `create` | Asigna `id` único, `version = 1`, fechas y `updatedBy`. |
 | `update(id, cambios, versionEsperada)` | Falla con conflicto si la versión actual no coincide (RN-018). Si coincide, incrementa `version` y actualiza `updatedAt` y `updatedBy`. |
-| `delete` | Existe en la capa, pero **ningún servicio la ofrece al usuario** (RN-013). Solo la usa `reset`. |
+| `delete` | Ningún servicio elimina mascotas (RN-013). Solo la usan `favoriteService`, al quitar un favorito (RF-013), y `reset`. |
 | `subscribe` | Avisa de cambios propios y ajenos con la misma firma (sección 6.4). |
 | `reset` | Reemplaza todo por los datos iniciales en una sola escritura (RF-022, RNF-035). |
 

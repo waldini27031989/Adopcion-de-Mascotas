@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "react-expert": {
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github",
+      "skillPath": "plugin/skills/react-expert/SKILL.md",
+      "computedHash": "240eda0ec5577448aa91322bb83bb665947f5c6a27e436af495d762de87bfc27"
+    }
+  }
+}
