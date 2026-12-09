@@ -99,7 +99,7 @@
 | Datos obligatorios | Nombre; especie (perro o gato); etapa de vida (cachorro, joven, adulto, senior); sexo (macho o hembra); descripción breve (máx. 500 caracteres, por validar); al menos una fotografía; zona de Cochabamba; contacto del responsable (nombre y teléfono o correo). |
 | Datos opcionales | Tamaño (pequeño, mediano, grande); vacunación, esterilización, convivencia con niños y con otras mascotas (sí, no o no sabe). |
 | Flujo principal | 1) El responsable abre el formulario. 2) Completa los datos; el contacto se propone con los datos de su perfil y puede ajustarlo (D-26). 3) Confirma. 4) La mascota se crea como **disponible**, con el usuario como responsable. |
-| Excepciones | Campo obligatorio vacío o inválido; foto de formato no admitido o demasiado pesada (PA-03); espacio de almacenamiento agotado. |
+| Excepciones | Campo obligatorio vacío o inválido; foto de formato no admitido o demasiado pesada (D-40); espacio de almacenamiento agotado. |
 | Postcondiciones | Mascota visible de inmediato en las vistas públicas de las demás sesiones, sin revisión previa. |
 | Reglas | RN-001, RN-012, RN-014, RN-015, RN-021 |
 | Criterios de aceptación | Dado el formulario completo, cuando confirmo, entonces la mascota aparece en «Mis mascotas» como disponible y en el catálogo de otra sesión sin recargar. Dado que falta la foto, cuando confirmo, entonces se indica que se necesita al menos una. |

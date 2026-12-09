@@ -49,7 +49,7 @@ Estas decisiones llegaron con la solicitud de simulación multiusuario. No son r
 
 | ID | Riesgo | Prob. | Impacto | Mitigación |
 |---|---|---|---|---|
-| RIE-01 | Fotos sin límite de cantidad (D-06) pueden agotar la capacidad del navegador y hacer fallar la publicación. | Alta | Alto | Definir tamaño máximo o compresión (PA-03); avisar antes de agotar el espacio (RNF-013, RNF-033, CA-019). |
+| RIE-01 | Fotos sin límite de cantidad (D-06) pueden agotar la capacidad del navegador y hacer fallar la publicación. | Alta | Alto | Reducción y recompresión al subir (D-40); avisar antes de agotar el espacio (RNF-013, RNF-033, CA-019). |
 | RIE-02 | Sin contraseña, cualquiera puede entrar como cualquier usuario de ejemplo. | Segura | Medio | Aceptado como limitación de la demostración (D-37); declararlo en la documentación y en la presentación. |
 | RIE-03 | Los datos viven en el navegador: quien use ese navegador podría ver o modificar datos, incluido el contacto de los responsables, fuera de la interfaz. La protección del contacto (RN-006) es de interfaz, no de seguridad. | Segura | Medio | Aceptado para una demostración sin datos reales (D-37, SUP-03); no usarla con datos personales reales. |
 | RIE-04 | El almacenamiento del navegador no ofrece transacciones ni bloqueos entre pestañas: dos escrituras casi simultáneas pueden dejar un estado intermedio. | Media | Medio | Control de versión (RF-023); operaciones multi-registro atómicas (RNF-029). |

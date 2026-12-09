@@ -62,5 +62,3 @@ Lectura: la función de la fila necesita las de la columna «Depende de».
 | Dependencia | Responsable | Impacto |
 |---|---|---|
 | Rúbrica de evaluación (PA-02) | Docente o jurado | Puede añadir criterios de aceptación. |
-| Lista final de zonas (PA-01) | Cliente | Define filtros y puntos del mapa. |
-| Formato y tamaño de fotos (PA-03) | Cliente | Define RNF-013 y el aviso de espacio. |

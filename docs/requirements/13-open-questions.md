@@ -11,9 +11,9 @@ Este documento es la fuente de verdad de las decisiones. Si otro documento contr
 
 | Concepto | Resultado |
 |---|---|
-| Decisiones confirmadas vigentes | 36 (D-01 a D-38, salvo D-02 y D-11 reemplazadas) |
+| Decisiones confirmadas vigentes | 39 (D-01 a D-41, salvo D-02 y D-11 reemplazadas) |
 | Decisiones reemplazadas | 2 (D-02, D-11) |
-| Preguntas abiertas | 8 (PA-01, PA-02, PA-03, PA-04, PA-06, PA-11, PA-12, PA-13) |
+| Preguntas abiertas | 5 (PA-02, PA-04, PA-06, PA-11, PA-12) |
 | Preguntas bloqueantes para empezar a construir | Ninguna |
 
 ## 2. Decisiones confirmadas
@@ -58,6 +58,9 @@ Este documento es la fuente de verdad de las decisiones. Si otro documento contr
 | D-36 | Datos de ejemplo: unos 4 usuarios y 12 mascotas, con 2 no disponibles y algunas solicitudes y favoritos. | RF-021, [10](10-conceptual-data-model.md) |
 | D-37 | Se aceptan como limitaciones de la demostración: la identidad sin contraseña (RIE-02) y los datos locales visibles (RIE-03). | [12](12-assumptions-and-constraints.md) |
 | D-38 | La documentación se genera en `docs/requirements/` por tandas, y se actualizan la visión de alcance y CLAUDE.md. | [02](02-scope.md) |
+| D-39 | La entrega incluye las funciones Must y Should (exploración tipo "swipe", mapa, favoritos y restaurar datos). | Cliente (resuelve PA-13) |
+| D-40 | Fotos: JPEG, PNG o WebP; hasta 5 MB por archivo original; al subirlas se reducen a un lado mayor de 1280 px y se recomprimen para ocupar poco espacio. Sin límite de cantidad (D-06), pero se avisa al acercarse al límite del navegador y se rechaza la publicación con un mensaje claro si no hay espacio. | Analista, delegado por el cliente (resuelve PA-03) |
+| D-41 | Las zonas son los barrios del archivo `barrios_cochabamba.json` (509 registros, unidos por municipio y nombre: 453 zonas de los municipios de Cochabamba y Tiquipaya). Sustituye la lista provisional de 8 zonas. El punto del mapa se calcula dentro del barrio. El cliente confirma que Tiquipaya forma parte del área de Cochabamba, por lo que se incluye. | Cliente (resuelve PA-01) |
 
 ## 3. Propuestas delegadas confirmadas
 
@@ -89,14 +92,11 @@ Ninguna impide empezar a construir. Cada una tiene un valor por defecto que se u
 
 | ID | Pregunta | Impacto | Valor por defecto |
 |---|---|---|---|
-| PA-01 | ¿Cuál es la lista final de zonas de Cochabamba y sus puntos representativos? | Filtros y mapa (RN-014). | Centro, Norte, Sur, Cala Cala, Queru Queru, Sarco, Recoleta e Hipódromo. |
 | PA-02 | ¿Existe una rúbrica oficial de evaluación? | Puede añadir criterios de aceptación. | Se usan los criterios de P-08. |
-| PA-03 | ¿Qué formato y tamaño máximo tienen las fotos, y cuántas en total por mascota? | RNF-013, RIE-01. | Formatos habituales de imagen y reducción de tamaño al subirlas. |
 | PA-04 | ¿Son adecuados los límites de texto (descripción de 500 caracteres, mensaje de solicitud de 300)? | RN-015, RF-014. | 500 y 300. |
 | PA-06 | ¿Se aceptan las métricas por validar (tiempos, volumen de 200 mascotas, contraste, navegadores)? | [06](06-non-functional-requirements.md) | Las propuestas del documento 06. |
 | PA-11 | ¿Qué nombres y características exactas tendrán los usuarios y mascotas de ejemplo? | Datos iniciales (RF-021). | Los define el equipo, con datos ficticios. |
 | PA-12 | ¿Habrá conexión a internet en la demostración? | Mapa base (INT-01, SUP-02). | Se asume que sí. |
-| PA-13 | ¿Se confirma que la entrega incluye las funciones Should (exploración tipo "swipe", mapa, favoritos y restaurar datos)? | MVP ([15](15-mvp-and-roadmap.md)). | Sí, la entrega incluye Must y Should. |
 
 ## 6. Preguntas resueltas
 
@@ -107,6 +107,9 @@ Ninguna impide empezar a construir. Cada una tiene un valor por defecto que se u
 | PA-08 | D-27 |
 | PA-09 | D-29 |
 | PA-10 | D-28 |
+| PA-01 | D-41 |
+| PA-03 | D-40 |
+| PA-13 | D-39 |
 
 ## 7. Funcionalidades para versión posterior
 

@@ -24,7 +24,7 @@ Una regla de negocio describe una política que condiciona el comportamiento, in
 | RN-021 | Publicación inmediata | Una mascota recién publicada queda disponible y visible sin revisión previa. | Al publicar. | Disponible = verdadero; visible de inmediato. | Ninguna (sin moderación, POST-01). | RF-004 |
 | RN-005 | Solo disponibles en las vistas públicas | Catálogo, exploración y mapa muestran únicamente mascotas disponibles y ajenas (D-28). | Al listar mascotas en las vistas públicas. | Las no disponibles y las propias no aparecen, pero se conservan. | Los favoritos y las solicitudes del usuario siguen mostrando la mascota, marcada «ya no disponible». | RF-006, RF-008, RF-010, RF-011, RF-013 |
 | RN-013 | Las publicaciones no se eliminan | El responsable no puede eliminar una mascota; solo marcarla no disponible. | Siempre. | No existe acción de eliminar para el responsable. | Solo la restauración de datos reemplaza el conjunto. | RF-006, RF-022 |
-| RN-014 | Ubicación por zona, aproximada | La ubicación de una mascota es una zona de una lista predefinida de Cochabamba, y el mapa usa un punto representativo de la zona. | Al publicar y al mostrar el mapa. | Nunca se solicita ni muestra una dirección o ubicación exacta. | Ninguna. | RF-004, RF-011, RF-012 |
+| RN-014 | Ubicación por zona, aproximada | La ubicación de una mascota es una zona (barrio) de una lista predefinida de Cochabamba y Tiquipaya (D-41), y el mapa usa un punto representativo de la zona. | Al publicar y al mostrar el mapa. | Nunca se solicita ni muestra una dirección o ubicación exacta. | Ninguna. | RF-004, RF-011, RF-012 |
 
 ## 3. Reglas de exploración y favoritos
 
