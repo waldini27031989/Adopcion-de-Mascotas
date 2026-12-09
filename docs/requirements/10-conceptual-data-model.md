@@ -19,6 +19,8 @@ Este modelo es **conceptual**: describe qué información maneja el negocio, no 
 | ENT-06 | Favorito | Marca «Me gusta» de un usuario sobre una mascota. | Sí (privado de su usuario) |
 | ENT-07 | Sesión | Usuario activo en una pestaña y las mascotas «pasadas» en la exploración. | **No**: es propia de cada pestaña (RN-002, RN-017) |
 
+> La forma técnica de estas entidades (campos, tipos, valores y ejemplos JSON) está en [03-modelo-de-datos](../03-modelo-de-datos.md).
+
 ## 2. Atributos
 
 **Atributos de control comunes** a ENT-01, ENT-02, ENT-05 y los demás registros modificables (RNF-027, RNF-031): identificador único, versión, fecha de creación, fecha de última modificación y quién la hizo.
