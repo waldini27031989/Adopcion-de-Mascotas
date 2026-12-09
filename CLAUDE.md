@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 El repositorio aún no tiene código, `package.json` ni README: solo documentación. No hay comandos de build, lint o test definidos; agregarlos aquí cuando se cree el proyecto Vite.
 
-La fuente de verdad del alcance es [docs/01-vision-y-alcance.md](docs/01-vision-y-alcance.md). De ahí se derivarán los requerimientos (siguiente paso). Leerlo antes de proponer funcionalidades.
+La fuente de verdad del alcance es [docs/01-vision-y-alcance.md](docs/01-vision-y-alcance.md), actualizado con las decisiones del levantamiento. Los requerimientos se están generando en [docs/requirements/](docs/requirements/00-business-overview.md) (archivos 00 a 15). El registro de decisiones vigentes (D-01 a D-38) está en `docs/requirements/13-open-questions.md`. Leer ambos antes de proponer funcionalidades.
 
 ## Convenciones del repositorio
 
@@ -19,13 +19,16 @@ Demo **solo frontend** (sin backend ni base de datos): React + TypeScript + Vite
 
 Decisiones de arquitectura que condicionan el diseño:
 
-- **Datos**: las mascotas vienen de archivos JSON; las operaciones de consulta se simulan en el cliente.
-- **Búsqueda**: filtrado por especie, edad y ciudad implementado con lógica frontend que imita Elasticsearch. No usar un servidor ni servicio de búsqueda real.
-- **Tres vistas sobre los mismos datos y acciones**: catálogo de tarjetas, exploración estilo Tinder y mapa (Leaflet, posicionado con las coordenadas de cada mascota). Las tres comparten componentes de tarjeta y las acciones «Me gusta»/favorito y «Quiero adoptar».
-- **Disponibilidad**: cada mascota tiene un booleano `disponible`. Las vistas públicas (catálogo, Tinder, mapa) muestran solo las disponibles; las no disponibles se conservan en los datos.
-- **Solicitud de adopción**: «Quiero adoptar» registra una solicitud asociada a la mascota y al interesado; el responsable la ve junto con los datos de contacto. No hay aprobación automática.
+- **Datos**: los archivos JSON son solo los datos iniciales. Se conservan en el navegador (LocalStorage) y los JSON nunca sobrescriben lo ya persistido al recargar. Los módulos no acceden a LocalStorage directamente: usan una capa de persistencia con `get`, `getById`, `create`, `update`, `delete`, `subscribe` y `reset`.
+- **Multiusuario simulado**: la sesión de cada pestaña vive en SessionStorage (nunca en LocalStorage, para no compartir identidad). Las pestañas se sincronizan con el evento `storage` (sin polling); la pestaña que origina el cambio actualiza su propio estado. Registros con `id` único, `version`, `updatedAt` y `updatedBy`, con control optimista de versión.
+- **Acceso**: sin contraseña. Al abrir una pestaña se elige un usuario de ejemplo o se registra uno con datos mínimos (nombre y teléfono o correo). No hay navegación anónima.
+- **Búsqueda**: filtrado por especie, etapa de vida (cachorro, joven, adulto, senior) y zona de Cochabamba, aplicado a las tres vistas, con lógica frontend que imita Elasticsearch. No usar un servidor ni servicio de búsqueda real.
+- **Tres vistas sobre los mismos datos y acciones**: catálogo de tarjetas, exploración estilo Tinder y mapa (Leaflet; punto aproximado por zona, nunca la ubicación exacta). Las tres comparten componentes de tarjeta y las acciones «Me gusta»/favorito, «Pasar» (solo en exploración) y «Quiero adoptar».
+- **Disponibilidad**: cada mascota tiene un booleano `disponible`. Las vistas públicas muestran solo las disponibles; las no disponibles se conservan en los datos y no se eliminan.
+- **Solicitud de adopción**: «Quiero adoptar» crea una solicitud `Pendiente`; el responsable la ve con los datos del interesado y elige «Dar en adopción» (Aceptada) o «Rechazar» (Rechazada). Al aceptar, la mascota pasa a no disponible y las demás pendientes se cierran como rechazadas con motivo del sistema. El contacto del responsable solo lo ve el interesado con solicitud aceptada. No se puede solicitar la propia mascota ni repetir una solicitud (tampoco tras un rechazo).
+- **Aviso al responsable**: solo dentro de la plataforma (contador o indicador en vivo), nunca por canales externos.
 - Especies soportadas: perro o gato.
 
 ## Fuera de alcance (no implementar)
 
-Autenticación compleja, validación de identidad, aprobación formal de adopciones, chat, notificaciones, seguimiento posterior, coincidencias mutuas tipo Tinder, Elasticsearch real, y navegación/cálculo de distancias en el mapa.
+Autenticación real con contraseñas, validación de identidad, aprobación formal de adopciones (entrevistas, requisitos), chat, notificaciones por canales externos, seguimiento posterior, coincidencias mutuas tipo Tinder, Elasticsearch real, navegación/cálculo de distancias en el mapa, ubicación exacta del responsable, administrador/moderación, refugios u organizaciones, eliminar publicaciones y cancelar solicitudes (estas dos últimas, versión posterior).

@@ -2,6 +2,8 @@
 
 Visión y alcance — base para el levantamiento de requerimientos
 
+> **Actualizado el 2026-12-08** con las decisiones de la sesión de levantamiento (sesión simulada multiusuario, decisión del responsable sobre las solicitudes, aviso interno, ciudad de Cochabamba y persistencia de datos). El detalle y la trazabilidad están en [docs/requirements/](requirements/00-business-overview.md); ver los cambios en [02-scope.md](requirements/02-scope.md).
+
 ## 1. Antecedentes
 
 Actualmente, muchas personas que tienen mascotas y no pueden continuar cuidándolas buscan nuevos hogares para ellas mediante publicaciones en redes sociales, grupos de mensajería o contactos personales.
@@ -50,15 +52,18 @@ El sistema contemplará las siguientes funcionalidades:
 - Consulta del perfil detallado de cada mascota.
 - Registro de mascotas mediante un formulario sencillo.
 - Publicación de fotografías, características y datos de ubicación.
-- Búsqueda y filtrado de mascotas por especie, edad y ubicación.
+- Inicio de sesión simulado (sin contraseña) por pestaña: elegir un usuario de ejemplo o registrarse con datos mínimos.
+- Búsqueda y filtrado de mascotas por especie, etapa de vida y zona.
 - Exploración de mascotas mediante tarjetas visuales y una vista de navegación estilo Tinder.
 - Visualización geográfica de mascotas disponibles mediante un mapa interactivo.
-- Posibilidad de marcar mascotas como favoritas o expresar interés.
-- Registro de solicitudes de adopción mediante la acción «Quiero adoptar».
-- Acceso a los datos de contacto del responsable de la mascota.
+- Posibilidad de marcar mascotas como favoritas («Me gusta»), de uso personal.
+- Registro de solicitudes de adopción mediante la acción «Quiero adoptar», con aviso interno al responsable.
+- Decisión del responsable sobre cada solicitud: «Dar en adopción» o «Rechazar».
+- Acceso a los datos de contacto del responsable **solo cuando su solicitud fue aceptada**.
 - Gestión de la disponibilidad de las mascotas por parte de sus responsables.
+- Uso simultáneo desde varias pestañas con usuarios distintos, con actualización en vivo y persistencia de los datos.
 
-La plataforma tendrá como finalidad facilitar la publicación, exploración y contacto, sin implementar un proceso complejo de evaluación o aprobación de adoptantes.
+La plataforma tendrá como finalidad facilitar la publicación, exploración y contacto, sin implementar un proceso complejo de evaluación de adoptantes. La única decisión formal es la del responsable de aceptar o rechazar cada solicitud.
 
 ### 4.2 Registro y publicación de mascotas
 
@@ -68,12 +73,13 @@ La persona que desea ofrecer una mascota en adopción podrá registrarla mediant
 
 - Nombre de la mascota.
 - Especie: perro o gato.
-- Edad.
+- Etapa de vida: cachorro, joven, adulto o senior.
 - Sexo.
 - Descripción breve.
-- Fotografía.
-- Ciudad o ubicación.
-- Datos de contacto del responsable.
+- Fotografía (al menos una obligatoria, sin límite máximo definido).
+- Zona de Cochabamba (lista predefinida; la plataforma opera solo en esa ciudad).
+- Datos de contacto del responsable (nombre y teléfono o correo).
+- Opcionales: tamaño, vacunación, esterilización, convivencia con niños y con otras mascotas.
 
 Una vez registrada, la mascota podrá visualizarse en el catálogo de la aplicación, siempre que se encuentre disponible para adopción.
 
@@ -96,8 +102,9 @@ Se implementará una vista de exploración basada en tarjetas individuales que p
 
 - Mostrar una mascota por tarjeta.
 - Navegar entre mascotas mediante botones o gestos de deslizamiento.
-- Mostrar fotografía, nombre, edad, especie y ubicación.
+- Mostrar fotografía, nombre, etapa de vida, especie y zona.
 - Permitir marcar una mascota con la acción «Me gusta».
+- Permitir descartar una mascota con la acción «Pasar»; no vuelve a aparecer durante esa sesión.
 - Incorporar una acción explícita de «Quiero adoptar».
 - Acceder al perfil detallado de la mascota.
 
@@ -127,8 +134,10 @@ La aplicación permitirá localizar mascotas mediante una búsqueda y filtros b�
 **Criterios de búsqueda**
 
 - Especie.
-- Edad.
-- Ciudad o ubicación.
+- Etapa de vida.
+- Zona de Cochabamba.
+
+Los filtros se aplican en las tres vistas (catálogo, exploración y mapa) y se combinan entre sí. No hay búsqueda por texto. El orden por defecto es de la más reciente a la más antigua.
 
 Se utilizará una implementación de búsqueda simulada desde el frontend, basada en un conjunto de datos JSON y una lógica de consulta y filtrado que permita representar el comportamiento de un sistema de búsqueda como Elasticsearch.
 
@@ -140,12 +149,12 @@ Se incorporará una vista geográfica que permita explorar las mascotas disponib
 
 **Funcionalidades**
 
-- Mostrar un mapa de la ciudad.
+- Mostrar un mapa de la ciudad de Cochabamba.
 - Representar las mascotas mediante marcadores.
 - Mostrar únicamente mascotas disponibles para adopción.
 - Visualizar una tarjeta resumida al seleccionar un marcador.
 - Acceder al perfil completo de la mascota.
-- Utilizar las coordenadas registradas para posicionar las mascotas en el mapa.
+- Posicionar cada mascota en un punto **aproximado** representativo de su zona, sin exponer la ubicación exacta del responsable.
 
 ### 4.7 Solicitud de adopción
 
@@ -153,28 +162,32 @@ La persona interesada podrá iniciar una solicitud de adopción mediante la acci
 
 **Flujo funcional**
 
-1. La persona interesada selecciona una mascota y utiliza la acción «Quiero adoptar».
-2. La aplicación registra una solicitud de adopción asociada a la mascota y a la persona interesada.
-3. El responsable de la mascota podrá visualizar la solicitud y acceder a los datos de contacto del interesado.
-4. El responsable podrá decidir si continúa ofreciendo la mascota en adopción o si cambia su estado de disponibilidad.
-5. Si la mascota deja de estar disponible, se actualizará su estado y dejará de mostrarse en el catálogo público.
+1. La persona interesada selecciona una mascota disponible que no sea suya y utiliza la acción «Quiero adoptar».
+2. La aplicación registra una solicitud en estado **Pendiente**, asociada a la mascota y a la persona interesada, y avisa al responsable dentro de la plataforma.
+3. El responsable visualiza la solicitud junto con los datos de contacto del interesado.
+4. El responsable elige **«Dar en adopción»** o **«Rechazar»**.
+5. Si acepta, la solicitud pasa a **Aceptada**, la mascota pasa a no disponible y deja de mostrarse en las vistas públicas, las demás solicitudes pendientes se cierran como rechazadas con el aviso «ya fue dada en adopción», y el interesado aceptado accede al contacto del responsable.
+6. Si rechaza, la solicitud pasa a **Rechazada**, la mascota sigue disponible y esa persona no puede volver a solicitarla.
+7. Si el responsable marca la mascota como no disponible sin aceptar a nadie, las solicitudes pendientes también se cierran.
 
-La solicitud de adopción no implicará una aprobación automática ni garantizará que la mascota sea entregada al solicitante.
+Una persona no puede solicitar sus propias mascotas ni enviar dos solicitudes sobre la misma mascota. El interesado consulta el estado de sus solicitudes en «Mis solicitudes».
 
-El responsable de la mascota será quien decida cómo continuar el proceso de adopción.
+La solicitud de adopción no implicará una aprobación automática ni garantizará que la mascota sea entregada al solicitante: la decisión es siempre del responsable.
 
-No se implementará un sistema complejo de aprobación, entrevistas, seguimiento o validación de adoptantes.
+No se implementará un sistema complejo de aprobación, entrevistas, seguimiento o validación de adoptantes. La cancelación de solicitudes por el interesado queda para una versión posterior.
 
 ### 4.8 Limitaciones del alcance
 
 Para mantener el proyecto sencillo y enfocado en su objetivo principal, no se contemplan las siguientes funcionalidades:
 
-- Sistema complejo de registro y autenticación de usuarios.
+- Autenticación real de usuarios (contraseñas, recuperación de acceso). Solo se contempla la sesión simulada.
 - Validación de identidad de los adoptantes.
 - Evaluación o calificación de solicitudes.
-- Proceso de aprobación formal de adopciones.
+- Proceso de aprobación formal de adopciones (entrevistas, requisitos, seguimiento). La decisión simple de aceptar o rechazar sí está dentro del alcance.
 - Chat interno o sistema de mensajería.
-- Notificaciones automáticas.
+- Notificaciones por canales externos (correo, SMS, push). El aviso dentro de la plataforma sí está dentro del alcance.
+- Administrador o moderador, y refugios u organizaciones como responsables (versión posterior).
+- Eliminación de publicaciones y cancelación de solicitudes (versión posterior).
 - Seguimiento posterior a la adopción.
 - Sistema de coincidencias mutuas estilo Tinder.
 - Integración con servicios externos de búsqueda.
@@ -200,7 +213,10 @@ La aplicación se desarrollará utilizando tecnologías modernas orientadas a la
 - La aplicación se desarrollará como un proyecto frontend utilizando React y TypeScript.
 - La interfaz será responsive, adaptándose a dispositivos móviles, tablets y escritorio.
 - Se utilizarán componentes reutilizables para mantener la consistencia visual y facilitar el mantenimiento.
-- La información de las mascotas se obtendrá inicialmente desde archivos JSON, simulando las operaciones de consulta y búsqueda de información.
+- La información se cargará inicialmente desde archivos JSON y se conservará en el navegador: los datos persistidos no se sobrescriben al recargar.
+- Se simulará un entorno multiusuario sin backend: cada pestaña mantiene su propia sesión, las pestañas comparten los mismos datos y se actualizan entre sí sin recargar.
+- Los registros modificables llevan control de versión para evitar sobrescrituras silenciosas entre pestañas.
+- Debe existir una acción de restaurar los datos de demostración, con confirmación explícita.
 - La búsqueda y filtrado se implementarán mediante lógica frontend, simulando el comportamiento de un motor de búsqueda como Elasticsearch.
 - La visualización geográfica se realizará mediante Leaflet y OpenStreetMap.
 - No se contempla la implementación de un backend ni de una base de datos real para esta versión demostrativa.
