@@ -37,7 +37,7 @@ Desarrollar una plataforma web que facilite el proceso de adopción responsable 
 
 1. Implementar un catálogo de mascotas disponibles para adopción que permita visualizar información relevante como fotografía, nombre, especie, edad, características y descripción de ubicación.
 2. Desarrollar un formulario que permita registrar mascotas para su publicación en la plataforma, facilitando a sus responsables ofrecerlas en adopción.
-3. Permitir que los usuarios interesados consulten los perfiles de las mascotas y accedan a información de contacto para iniciar el proceso de adopción.
+3. Permitir que los usuarios interesados consulten los perfiles de las mascotas y soliciten adoptar y, si el responsable acepta, accedan a su contacto para iniciar el proceso de adopción.
 4. Demostrar el funcionamiento del flujo de publicación, consulta y contacto mediante un caso práctico de adopción dentro de la aplicación.
 
 ## 4. Alcance y solución técnica
@@ -54,7 +54,7 @@ El sistema contemplará las siguientes funcionalidades:
 - Publicación de fotografías, características y datos de ubicación.
 - Inicio de sesión simulado (sin contraseña) por pestaña: elegir un usuario de ejemplo o registrarse con datos mínimos.
 - Búsqueda y filtrado de mascotas por especie, etapa de vida y zona.
-- Exploración de mascotas mediante tarjetas visuales y una vista de navegación estilo Tinder.
+- Exploración de mascotas mediante tarjetas visuales y una vista de exploración Cover Flow.
 - Visualización geográfica de mascotas disponibles mediante un mapa interactivo.
 - Posibilidad de marcar mascotas como favoritas («Me gusta»), de uso personal.
 - Registro de solicitudes de adopción mediante la acción «Quiero adoptar», con aviso interno al responsable.
@@ -77,7 +77,7 @@ La persona que desea ofrecer una mascota en adopción podrá registrarla mediant
 - Sexo.
 - Descripción breve.
 - Fotografía (al menos una obligatoria, sin límite máximo definido).
-- Zona de Cochabamba (lista predefinida; la plataforma opera solo en esa ciudad).
+- Zona: barrio de Cochabamba o Tiquipaya (lista predefinida de 453 barrios; la plataforma opera solo en esa área).
 - Datos de contacto del responsable (nombre y teléfono o correo).
 - Opcionales: tamaño, vacunación, esterilización, convivencia con niños y con otras mascotas.
 
@@ -94,14 +94,14 @@ El responsable podrá modificar este estado mediante una acción sencilla que pe
 
 Cuando una mascota deje de estar disponible, ya no aparecerá en las vistas públicas de mascotas disponibles, aunque su información podrá mantenerse registrada en la aplicación.
 
-### 4.3 Exploración estilo Tinder
+### 4.3 Exploración (Cover Flow)
 
 Se implementará una vista de exploración basada en tarjetas individuales que permita descubrir mascotas de manera visual e intuitiva.
 
 **Funcionalidades**
 
-- Mostrar una mascota por tarjeta.
-- Navegar entre mascotas mediante botones o gestos de deslizamiento.
+- Mostrar la mascota activa al frente de un carrusel Cover Flow, con las vecinas inclinadas a los lados (ver [04-prototipado-visual](04-prototipado-visual.md), sección 5).
+- Recorrer las mascotas arrastrando de lado, con flechas o con puntos indicadores; «Pasar» y «Me gusta» son siempre botones visibles.
 - Mostrar fotografía, nombre, etapa de vida, especie y zona.
 - Permitir marcar una mascota con la acción «Me gusta».
 - Permitir descartar una mascota con la acción «Pasar»; no vuelve a aparecer durante esa sesión.
@@ -122,10 +122,10 @@ Se implementará una vista de catálogo que permita consultar varias mascotas si
 - Visualizar varias mascotas disponibles en una misma pantalla.
 - Acceder al perfil detallado de cada mascota.
 - Permitir marcar mascotas como favoritas o expresar interés.
-- Incorporar la acción «Quiero adoptar».
+- Marcar «Me gusta» desde la tarjeta; la acción «Quiero adoptar» se pide desde el perfil (VD-16).
 - Facilitar la exploración y comparación de las mascotas disponibles.
 
-Esta vista utilizará la misma información y funcionalidades de la aplicación, ofreciendo una alternativa de navegación respecto a la exploración estilo Tinder.
+Esta vista utilizará la misma información y funcionalidades de la aplicación, ofreciendo una alternativa de navegación respecto a la exploración Cover Flow.
 
 ### 4.5 Búsqueda y filtrado
 
@@ -149,7 +149,7 @@ Se incorporará una vista geográfica que permita explorar las mascotas disponib
 
 **Funcionalidades**
 
-- Mostrar un mapa de la ciudad de Cochabamba.
+- Mostrar un mapa de Cochabamba y Tiquipaya.
 - Representar las mascotas mediante marcadores.
 - Mostrar únicamente mascotas disponibles para adopción.
 - Visualizar una tarjeta resumida al seleccionar un marcador.
@@ -158,7 +158,7 @@ Se incorporará una vista geográfica que permita explorar las mascotas disponib
 
 ### 4.7 Solicitud de adopción
 
-La persona interesada podrá iniciar una solicitud de adopción mediante la acción «Quiero adoptar», disponible en el perfil de la mascota o en las vistas de exploración.
+La persona interesada podrá iniciar una solicitud de adopción mediante la acción «Quiero adoptar», disponible en el perfil de la mascota y en la exploración.
 
 **Flujo funcional**
 
@@ -166,7 +166,7 @@ La persona interesada podrá iniciar una solicitud de adopción mediante la acci
 2. La aplicación registra una solicitud en estado **Pendiente**, asociada a la mascota y a la persona interesada, y avisa al responsable dentro de la plataforma.
 3. El responsable visualiza la solicitud junto con los datos de contacto del interesado.
 4. El responsable elige **«Dar en adopción»** o **«Rechazar»**.
-5. Si acepta, la solicitud pasa a **Aceptada**, la mascota pasa a no disponible y deja de mostrarse en las vistas públicas, las demás solicitudes pendientes se cierran como rechazadas con el aviso «ya fue dada en adopción», y el interesado aceptado accede al contacto del responsable.
+5. Si acepta, la solicitud pasa a **Aceptada**, la mascota pasa a no disponible y deja de mostrarse en las vistas públicas, las demás solicitudes pendientes se cierran como rechazadas con el motivo «Mascota ya dada en adopción», y el interesado aceptado accede al contacto del responsable.
 6. Si rechaza, la solicitud pasa a **Rechazada**, la mascota sigue disponible y esa persona no puede volver a solicitarla.
 7. Si el responsable marca la mascota como no disponible sin aceptar a nadie, las solicitudes pendientes también se cierran.
 

@@ -19,13 +19,13 @@ Los criterios simples por requerimiento están en [05](05-functional-requirement
 **Cubre:** RF-001, RF-004, RF-007, RF-008, RF-014, RF-015, RF-016, RF-017, RF-019, RF-020; RN-005, RN-006, RN-009.
 
 1. **Dado** la pestaña A con Ana y la pestaña B con Pablo.
-2. **Cuando** Ana publica una mascota «Toby» con los datos obligatorios y una foto, **entonces** Toby aparece disponible en «Mis mascotas» de Ana y, en menos de 1 s y sin recargar, en el catálogo de Pablo.
-3. **Cuando** Pablo abre el perfil de Toby, **entonces** ve datos y fotos, pero **no** el contacto de Ana.
+2. **Cuando** Ana publica una mascota «Pipo» con los datos obligatorios y una foto, **entonces** Pipo aparece disponible en «Mis mascotas» de Ana y, en menos de 1 s y sin recargar, en el catálogo de Pablo.
+3. **Cuando** Pablo abre el perfil de Pipo, **entonces** ve datos y fotos, pero **no** el contacto de Ana.
 4. **Cuando** Pablo pulsa «Quiero adoptar», escribe un mensaje y confirma, **entonces** su solicitud queda Pendiente y su botón muestra el estado.
 5. **Entonces** el indicador de «Mis mascotas» de Ana sube sin recargar.
-6. **Cuando** Ana abre las solicitudes de Toby, **entonces** ve el nombre, contacto y mensaje de Pablo.
-7. **Cuando** Ana elige «Dar en adopción» y confirma, **entonces** la solicitud pasa a Aceptada y Toby pasa a no disponible.
-8. **Entonces** en la pestaña B, sin recargar, Toby desaparece del catálogo, «Mis solicitudes» muestra la solicitud Aceptada y se ve el contacto de Ana.
+6. **Cuando** Ana abre las solicitudes de Pipo, **entonces** ve el nombre, contacto y mensaje de Pablo.
+7. **Cuando** Ana elige «Dar en adopción» y confirma, **entonces** la solicitud pasa a Aceptada y Pipo pasa a no disponible.
+8. **Entonces** en la pestaña B, sin recargar, Pipo desaparece del catálogo, «Mis solicitudes» muestra la solicitud Aceptada y se ve el contacto de Ana.
 
 ## 3. Solicitudes de adopción
 
@@ -91,7 +91,7 @@ Los criterios simples por requerimiento están en [05](05-functional-requirement
 **Cubre:** RF-008, RF-010, RF-011, RF-012; RN-001, RN-005; D-31.
 
 - **Dado** mascotas de ambas especies, varias etapas y zonas.
-- **Cuando** Marta filtra «Gato», «Joven» y «Sur», **entonces** el catálogo, la exploración y el mapa muestran solo las que cumplen los tres criterios.
+- **Cuando** Marta filtra «Gato», «Joven» y «Sarco», **entonces** el catálogo, la exploración y el mapa muestran solo las que cumplen los tres criterios.
 - **Cuando** ninguna coincide, **entonces** ve «Sin resultados» y una acción para limpiar filtros.
 - **Cuando** limpia los filtros, **entonces** vuelve a ver todas las disponibles y ajenas, de la más reciente a la más antigua.
 
@@ -100,7 +100,7 @@ Los criterios simples por requerimiento están en [05](05-functional-requirement
 **Cubre:** RF-010, RF-013; RN-016, RN-017; D-09, D-31.
 
 - **Dado** la exploración abierta por Marta.
-- **Cuando** pasa una mascota, **entonces** no vuelve a aparecer en esa sesión; al recargar la pestaña puede volver.
+- **Cuando** pasa una mascota, **entonces** no vuelve a aparecer en esa sesión; tras recargar la pestaña sigue oculta; en una pestaña nueva puede volver.
 - **Cuando** da «Me gusta» a otra, **entonces** aparece en «Mis favoritos» y ya no se le propone en la exploración.
 - **Entonces** el responsable de esa mascota no ve que fue marcada.
 
@@ -141,8 +141,8 @@ Los criterios simples por requerimiento están en [05](05-functional-requirement
 
 **Cubre:** RF-021; RN-020.
 
-- **Dado** que Ana publicó «Toby» y Pablo pidió adoptarlo.
-- **Cuando** se recarga la página y se cierra y reabre el navegador, **entonces** Toby y la solicitud siguen como estaban. Las pestañas recargadas conservan su sesión, y una pestaña nueva pide elegir un usuario.
+- **Dado** que Ana publicó «Pipo» y Pablo pidió adoptarlo.
+- **Cuando** se recarga la página y se cierra y reabre el navegador, **entonces** Pipo y la solicitud siguen como estaban. Las pestañas recargadas conservan su sesión, y una pestaña nueva pide elegir un usuario.
 - **Entonces** los datos de ejemplo no se cargan de nuevo ni reemplazan nada.
 
 ### CA-016 — Restaurar datos de demostración

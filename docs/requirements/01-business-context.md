@@ -57,7 +57,7 @@ Personas naturales de Cochabamba (D-04, D-14). No se atienden refugios ni organi
 | ID | Restricción |
 |---|---|
 | RES-01 | Versión demostrativa; no se opera con datos reales de producción. |
-| RES-02 | Una sola ciudad: Cochabamba (D-14). |
+| RES-02 | Un solo ámbito: Cochabamba, incluidos barrios de Tiquipaya (D-14, D-41). |
 | RES-03 | Solo perros y gatos. |
 | RES-04 | Sin validación de identidad, chat, seguimiento posterior ni administración (ver [02-scope.md](02-scope.md)). |
 

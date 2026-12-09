@@ -14,7 +14,7 @@ Este modelo es **conceptual**: describe qué información maneja el negocio, no 
 | ENT-01 | Usuario | Persona natural que usa la plataforma. Es responsable de sus mascotas e interesado en las ajenas. | Sí |
 | ENT-02 | Mascota | Perro o gato ofrecido en adopción. | Sí |
 | ENT-03 | Foto | Imagen de una mascota. Una mascota tiene al menos una. | Sí |
-| ENT-04 | Zona | Zona de Cochabamba, de una lista predefinida, con un punto representativo para el mapa. | Sí (catálogo de referencia) |
+| ENT-04 | Zona | Barrio de Cochabamba o Tiquipaya, de una lista predefinida, con un punto representativo para el mapa. | Sí (catálogo de referencia) |
 | ENT-05 | Solicitud | Petición de un interesado para adoptar una mascota. | Sí |
 | ENT-06 | Favorito | Marca «Me gusta» de un usuario sobre una mascota. | Sí (privado de su usuario) |
 | ENT-07 | Sesión | Usuario activo en una pestaña y las mascotas «pasadas» en la exploración. | **No**: es propia de cada pestaña (RN-002, RN-017) |
@@ -95,7 +95,7 @@ Este modelo es **conceptual**: describe qué información maneja el negocio, no 
 
 | Atributo | Descripción |
 |---|---|
-| Usuario activo | ID, nombre y datos mínimos del usuario de esa pestaña (RN-002). |
+| Usuario activo | Solo el identificador del usuario de esa pestaña; sus datos se leen del registro del usuario (RN-002, [03](../03-modelo-de-datos.md) §3.3). |
 | Mascotas pasadas | Mascotas descartadas con «Pasar» durante esa sesión (RN-017). |
 | Filtros activos | Especie, etapa de vida y zona elegidas en esa pestaña. |
 
@@ -146,7 +146,7 @@ erDiagram
 
 ### Zonas: barrios de Cochabamba y Tiquipaya (D-41)
 
-Origen: archivo `barrios_cochabamba.json` entregado por el cliente, en `src/data/barrios_cochabamba.json`.
+Origen: archivo `barrios_cochabamba.json` entregado por el cliente, en `src/data/barrios_cochabamba.json` (se moverá a `data/source/` en IMP-03).
 
 | Dato del archivo | Valor |
 |---|---|
@@ -158,8 +158,8 @@ Origen: archivo `barrios_cochabamba.json` entregado por el cliente, en `src/data
 
 Reglas de preparación de los datos:
 
-- Los registros con igual municipio y nombre se unen en una sola zona.
-- 25 nombres tienen la codificación dañada (por ejemplo «URKUPIÃ‘A» debe ser «URKUPIÑA») y se corrigen al preparar los datos.
+- Los registros con igual municipio y nombre se unen en una sola zona. 15 nombres existen en ambos municipios, por lo que la interfaz muestra el municipio para distinguirlos.
+- 25 registros (16 nombres distintos) tienen la codificación dañada (por ejemplo «URKUPIÃ‘A» debe ser «URKUPIÑA») y se corrigen al preparar los datos.
 - El punto representativo se calcula una vez, dentro del polígono, y no se pide al usuario.
 - Los contornos pesan demasiado para cargarlos en cada vista. La aplicación usa una lista reducida con nombre, municipio, provincia y punto. Los contornos quedan fuera del uso normal.
 - La lista de zonas es un catálogo de referencia. No se guarda en LocalStorage (ENT-04).

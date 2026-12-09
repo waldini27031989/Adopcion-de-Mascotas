@@ -58,7 +58,7 @@ Las decisiones de la sesión modifican el documento [docs/01-vision-y-alcance.md
 | Contacto del responsable | Accesible desde el perfil. | Solo para el interesado con solicitud aceptada (D-17, RN-006). |
 | Notificaciones | Excluidas. | Aviso interno dentro de la plataforma permitido; externas excluidas (D-18). |
 | Edad | Dato libre. | Etapa de vida: cachorro, joven, adulto, senior (D-05). |
-| Ubicación | Ciudad o ubicación con coordenadas. | Zona de Cochabamba; punto aproximado en el mapa (D-14, D-15). |
+| Ubicación | Ciudad o ubicación con coordenadas. | Zona (barrio de Cochabamba o Tiquipaya); punto aproximado en el mapa (D-14, D-15, D-41). |
 | Datos | JSON inicial, sin persistencia definida. | JSON como datos iniciales; se conservan los cambios (D-24). |
 | Uso | Un usuario. | Varias sesiones simultáneas con datos compartidos y actualización en vivo. |
 

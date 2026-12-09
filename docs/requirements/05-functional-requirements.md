@@ -112,7 +112,7 @@
 | Justificación | NEC-05, P-04. |
 | Actor | ACT-02 Responsable |
 | Precondiciones | PC-01. La mascota es suya. |
-| Flujo principal | 1) Abre la mascota desde «Mis mascotas». 2) Modifica datos o fotos. 3) Guarda. |
+| Flujo principal | 1) Abre la mascota desde «Mis mascotas». 2) Modifica datos o fotos (puede añadir, reordenar o quitar fotos; siempre queda al menos una). 3) Guarda. |
 | Excepciones | Datos inválidos; la mascota fue modificada por otra sesión (RF-023). |
 | Postcondiciones | Cambios visibles en todas las sesiones; se actualiza la versión de la mascota. |
 | Reglas | RN-012, RN-015, RN-018 |
@@ -153,7 +153,7 @@
 | Descripción | Muestra varias mascotas disponibles a la vez como tarjetas visuales. |
 | Justificación | NEC-02, OBJ-01. |
 | Actor | ACT-03 Interesado |
-| Flujo principal | 1) Abre el catálogo. 2) Ve tarjetas con foto principal, nombre, especie, etapa de vida y zona. 3) Desde la tarjeta puede abrir el perfil, marcar «Me gusta» o pulsar «Quiero adoptar». |
+| Flujo principal | 1) Abre el catálogo. 2) Ve tarjetas con foto principal, nombre, especie, etapa de vida y zona. 3) Desde la tarjeta puede abrir el perfil o marcar «Me gusta»; «Quiero adoptar» se pide desde el perfil (VD-16). |
 | Alternativos | Aplicar filtros (RF-012). |
 | Excepciones | Sin mascotas disponibles o sin resultados: mensaje claro. |
 | Postcondiciones | Solo se muestran mascotas disponibles y ajenas (D-28). La lista se actualiza en vivo. |
@@ -178,16 +178,16 @@
 
 | Campo | Detalle |
 |---|---|
-| Descripción | Muestra una mascota por tarjeta para decidir una a una. |
+| Descripción | Muestra la mascota activa al frente de un carrusel (Cover Flow) para decidir una a una. |
 | Justificación | NEC-02, objetivo de exploración visual. D-09. |
 | Actor | ACT-03 Interesado |
-| Flujo principal | 1) Abre la exploración. 2) Ve una tarjeta con foto, nombre, etapa de vida, especie y zona. 3) Elige «Me gusta», «Pasar» o «Quiero adoptar», con botones o deslizando. 4) Pasa a la siguiente. 5) Puede abrir el perfil. |
+| Flujo principal | 1) Abre la exploración. 2) Ve una tarjeta con foto, nombre, etapa de vida, especie y zona. 3) Elige «Me gusta», «Pasar» o «Quiero adoptar», con los botones; arrastrar de lado recorre las mascotas. 4) Pasa a la siguiente. 5) Puede abrir el perfil. |
 | Alternativos | «Me gusta» guarda el favorito; «Pasar» oculta la mascota durante la sesión; «Quiero adoptar» inicia RF-014. |
 | Excepciones | Sin más mascotas: mensaje «No hay más mascotas por ahora». La mascota en pantalla deja de estar disponible: se retira y se pasa a la siguiente. |
 | Postcondiciones | Las mascotas pasadas no reaparecen en esa sesión. No hay coincidencias mutuas ni aceptación automática. |
 | Cola (D-31) | Disponibles, ajenas, no pasadas en la sesión, sin favorito ni solicitud previos del usuario. Los filtros aplican. |
 | Reglas | RN-005, RN-016, RN-017 |
-| Criterios de aceptación | Dado una tarjeta, cuando pulso «Pasar», entonces aparece la siguiente y la anterior no vuelve en esa sesión. Dado que recargo la pestaña, entonces las pasadas pueden volver a mostrarse. |
+| Criterios de aceptación | Dado una tarjeta, cuando pulso «Pasar», entonces aparece la siguiente y la anterior no vuelve en esa sesión. Dado que recargo la pestaña, entonces las pasadas siguen ocultas; solo reaparecen en una pestaña nueva. |
 
 ### RF-011 — Mapa interactivo
 
@@ -201,7 +201,7 @@
 | Excepciones | El mapa base no puede cargarse: mensaje claro y acceso a las otras vistas. Sin mascotas: mensaje. |
 | Postcondiciones | Nunca se muestra una ubicación exacta. No hay rutas, distancias ni seguimiento. |
 | Reglas | RN-005, RN-014 |
-| Criterios de aceptación | Dado una mascota en la zona «Norte», cuando abro el mapa, entonces su marcador está en el punto representativo de esa zona. Dado que se marca no disponible en otra sesión, entonces el marcador desaparece sin recargar. |
+| Criterios de aceptación | Dado una mascota en la zona «Sarco», cuando abro el mapa, entonces su marcador está en el punto representativo de esa zona. Dado que se marca no disponible en otra sesión, entonces el marcador desaparece sin recargar. |
 
 ### RF-012 — Búsqueda y filtros
 
@@ -215,7 +215,7 @@
 | Excepciones | Ninguna coincide: mensaje «Sin resultados» con acción de limpiar filtros. |
 | Postcondiciones | El filtro vale para las tres vistas mientras dure la sesión de la pestaña. Orden: más recientes primero. Sin búsqueda por texto. |
 | Reglas | RN-001, RN-005 |
-| Criterios de aceptación | Dado especie «Gato» y zona «Sur», cuando filtro, entonces solo veo gatos de la zona Sur en el catálogo, la exploración y el mapa. Dado que ninguna coincide, entonces veo «Sin resultados». |
+| Criterios de aceptación | Dado especie «Gato» y zona «Sarco», cuando filtro, entonces solo veo gatos de la zona Sarco en el catálogo, la exploración y el mapa. Dado que ninguna coincide, entonces veo «Sin resultados». |
 
 ### RF-013 — Favoritos
 
@@ -239,7 +239,7 @@
 | Justificación | NEC-03. D-17. |
 | Actor | ACT-03 Interesado |
 | Precondiciones | PC-01. La mascota está disponible y no es del usuario; el usuario no tiene una solicitud previa sobre ella. |
-| Flujo principal | 1) Pulsa «Quiero adoptar» en el perfil, la tarjeta o la exploración. 2) Se le muestra una confirmación con un mensaje opcional (máx. 300 caracteres, por validar). 3) Confirma. 4) Se crea la solicitud **Pendiente** con el nombre y el contacto de su perfil. 5) Se le informa que verá el contacto si el responsable acepta. |
+| Flujo principal | 1) Pulsa «Quiero adoptar» en el perfil o en la exploración. 2) Se le muestra una confirmación con un mensaje opcional (máx. 300 caracteres, por validar). 3) Confirma. 4) Se crea la solicitud **Pendiente** asociada al interesado (su nombre y contacto se leen siempre de su perfil vigente). 5) Se le informa que verá el contacto si el responsable acepta. |
 | Excepciones | Mascota propia (RN-004). Mascota no disponible, también cuando cambió mientras la miraba (RN-011). Ya existe una solicitud suya, incluso rechazada (RN-007). |
 | Postcondiciones | Solicitud Pendiente visible para ambos; se activa RF-015. El botón pasa a mostrar el estado. |
 | Reglas | RN-004, RN-006, RN-007, RN-008, RN-011, RN-022 |
@@ -252,7 +252,7 @@
 | Descripción | El responsable ve en la propia plataforma que llegaron solicitudes nuevas. |
 | Justificación | D-17, D-18. |
 | Actor | ACT-02 Responsable; ACT-04 Sistema |
-| Flujo principal | 1) Llega una solicitud Pendiente. 2) Aparece un indicador con la cantidad de solicitudes nuevas en «Mis mascotas» y en la mascota correspondiente. 3) Al abrir la solicitud se considera vista y el indicador baja. |
+| Flujo principal | 1) Llega una solicitud Pendiente. 2) Aparece un indicador con la cantidad de solicitudes nuevas en «Mis mascotas» y en la mascota correspondiente. 3) Al abrir las solicitudes de esa mascota se consideran vistas y el indicador baja. |
 | Excepciones | Solicitud resuelta o cerrada antes de verla: el indicador se ajusta. |
 | Postcondiciones | El indicador se actualiza en vivo (RF-020). No hay avisos por correo, SMS ni push (EXC-06). |
 | Criterios de aceptación | Dado el responsable con la pestaña abierta, cuando un interesado pide adoptar en otra pestaña, entonces el indicador sube en menos de 1 s sin recargar. |

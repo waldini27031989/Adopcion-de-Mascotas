@@ -55,12 +55,12 @@ Es una **recomendación de secuencia** basada en dependencias funcionales ([11](
 
 | Ola | Contenido | Requerimientos | Resultado verificable |
 |---|---|---|---|
-| 1 | Base compartida: datos iniciales, persistencia, sesión por pestaña y sincronización | RF-021, RF-020, RF-023, RF-001, RF-002, RF-003 | CA-013, CA-014, CA-015 |
+| 1 | Base compartida: datos iniciales, persistencia, sesión por pestaña y sincronización | RF-021, RF-020, RF-023, RF-001, RF-002, RF-003 | CA-013, CA-014, CA-015, CA-018, CA-021 |
 | 2 | Publicar y gestionar | RF-004, RF-005, RF-006, RF-007 | CA-017, CA-019, CA-022 |
 | 3 | Explorar | RF-008, RF-009, RF-012 | CA-009 (catálogo) |
 | 4 | Solicitud de adopción completa | RF-014 a RF-019 | CA-001 a CA-008 |
 | 5 | Vistas y funciones adicionales | RF-010, RF-011, RF-013, RF-022 | CA-009 (resto), CA-010, CA-011, CA-012, CA-016, CA-020 |
-| 6 | Calidad y cierre | RNF por validar; CA-018, CA-021 | Revisión con las métricas de [06](06-non-functional-requirements.md) |
+| 6 | Calidad y cierre | RNF por validar; repaso de CA-001 a CA-022 | Revisión con las métricas de [06](06-non-functional-requirements.md) |
 
 **Hito de MVP:** al terminar la ola 4 se puede ejecutar CA-001.
 **Hito de entrega:** al terminar la ola 6 se cumplen los criterios de éxito de [01](01-business-context.md).

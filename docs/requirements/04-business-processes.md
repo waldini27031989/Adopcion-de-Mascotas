@@ -78,7 +78,7 @@ Los estados Aceptada y Rechazada son finales (D-20, D-21). El cierre automático
 | Elemento | Detalle |
 |---|---|
 | Entrada | Filtros opcionales: especie, etapa de vida, zona. |
-| Flujo principal | 1) El interesado elige una vista: catálogo, exploración tipo "swipe" o mapa. 2) Aplica filtros, que valen para las tres vistas. 3) Abre el perfil de una mascota. 4) Desde cualquier vista puede marcar «Me gusta» o «Quiero adoptar». |
+| Flujo principal | 1) El interesado elige una vista: catálogo, exploración tipo "swipe" o mapa. 2) Aplica filtros, que valen para las tres vistas. 3) Abre el perfil de una mascota. 4) Puede marcar «Me gusta» desde cualquier vista y pedir «Quiero adoptar» desde el perfil o la exploración. |
 | Flujos alternativos | En la exploración, «Pasar» descarta la mascota por esa sesión (RN-017). |
 | Excepciones | Sin resultados: mensaje y opción de limpiar filtros. Una mascota deja de estar disponible mientras se ve (RN-005). |
 | Orden | De la más reciente a la más antigua. |

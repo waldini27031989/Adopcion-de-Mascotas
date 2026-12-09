@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.1 (propuesta, **pendiente de confirmación**) |
-| Estado | Las decisiones MD-01 a MD-06 son propuestas del arquitecto y no están aprobadas. |
+| Versión | 0.2 (aprobado) |
+| Estado | Las decisiones MD-01 a MD-08 están aprobadas. |
 | Relacionado con | [02-arquitectura](02-arquitectura.md) · [10-conceptual-data-model](requirements/10-conceptual-data-model.md) · [05](requirements/05-functional-requirements.md) · [07](requirements/07-business-rules.md) · [13](requirements/13-open-questions.md) |
 | Alcance | Forma exacta de los datos guardados, de los archivos de semilla y de la sesión de cada pestaña. No incluye código. |
 
@@ -134,7 +134,7 @@ Esta clave no lleva `rev`: la publicación escribe fotos y luego datos, y el con
 }
 ```
 
-El contacto no se repite en otro usuario (IC-05, D-27). No hay rol ni contraseña (RN-003, D-34).
+El contacto no se repite en otro usuario (IC-05, D-27). No hay rol ni contraseña (RN-003, D-01, D-24).
 
 ### 4.2 Pet (ENT-02)
 
@@ -192,7 +192,7 @@ El modelo **no** tiene dirección, coordenadas ni `photoIds`. La ubicación sale
 | `order` | entero ≥ 0 | Sí | La foto con `order` 0 es la principal. Único por mascota. |
 | `kind` | enumeración | Sí | `static` (archivo empaquetado) o `data` (imagen subida por el usuario). |
 | `src` | texto | Sí | Con `static`: ruta relativa, por ejemplo `seed/pets/pet-luna-1.jpg`. Con `data`: URL de datos JPEG, PNG o WebP ya reducida (D-40). |
-| `alt` | texto | Sí | Texto alternativo (RNF-018). Si el usuario no lo escribe, se genera con el nombre de la mascota. |
+| `alt` | texto | Sí | Texto alternativo (RNF-018). Si el usuario no lo escribe, se genera con el formato «{nombre}, {especie} {etapa} en {zona}» (por ejemplo «Luna, perra adulta en Albarrancho»). |
 | + control | | Sí | Sección 2. |
 
 ```json
@@ -278,7 +278,7 @@ El contador del responsable es la cantidad de solicitudes `pending` con `seenByO
 }
 ```
 
-Quitar un favorito **elimina** el registro (RF-013). Es el único borrado que el usuario puede provocar.
+Quitar un favorito **elimina** el registro (RF-013). Junto con quitar una foto al editar una mascota propia (siempre queda al menos una, INV-06), es el único borrado que el usuario puede provocar.
 
 ### 4.6 Zone (ENT-04)
 
@@ -457,7 +457,7 @@ Los números se medirán con datos reales al construir la capa de datos. Si difi
 | `schemaVersion` | contenedor | RF-021, RNF-034 |
 | Semilla | todas | RF-021, RF-022, RN-019, RN-020, RNF-035, D-36 |
 
-## 12. Decisiones por confirmar
+## 12. Decisiones adoptadas
 
 | ID | Decisión | Alternativa | Impacto de cambiarla |
 |---|---|---|---|

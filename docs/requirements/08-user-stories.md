@@ -137,7 +137,7 @@
 
 ### HU-010 — Explorar mascotas una a una
 
-**Como** interesado, **quiero** ver una mascota por tarjeta y decidir con botones o deslizando, **para** descubrir mascotas de forma ágil.
+**Como** interesado, **quiero** ver una mascota por tarjeta y decidir con botones, **para** descubrir mascotas de forma ágil.
 
 - **Reglas:** RN-016, RN-017; D-09, D-31.
 - **Criterios**
@@ -162,7 +162,7 @@
 
 - **Reglas:** RN-001, RN-005.
 - **Criterios**
-  - Dado «Gato» y «Sur», cuando filtro, entonces el catálogo, la exploración y el mapa muestran solo gatos de la zona Sur.
+  - Dado «Gato» y «Sarco», cuando filtro, entonces el catálogo, la exploración y el mapa muestran solo gatos de la zona Sarco.
   - Dado que ninguna coincide, entonces veo «Sin resultados» y puedo limpiar los filtros.
 
 ### HU-013 — Guardar mascotas favoritas
@@ -196,7 +196,7 @@
 - **Reglas:** RN-008; D-18.
 - **Criterios**
   - Dado que tengo la plataforma abierta, cuando un interesado pide adoptar en otra pestaña, entonces el indicador de «Mis mascotas» sube en menos de 1 s sin recargar.
-  - Dado que abro la solicitud, entonces el indicador baja.
+  - Dado que abro las solicitudes de esa mascota, entonces el indicador baja.
   - Dado que el aviso es solo interno, entonces no se envía nada por correo, SMS ni notificación fuera de la plataforma.
 
 ### HU-016 — Ver las solicitudes de mi mascota

@@ -1,4 +1,4 @@
-# 04 — Plan de implementación
+# 05 — Plan de implementación
 
 | Campo | Valor |
 |---|---|
@@ -62,13 +62,13 @@ Entrega:         <archivos que se crean o tocan; qué no se toca>
 | | IMP-09 | `ZoneCombobox` y publicar mascota | RF-004; RN-014, RN-015, RN-021 | Pruebas de formulario; CA-022 (texto malicioso en los campos) |
 | | IMP-10 | Editar con control de versión, disponibilidad y «Mis mascotas» | RF-005, RF-006, RF-007; RN-010, RN-012, RN-013, RN-018 | CA-017 (edición simultánea, dos pestañas) |
 | 3 Explorar | IMP-11 | Módulo `search/`: consulta, filtros y conteos | RF-012; TEC-08 | Pruebas de combinación «y», orden y conteos |
-| | IMP-12 | `PetCard`, `PetActions`, catálogo y filtros con estado por pestaña | RF-008, RF-012; RN-005 | CA-009 (catálogo) |
-| | IMP-13 | `domain/views.ts` (`PublicPet`, `PetWithContact`), perfil y `ContactCard` | RF-009; RN-006; RNF-001 | Pruebas por estado de solicitud. El contacto no aparece fuera de `ContactCard` |
+| | IMP-12 | `PublicPet` (primera parte de `domain/views.ts`), `PetCard`, `PetActions` («Me gusta» solo como botón hasta IMP-17), catálogo y filtros con estado por pestaña | RF-008, RF-012; RN-005 | CA-009 (catálogo) |
+| | IMP-13 | `PetWithContact` y la función que decide qué tipo corresponde (`domain/views.ts`), perfil y `ContactCard` | RF-009; RN-006; RNF-001 | Pruebas por estado de solicitud. El contacto no aparece fuera de `ContactCard` |
 | 4 Adopción (**MVP**) | IMP-14 | `adoptionService.request` y botón «Quiero adoptar» | RF-014; RN-004, RN-007, RN-011, RN-022 | CA-005, CA-007 |
-| | IMP-15 | Avisos, solicitudes recibidas, aceptar, rechazar y cierre automático | RF-015, RF-016, RF-017, RF-018; RN-008, RN-009, RN-010 | CA-002, CA-003, CA-004, CA-006 |
+| | IMP-15 | Avisos, solicitudes recibidas, aceptar, rechazar y cierre automático | RF-015, RF-016, RF-017, RF-018; RN-008, RN-009 (RN-010 ya se implementó en IMP-10; aquí se reutiliza su cierre) | CA-002, CA-003, CA-004, CA-006 |
 | | IMP-16 | «Mis solicitudes», indicador de resueltas y acceso al contacto | RF-019; RN-006 | CA-001 y CA-008. **Con esto pasan CA-001 a CA-008 con dos pestañas (hito de MVP)** |
 | 5 Extras (Should) | IMP-17 | Favoritos | RF-013; RN-016 | CA-011 |
-| | IMP-18 | Exploración tipo «swipe», con botones equivalentes | RF-010; RN-017; RNF-019 | CA-010 y CA-009 (exploración). Prueba con teclado |
+| | IMP-18 | Exploración Cover Flow, con botones para «Pasar» y «Me gusta» | RF-010; RN-017; RNF-019 | CA-010 y CA-009 (exploración). Prueba con teclado |
 | | IMP-19 | Mapa con un marcador por zona, cargado en diferido | RF-011; AD-15; RN-014 | CA-012, CA-020 y CA-009 (mapa) |
 | | IMP-20 | Restaurar datos de demostración | RF-022; RN-019 | CA-016. Una sesión sin usuario vuelve al acceso (D-32) |
 
@@ -83,7 +83,7 @@ Los hitos coinciden con [15](requirements/15-mvp-and-roadmap.md): el MVP termina
 | Nombre y remoto del repositorio | Hacen falta antes de IMP-01 para fijar la base de la ruta en GitHub Pages. |
 | Versiones de las librerías | Se fijan en IMP-01, comprobando que `react-leaflet` sea compatible con la versión de React instalada. |
 | Fotos de ejemplo (PA-11, AD-16) | Imágenes generadas o de licencia libre. Si no hay, marcadores de posición hasta resolverlo. Se necesitan en IMP-05. |
-| Archivo de zonas | Se mueve de la raíz a `data/source/` en IMP-03. |
+| Archivo de zonas | Se mueve de `src/data/` a `data/source/` en IMP-03. |
 
 ## 3. Fase 6 — Pruebas y corrección de errores
 
