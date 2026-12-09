@@ -4,7 +4,7 @@ Guía para Claude Code en este repositorio. Es solo el punto de entrada: el deta
 
 ## Estado actual
 
-Demo **solo frontend** de una plataforma web de adopción de mascotas (React + TypeScript + Vite + Tailwind, Leaflet/OpenStreetMap, Lucide). IMP-01 a IMP-03 hechos: proyecto base con TypeScript estricto, Tailwind 4, ESLint con reglas de capas y de almacenamiento, y Vitest; `domain/` con tipos, errores y validadores (RN-001, RN-015) e `i18n/es.ts` inicial. Zonas: origen en `data/source/`, catálogo en `src/data/zones/` (generado con `npm run build:zones`).
+Demo **solo frontend** de una plataforma web de adopción de mascotas (React + TypeScript + Vite + Tailwind, Leaflet/OpenStreetMap, Lucide). IMP-01 a IMP-04 hechos: proyecto base con TypeScript estricto, Tailwind 4, ESLint con reglas de capas y de almacenamiento, y Vitest; `domain/` con tipos, errores y validadores (RN-001, RN-015) e `i18n/es.ts` inicial. Persistencia en `src/data/persistence.ts` (`createPersistence`, `transact`, control de versión; sin semilla ni sincronización entre pestañas aún). Zonas: origen en `data/source/`, catálogo en `src/data/zones/` (generado con `npm run build:zones`).
 
 ## Comandos
 
