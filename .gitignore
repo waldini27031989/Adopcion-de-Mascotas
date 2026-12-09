@@ -1,0 +1,29 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+
+# Test output
+coverage
+playwright-report
+test-results
+
+# Local overrides (e.g. .env.local, .claude/settings.local.json)
+*.local
+
+# Logs
+*.log
+
+# Environment variables (keep the example template)
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+
+# Editor files (keep shared extension recommendations)
+.idea/
+.vscode/*
+!.vscode/extensions.json
