@@ -2,7 +2,9 @@
 paths:
   - "docs/**"
   - "CLAUDE.md"
+  - "AGENTS.md"
   - ".claude/**"
+  - ".agents/**"
 ---
 # Mantenimiento de la documentación
 
