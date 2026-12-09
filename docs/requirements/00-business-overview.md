@@ -10,7 +10,7 @@
 
 ## 1. Resumen
 
-Plataforma web **demostrativa** para la ciudad de **Cochabamba** donde personas naturales publican mascotas (perros y gatos) para adopción y otras personas las exploran y piden adoptarlas. El responsable de la mascota **decide** a quién entregarla: solo cuando acepta una solicitud, el interesado accede a su contacto.
+Plataforma web **demostrativa** para **Cochabamba** (incluye barrios de Tiquipaya, D-41) donde personas naturales publican mascotas (perros y gatos) para adopción y otras personas las exploran y piden adoptarlas. El responsable de la mascota **decide** a quién entregarla: solo cuando acepta una solicitud, el interesado accede a su contacto.
 
 La plataforma se usa de forma **multiusuario simulada**: varias sesiones simultáneas (una por pestaña), cada una con un usuario distinto, comparten los mismos datos y se actualizan entre sí sin recargar.
 
@@ -49,8 +49,8 @@ La plataforma se usa de forma **multiusuario simulada**: varias sesiones simult�
 | Clase | Contenido |
 |---|---|
 | **Confirmada** | Ver el registro de decisiones D-01 a D-41 en [13-open-questions.md](13-open-questions.md). |
-| **Hipótesis** | Evaluador: docente o jurado del diplomado (H-01). Un mismo usuario puede ser responsable e interesado según la situación (confirmado en D-23, sin tipo fijo). Alrededor de 12 mascotas y 4 usuarios de ejemplo (H-02). |
-| **Desconocida** | Rúbrica oficial de evaluación, lista final de zonas, tamaño máximo de fotos (ver PA en [13-open-questions.md](13-open-questions.md)). |
+| **Hipótesis** | Evaluador: docente o jurado del diplomado (H-01). Un mismo usuario puede ser responsable e interesado según la situación (confirmado en D-23, sin tipo fijo). |
+| **Desconocida** | Rúbrica oficial de evaluación (PA-02), nombres de los datos de ejemplo (PA-11) y conexión a internet en la demostración (PA-12); ver [13-open-questions.md](13-open-questions.md). La lista de zonas (D-41) y el tamaño de fotos (D-40) ya están resueltos. |
 
 ## 6. Índice de documentos
 

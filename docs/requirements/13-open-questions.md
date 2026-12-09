@@ -33,7 +33,7 @@ Este documento es la fuente de verdad de las decisiones. Si otro documento contr
 | ~~D-11~~ | ~~La solicitud no tiene estados.~~ **Reemplazada por D-17.** | — |
 | D-12 | Existe «Mis solicitudes» con estado de cada una. | RF-019 |
 | D-13 | Un favorito no disponible sigue visible, marcado «ya no disponible». | RF-013 |
-| D-14 | La plataforma opera solo en Cochabamba. | RES-02 |
+| D-14 | La plataforma opera solo en Cochabamba; el área incluye barrios de Tiquipaya (D-41). | RES-02 |
 | D-15 | La ubicación del mapa es aproximada. | RN-014, RF-011 |
 | D-16 | Calidad: móvil, tablet y escritorio; solo español; accesibilidad básica; filtros en menos de 2 s; sincronización en menos de 1 s (métricas por validar). | [06](06-non-functional-requirements.md) |
 | D-17 | Flujo de solicitud con decisión del responsable: «Quiero adoptar» → aviso → «Dar en adopción» o «Rechazar» → el contacto se libera solo si se acepta. | RF-014, RF-017, RN-006, RN-008 |
@@ -69,7 +69,7 @@ Definidas por el analista por delegación del cliente y mantenidas sin objeción
 | ID | Tema | Dónde quedó |
 |---|---|---|
 | P-01 | Gestión del responsable en «Mis mascotas», por su sesión activa. | RF-007, RF-016 |
-| P-02 | Datos de la solicitud: nombre, un medio de contacto, mensaje opcional y fecha. | RF-014 |
+| P-02 | Datos de la solicitud: interesado (nombre y contacto tomados de su perfil), mensaje opcional y fecha. | RF-014 |
 | P-03 | Datos adicionales: tamaño, vacunación, esterilización y convivencia (con niños y con otras mascotas). | RF-004 |
 | P-04 | El responsable edita todo y cambia la disponibilidad en ambos sentidos, pero no elimina. | RF-005, RF-006, RN-013 |
 | P-05 | Campos obligatorios y descripción de hasta 500 caracteres. | RN-015 |

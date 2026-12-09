@@ -13,7 +13,7 @@
 | SUP-02 | Quien evalúa dispone de internet durante la demostración, al menos para el mapa base. | El mapa no se dibuja (RNF-011, PA-12). |
 | SUP-03 | Los datos de ejemplo son ficticios y no contienen datos personales reales. | Riesgo de privacidad (RIE-07). |
 | SUP-04 | Los responsables son personas naturales (D-04). | Habría que revisar datos y expectativas (POST-02). |
-| SUP-05 | La plataforma opera solo en Cochabamba y en español (D-14, D-16). | No hay soporte de otras ciudades ni idiomas. |
+| SUP-05 | La plataforma opera solo en Cochabamba (incluidos barrios de Tiquipaya) y en español (D-14, D-41, D-16). | No hay soporte de otras ciudades ni idiomas. |
 | SUP-06 | La entrega y el seguimiento de una adopción ocurren fuera de la plataforma. | Ninguno: es parte del alcance. |
 | SUP-07 | Un usuario puede publicar mascotas y también pedir adoptar (D-23). | — |
 
@@ -22,7 +22,7 @@
 | ID | Restricción | Origen |
 |---|---|---|
 | RES-01 | Versión demostrativa; no se opera con datos reales de producción. | [01](01-business-context.md) |
-| RES-02 | Una sola ciudad: Cochabamba. | D-14 |
+| RES-02 | Un solo ámbito: Cochabamba, incluidos barrios de Tiquipaya. | D-14, D-41 |
 | RES-03 | Solo perros y gatos. | RN-001 |
 | RES-04 | Sin validación de identidad, chat, seguimiento posterior ni administración. | [02](02-scope.md) |
 | RES-05 | Sin backend, sin API y sin base de datos real. | Visión original |
@@ -41,7 +41,7 @@ Estas decisiones llegaron con la solicitud de simulación multiusuario. No son r
 | TEC-03 | Los datos iniciales salen de archivos JSON. Se usan solo si no hay datos guardados; nunca los sobrescriben. Pasos: verificar si hay datos guardados; si existen, usarlos; si no, cargar el JSON y guardarlo. | RF-021, RN-020 |
 | TEC-04 | Sincronización mediante el evento nativo `storage` de la ventana, en un servicio centralizado, sin polling. Ese evento no se dispara en la pestaña que origina el cambio, así que esa pestaña actualiza su propio estado directamente. | RF-020, RNF-007 |
 | TEC-05 | Capa de persistencia centralizada con operaciones de consulta, consulta por identificador, creación, modificación, eliminación, suscripción a cambios y restauración. Ningún módulo funcional accede directamente al almacenamiento. | RNF-025 |
-| TEC-06 | Identificadores únicos que no dependen de posiciones en listas; campos `version`, `updatedAt` y `updatedBy`; control optimista de versión; sin suponer transacciones ni bloqueos en el almacenamiento. | RF-023, RN-018, RNF-027, RNF-030, RNF-031 |
+| TEC-06 | Identificadores únicos que no dependen de posiciones en listas; campos `version`, `updatedAt` y `updatedBy`; control optimista de versión; sin suponer transacciones ni bloqueos en el almacenamiento (las operaciones multi-registro se agrupan en una sola escritura, ver 02 §6.3). | RF-023, RN-018, RNF-027, RNF-030, RNF-031 |
 | TEC-07 | Pila tecnológica de la visión original: React, TypeScript, Vite, Tailwind CSS, Leaflet, OpenStreetMap y Lucide React. | [docs/01-vision-y-alcance.md](../01-vision-y-alcance.md) |
 | TEC-08 | La búsqueda y los filtros usan lógica del lado del cliente que imita un motor de búsqueda. No se usa un servidor de búsqueda real. | RF-012, EXC-09 |
 

@@ -246,7 +246,7 @@ Mobile-first. RNF-021: funciona desde **360 px** sin desplazamiento horizontal.
 
 | Punto de corte | Dispositivo | Contenedor | Catálogo | Navegación |
 |---|---|---|---|---|
-| < 640 px | Móvil | Ancho completo, margen 16 px | 1 columna (tarjeta horizontal compacta) o 2 columnas de tarjeta vertical corta (VD-07) | Barra inferior de 5 elementos |
+| < 640 px | Móvil | Ancho completo, margen 16 px | 2 columnas de tarjeta vertical corta; 1 columna con texto muy grande (VD-07) | Barra inferior de 5 elementos |
 | 640–1023 px | Tablet | Margen 24 px | 2 columnas | Barra inferior; filtros en panel plegable |
 | 1024–1279 px | Escritorio | Máx. 1120 px centrado | 3 columnas | Barra superior; filtros en una fila horizontal sobre la rejilla (chips y desplegables) |
 | ≥ 1280 px | Escritorio amplio | Máx. 1280 px centrado | 4 columnas | Barra superior; filtros en columna lateral fija |
@@ -268,9 +268,9 @@ La plataforma no tiene navegación anónima (D-35): toda pestaña pasa primero p
 flowchart TD
     ACC["#/acceso<br/>Elegir o registrar usuario"]
     EXP["#/explorar<br/>selector de vista"]
-    CAT["/catalogo<br/>Catálogo"]
-    EXPL["/exploracion<br/>Cover Flow"]
-    MAP["/mapa<br/>Mapa"]
+    CAT["#/explorar/catalogo<br/>Catálogo"]
+    EXPL["#/explorar/exploracion<br/>Cover Flow"]
+    MAP["#/explorar/mapa<br/>Mapa"]
     DET["#/mascotas/:id<br/>Perfil"]
     PUB["#/publicar<br/>Publicar mascota"]
     MM["#/mis-mascotas<br/>Mis mascotas"]
@@ -311,7 +311,7 @@ La solicitud es el objetivo del producto: **«Solicitudes» es un elemento de pr
 | **Favoritos** | `#/favoritos` | Enlace | Dentro de «Yo» |
 | **Yo** (menú) | Menú: Favoritos (móvil), cambiar usuario, restaurar datos de demostración | Avatar con el nombre | Icono `circle-user-round` |
 
-- En **Mis mascotas**, el `NoticeBadge` muestra la cantidad de **solicitudes pendientes recibidas** y se actualiza en vivo (RF-015, RF-020).
+- En **Mis mascotas**, el `NoticeBadge` muestra la cantidad de **solicitudes pendientes sin ver** (`seenByOwner = false`, [03](03-modelo-de-datos.md) §4.4), se actualiza en vivo (RF-015, RF-020) y baja al abrir las solicitudes de esa mascota.
 - En **Solicitudes**, el `NoticeBadge` muestra las solicitudes **resueltas sin ver** (D-30), de modo que el interesado vea la respuesta sin abrir ningún menú. La lista las resalta.
 - Sin avisos, ningún contador se muestra. El número va con texto accesible («2 solicitudes nuevas»).
 - El elemento activo se marca con **píldora Lime + texto en negrita**, no solo con color.
@@ -323,6 +323,8 @@ La solicitud es el objetivo del producto: **«Solicitudes» es un elemento de pr
 Debajo de la cabecera de **Explorar**, un control segmentado con tres opciones y etiqueta + icono: `layout-grid` Catálogo · `layers` Exploración · `map` Mapa. Los **filtros se conservan** al cambiar de vista (RF-012) y se guardan por pestaña (`adopt.filters`).
 
 ## 9. Wireframes por pantalla
+
+Los nombres, especies y zonas de los wireframes son ilustrativos; los datos de ejemplo reales están en [03, sección 9](03-modelo-de-datos.md).
 
 Convenciones: `[ Botón ]` acción, `( ) ` opción, `▓` foto, `▼` desplegable, `◉` activo, `♡` favorito. Se muestra móvil (360 px) y, cuando cambia, escritorio.
 
@@ -356,6 +358,7 @@ Pantalla dividida: a la izquierda (escritorio) un héroe Plum con un mosaico de 
 
 - «Registrarme» abre una hoja inferior (móvil) o modal (escritorio) con **Nombre** y **Teléfono o correo** (al menos uno). Errores en línea: «Escribe tu nombre.», «Indica un teléfono o un correo.», «Ese contacto ya está registrado.» (D-27).
 - La nota de «sin contraseña» es visible y honesta (RIE-02, RNF-005).
+- Bajo la lista figura el enlace secundario «Restaurar datos de demostración» (RF-022), con el mismo diálogo de 9.12.
 
 ### 9.2 Barra de filtros (común a las tres vistas, RF-012)
 
@@ -375,7 +378,7 @@ Escritorio ≥ 1280 px (columna lateral)       Móvil (chips + panel)
 └───────────────────┘
 ```
 
-- **Especie:** perro/gato. **Etapa:** cachorro, joven, adulto, senior (selección múltiple en chips). **Zona:** lista de zonas de Cochabamba con escritura para filtrar la lista (el catálogo de zonas sale de D-41).
+- **Especie:** perro/gato. **Etapa:** cachorro, joven, adulto, senior (un solo valor a la vez, en chips; pulsar de nuevo lo quita). **Zona:** lista de zonas de Cochabamba con escritura para filtrar la lista (el catálogo de zonas sale de D-41). Cada opción muestra barrio y municipio: 15 nombres se repiten entre Cochabamba y Tiquipaya.
 - El contador de resultados se anuncia con `aria-live="polite"`.
 - Los filtros activos se muestran como chips Plum-100 con `x` para quitarlos; «Limpiar» los quita todos.
 - Orden por defecto: más reciente primero.
@@ -489,7 +492,7 @@ Móvil                                 Escritorio (2 columnas)
 - **Bloque de contacto (`ContactCard`)** tiene tres estados:
   1. *Bloqueado* (sin solicitud o pendiente): candado + «El contacto se desbloquea si {responsable} acepta tu solicitud.»
   2. *Visible* (solicitud aceptada): nombre y teléfono/correo con botones «Copiar» (RN-006, RF-019).
-  3. *Propia* (el responsable ve su perfil desde «Mis mascotas»): no se muestra el bloque.
+  3. *Propia* (el responsable ve su perfil desde «Mis mascotas»): se muestra su propio contacto, sin botón «Copiar» y sin acciones de adopción.
 - El botón **Quiero adoptar** (la única acción Lime de la pantalla) cambia según el estado del usuario: normal → «Quiero adoptar»; pendiente → «Solicitud enviada» (deshabilitado, con `clock`); rechazada → «No disponible para ti» con explicación; aceptada → «¡Aceptada!» y se ve el contacto.
 - Mascota no disponible (acceso por enlace): se informa con un aviso y se desactivan las acciones (RN-005).
 
@@ -656,6 +659,8 @@ Los componentes de `components/` no conocen servicios ni datos: reciben todo por
 | Estado | Solo si no disponible | No | No | Sí (`StatusBadge`) |
 | Acción primaria | Ninguna (abre el perfil) | En `PetActions` bajo el carrusel | «Ver perfil» (secundario) | Según la pantalla |
 
+La zona se muestra como «Barrio» y, solo si el nombre existe en los dos municipios, como «Barrio, Tiquipaya».
+
 Todas las fotos llevan texto alternativo con el formato «Luna, gata joven en Sarco» (RNF-018). Texto sobre foto: siempre con degradado Plum a ≥ 60 % de opacidad detrás.
 
 ## 11. Experiencia de usuario
@@ -745,7 +750,7 @@ Checklist de aceptación visual (RNF-018, RNF-019, RNF-020, RNF-021).
 | Teclado | Todo alcanzable y operable | Orden lógico; Cover Flow con flechas, `P`, `L`, `Enter`; diálogos con foco atrapado y cierre con `Esc`. |
 | Foco visible | Siempre | Anillo de 3 px, 3:1 contra el fondo. |
 | Gestos | Alternativa con botón | Deslizar = botones Pasar / Me gusta; arrastrar de lado = flechas y puntos. |
-| Imágenes | Texto alternativo | «Luna, gata joven en Sarco»; fotos decorativas con `alt=""`. |
+| Imágenes | Texto alternativo | «Luna, gata joven en Sarco»; imágenes puramente decorativas (no las fotos de mascotas) con `alt=""`. |
 | Formularios | Etiqueta visible, ayuda, error asociado | `label`, `aria-describedby`, resumen de errores enfocable. |
 | Lector de pantalla | Cambios en vivo anunciados | `aria-live="polite"` para contador de resultados, `role="status"` en toasts, `role="alertdialog"` en confirmaciones. |
 | Tamaño táctil | ≥ 44 × 44 px | Botones y chips; acciones de exploración 56 px. |

@@ -31,7 +31,7 @@ Una regla de negocio describe una política que condiciona el comportamiento, in
 | ID | Nombre | Descripción | Condición | Comportamiento esperado | Excepciones | RF |
 |---|---|---|---|---|---|---|
 | RN-016 | Favoritos privados | «Me gusta», favorito e interés son un solo concepto, personal del interesado. El responsable no los ve. | Al marcar un favorito. | Se guarda para el usuario. Si la mascota deja de estar disponible, sigue en la lista marcada «ya no disponible». | No se puede marcar como favorita una mascota propia. | RF-008, RF-010, RF-013 |
-| RN-017 | «Pasar» dura la sesión | «Pasar» oculta una mascota de la exploración durante esa sesión de la pestaña. | Al pasar en la exploración. | No vuelve a aparecer hasta una nueva sesión. No se guarda de forma permanente. | Ninguna. | RF-010 |
+| RN-017 | «Pasar» dura la sesión | «Pasar» oculta una mascota de la exploración durante esa sesión de la pestaña. | Al pasar en la exploración. | No vuelve a aparecer mientras dure la sesión de la pestaña, también tras recargarla. No se guarda de forma permanente: una pestaña nueva empieza sin pasadas. | Ninguna. | RF-010 |
 
 ## 4. Reglas de la solicitud de adopción
 

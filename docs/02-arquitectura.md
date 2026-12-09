@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.1 (propuesta, **pendiente de confirmación**) |
-| Estado | Ninguna decisión de este documento está aprobada. Las decisiones AD-01 a AD-16 son propuestas del arquitecto y se confirman en la sección 12. |
+| Versión | 0.2 (aprobada) |
+| Estado | Las decisiones AD-01 a AD-16 están aprobadas. Si el código obliga a cambiar una, se actualiza primero este documento. |
 | Entrada | [requisitos](requirements/00-business-overview.md), en especial [05](requirements/05-functional-requirements.md), [06](requirements/06-non-functional-requirements.md), [10](requirements/10-conceptual-data-model.md), [12](requirements/12-assumptions-and-constraints.md) (TEC-01 a TEC-08) y [13](requirements/13-open-questions.md) (D-01 a D-41) |
 | Alcance | Tecnologías, estructura de archivos, módulos y responsabilidades. No incluye código. |
 
@@ -60,6 +60,7 @@ flowchart TD
     UI --> SVC
     HOOKS --> DATA
     HOOKS --> SRCH
+    HOOKS --> SES
     SVC --> DOM
     SVC --> DATA
     SVC --> SES
@@ -79,7 +80,7 @@ Reglas de dependencia (se comprueban con el linter):
 
 ```
 proyecto-final-1/
-├── data/source/barrios_cochabamba.json   # origen de las zonas (se mueve desde la raíz)
+├── data/source/barrios_cochabamba.json   # origen de las zonas (se mueve desde src/data/ en IMP-03)
 ├── scripts/build-zones.mjs               # genera src/data/seed/zones.json
 ├── public/seed/pets/                     # fotos de ejemplo como archivos estáticos
 ├── e2e/                                  # pruebas Playwright con dos pestañas
@@ -169,7 +170,7 @@ Expone, por colección: `get`, `getById`, `create`, `update`, `delete`, `subscri
 |---|---|
 | `create` | Asigna `id` único, `version = 1`, fechas y `updatedBy`. |
 | `update(id, cambios, versionEsperada)` | Falla con conflicto si la versión actual no coincide (RN-018). Si coincide, incrementa `version` y actualiza `updatedAt` y `updatedBy`. |
-| `delete` | Ningún servicio elimina mascotas (RN-013). Solo la usan `favoriteService`, al quitar un favorito (RF-013), y `reset`. |
+| `delete` | Ningún servicio elimina mascotas (RN-013). Solo la usan `favoriteService`, al quitar un favorito (RF-013), `photoService`/`petService`, al quitar una foto de una mascota propia (siempre queda al menos una, INV-06), y `reset`. |
 | `subscribe` | Avisa de cambios propios y ajenos con la misma firma (sección 6.4). |
 | `reset` | Reemplaza todo por los datos iniciales en una sola escritura (RF-022, RNF-035). |
 
@@ -228,7 +229,7 @@ Los identificadores son UUID generados con la API del navegador, nunca posicione
 | Paso | Detalle |
 |---|---|
 | 1. Leer | `data/source/barrios_cochabamba.json` (509 registros, MultiPolygon). |
-| 2. Corregir nombres | Recodificar los 25 nombres con codificación dañada («URKUPIÃ‘A» a «URKUPIÑA»). |
+| 2. Corregir nombres | Recodificar los 25 registros (16 nombres distintos) con codificación dañada («URKUPIÃ‘A» a «URKUPIÑA»). |
 | 3. Unir | Agrupar por municipio y nombre: quedan 453 zonas. Un barrio con varias piezas es una sola zona. |
 | 4. Punto representativo | Calcular un punto **dentro** del polígono (el de mayor área si hay varios), no el centro del rectángulo envolvente, que puede caer fuera del barrio. Se redondea a pocos decimales: es aproximado a propósito (RN-014). |
 | 5. Salida | `{ id, name, municipality, province, lat, lng }` por zona. El id es un texto estable, por ejemplo `cochabamba--albarrancho`. Sin contornos. |
@@ -257,7 +258,7 @@ El contacto del responsable no se oculta con condiciones en pantalla: **ni siqui
 | Tipo | Contenido | Quién lo recibe |
 |---|---|---|
 | `PublicPet` | Todos los datos de la mascota **sin** contacto | Tarjeta, catálogo, exploración, mapa, perfil |
-| `PetWithContact` | `PublicPet` más contacto | Solo `ContactCard`, y solo si el usuario es el responsable o tiene una solicitud **Aceptada** |
+| `PetWithContact` | `PublicPet` más contacto | Solo `ContactCard`, y solo si el usuario es el responsable (ve su propio contacto) o tiene una solicitud **Aceptada** |
 
 Una única función de dominio decide qué tipo corresponde. Los componentes de tarjeta solo aceptan `PublicPet`, de modo que el compilador impide mostrar el contacto por error. La función se cubre con pruebas para cada estado de solicitud (Pendiente, Rechazada, Aceptada) y para cada tipo de usuario.
 
@@ -276,7 +277,7 @@ Como los datos están en el navegador, esto es una protección de interfaz y no 
 | `favoriteService` | Marcar y desmarcar (RN-016); impide favoritar lo propio. | 013 |
 | `noticeService` | Calcula los contadores de solicitudes nuevas para el responsable y de resueltas no vistas para el interesado, y las marca como vistas. | 015, 019 |
 | `demoService` | Restaurar datos de demostración con confirmación previa (RN-019). | 022 |
-| `browseService` | Arma las candidatas por usuario y aplica el motor de búsqueda. | 008, 010, 011, 012 |
+| `browseService` | Solo lectura (no escribe). Arma las candidatas por usuario y aplica el motor de búsqueda; lo invoca `useSearch`. | 008, 010, 011, 012 |
 
 Los avisos **no** tienen almacén propio: se derivan de las solicitudes (`seenByOwner`, `seenByRequester`, ENT-05). Así se sincronizan solos entre pestañas.
 
@@ -286,7 +287,7 @@ Los avisos **no** tienen almacén propio: se derivan de las solicitudes (`seenBy
 |---|---|---|---|
 | `auth` | `LoginPage`, `UserPicker`, `RegisterForm` | Elegir un usuario de ejemplo o registrarse. Es lo único accesible sin sesión (RN-002). Ofrece también restaurar datos. | 001, 002, 022 |
 | `pets` | `PublishPetPage`, `EditPetPage`, `MyPetsPage`, `PetForm`, `PhotoUploader`, `ZoneCombobox` | Formulario único en una pantalla (RNF-015), con aviso de conflicto y de espacio. | 004 a 007 |
-| `browse` | `BrowseLayout`, `CatalogView`, `SwipeView`, `MapView`, `FilterBar` | Presentar los resultados de búsqueda en tres vistas. El selector de vista y los filtros son comunes. | 008, 010 a 012 |
+| `browse` | `BrowseLayout`, `CatalogView`, `CoverFlowView`, `MapView`, `FilterBar` | Presentar los resultados de búsqueda en tres vistas. El selector de vista y los filtros son comunes. | 008, 010 a 012 |
 | `pet-detail` | `PetDetailPage` | Perfil completo y acciones. Muestra `ContactCard` solo si corresponde. | 009 |
 | `requests` | `ReceivedRequestsPage`, `MyRequestsPage`, `RequestDialog`, `ResolveDialog` | Enviar, resolver y consultar solicitudes, con confirmaciones (RNF-016). | 014, 016, 017, 019 |
 | `favorites` | `FavoritesPage` | Lista con la marca «ya no disponible». | 013 |
@@ -302,8 +303,8 @@ Los avisos **no** tienen almacén propio: se derivan de las solicitudes (`seenBy
 | `ContactCard` | Único lugar donde se muestra un contacto. |
 | `AppShell`, `NavBar`, `NoticeBadge` | Estructura, navegación y contadores en vivo (RF-015). |
 | `Dialog`, `ConfirmDialog`, `Toast` | Confirmaciones con explicación (RNF-016) y avisos. |
-| `EmptyState`, `ErrorState`, `LoadingState` | Estados de vacío, error y carga en toda vista (RNF-017). |
-| `ConflictBanner` | Aviso de «modificado en otra sesión» con acción de recargar (RN-018). |
+| `EmptyState`, `ErrorState`, `Skeleton` | Estados de vacío, error y carga en toda vista (RNF-017). |
+| `ConflictBanner` | Variante de `Banner` para «modificado en otra sesión» con acción de recargar (RN-018). El catálogo completo de componentes visuales (`CoverFlow`, `PhotoGallery`, `FilterBar`, `ViewSwitcher`, `IconButton`, `BottomBar`, `Banner`...) está en [04-prototipado-visual, sección 10](04-prototipado-visual.md). |
 | `Field`, `Button`, `Select`, `Combobox` | Controles accesibles reutilizables (RNF-018). |
 
 ### 10.4 Hooks (`hooks/`)
@@ -354,12 +355,12 @@ Sigue las olas de [15](requirements/15-mvp-and-roadmap.md); la arquitectura las 
 | Ola | Construir | Verifica |
 |---|---|---|
 | 0 | Proyecto Vite, linter con reglas de capas, script de zonas, textos y tipos de dominio | Compila, lint y pruebas vacías en verde |
-| 1 | `data/` completo, semilla, `session/`, `authService`, acceso, sincronización | CA-013, CA-014, CA-015 |
+| 1 | `data/` completo, semilla, `session/`, `authService`, acceso, sincronización | CA-013, CA-014, CA-015, CA-018, CA-021 |
 | 2 | `petService`, `photoService`, formularios y «Mis mascotas» | CA-017, CA-019, CA-022 |
 | 3 | `search/`, `PetCard`, catálogo, perfil, `ZoneCombobox`, filtros | CA-009 (catálogo) |
 | 4 | `adoptionService`, avisos, solicitudes recibidas y propias, contacto | **CA-001 a CA-008** (hito de MVP) |
 | 5 | Exploración, mapa, favoritos, restaurar | CA-009 a CA-012, CA-016, CA-020 |
-| 6 | Medición de RNF-006 y RNF-007, ajustes y revisión final | CA-018, CA-021 |
+| 6 | Medición de RNF-006 y RNF-007, ajustes y revisión final | Repaso de CA-001 a CA-022 |
 
 ### 12.2 Cobertura de requisitos no funcionales
 
@@ -375,7 +376,7 @@ Sigue las olas de [15](requirements/15-mvp-and-roadmap.md); la arquitectura las 
 | RNF-029, RNF-032, RNF-035 | `transact` en una sola clave, semilla con ids fijos |
 | RNF-034 | Flujo de arranque con datos dañados |
 
-### 12.3 Decisiones por confirmar
+### 12.3 Decisiones adoptadas y su alternativa
 
 | ID | Decisión | Alternativa | Impacto de cambiarla |
 |---|---|---|---|
@@ -384,7 +385,7 @@ Sigue las olas de [15](requirements/15-mvp-and-roadmap.md); la arquitectura las 
 | AD-08 | Playwright para pruebas con dos pestañas | Probar solo con simulación de eventos | CA-001 quedaría sin prueba real |
 | AD-12 | Una clave de datos y otra de fotos, con fotos en LocalStorage | Fotos en IndexedDB | Bajo ahora (un repositorio); alto si se descubre tarde |
 | AD-13 | Filtros y «pasadas» en SessionStorage de la pestaña | Filtros en la dirección | Bajo |
-| AD-14 | Selector con búsqueda para las 453 zonas; un valor por filtro en la interfaz | Lista corta de zonas agrupadas | Medio en usabilidad |
+| AD-14 | Selector con búsqueda para las 453 zonas, cada opción con barrio y municipio (15 nombres se repiten entre Cochabamba y Tiquipaya); un valor por filtro en la interfaz | Lista corta de zonas agrupadas | Medio en usabilidad |
 | AD-15 | El mapa muestra **un marcador por zona** con el número de mascotas y una lista al abrirlo | Dispersar marcadores alrededor del punto | Respeta RN-014: nunca sugiere una ubicación más exacta que la zona |
 | AD-16 | Fotos de ejemplo como archivos estáticos con licencia libre o generadas | Incrustarlas en el JSON de semilla, que consumiría cuota | Alto en espacio |
 
