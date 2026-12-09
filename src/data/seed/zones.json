@@ -1,0 +1,3626 @@
+[
+  {
+    "id": "cochabamba--1-de-mayo",
+    "name": "1 DE MAYO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4708,
+    "lng": -66.2085
+  },
+  {
+    "id": "cochabamba--10-de-febrero",
+    "name": "10 DE FEBRERO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4135,
+    "lng": -66.1128
+  },
+  {
+    "id": "cochabamba--10-de-febrero-i",
+    "name": "10 DE FEBRERO I",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.438,
+    "lng": -66.1176
+  },
+  {
+    "id": "cochabamba--10-de-febrero-ii",
+    "name": "10 DE FEBRERO II",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4378,
+    "lng": -66.1147
+  },
+  {
+    "id": "cochabamba--11-de-julio",
+    "name": "11 DE JULIO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4051,
+    "lng": -66.1879
+  },
+  {
+    "id": "cochabamba--12-de-octubre",
+    "name": "12 DE OCTUBRE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4431,
+    "lng": -66.1179
+  },
+  {
+    "id": "cochabamba--14-de-septiembre",
+    "name": "14 DE SEPTIEMBRE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3764,
+    "lng": -66.1678
+  },
+  {
+    "id": "cochabamba--16-de-julio",
+    "name": "16 DE JULIO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4659,
+    "lng": -66.1644
+  },
+  {
+    "id": "cochabamba--18-de-mayo",
+    "name": "18 DE MAYO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.384,
+    "lng": -66.1792
+  },
+  {
+    "id": "cochabamba--21-de-diciembre",
+    "name": "21 DE DICIEMBRE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4542,
+    "lng": -66.1599
+  },
+  {
+    "id": "cochabamba--24-de-junio",
+    "name": "24 DE JUNIO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4551,
+    "lng": -66.158
+  },
+  {
+    "id": "cochabamba--27-de-mayo",
+    "name": "27 DE MAYO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3533,
+    "lng": -66.1672
+  },
+  {
+    "id": "cochabamba--27-de-mayo-policial",
+    "name": "27 DE MAYO POLICIAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3495,
+    "lng": -66.1689
+  },
+  {
+    "id": "cochabamba--5-de-octubre",
+    "name": "5 DE OCTUBRE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4351,
+    "lng": -66.1308
+  },
+  {
+    "id": "cochabamba--9-de-abril",
+    "name": "9 DE ABRIL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3985,
+    "lng": -66.1448
+  },
+  {
+    "id": "cochabamba--aeropuerto",
+    "name": "AEROPUERTO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.409,
+    "lng": -66.1694
+  },
+  {
+    "id": "cochabamba--albarrancho",
+    "name": "ALBARRANCHO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4377,
+    "lng": -66.2216
+  },
+  {
+    "id": "cochabamba--almanza",
+    "name": "ALMANZA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.488,
+    "lng": -66.1538
+  },
+  {
+    "id": "cochabamba--altamira",
+    "name": "ALTAMIRA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3615,
+    "lng": -66.148
+  },
+  {
+    "id": "cochabamba--alto-alianza",
+    "name": "ALTO ALIANZA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4387,
+    "lng": -66.1127
+  },
+  {
+    "id": "cochabamba--alto-aranjuez",
+    "name": "ALTO ARANJUEZ",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3596,
+    "lng": -66.1468
+  },
+  {
+    "id": "cochabamba--alto-buena-vista",
+    "name": "ALTO BUENA VISTA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4707,
+    "lng": -66.1559
+  },
+  {
+    "id": "cochabamba--alto-candelaria",
+    "name": "ALTO CANDELARIA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3388,
+    "lng": -66.171
+  },
+  {
+    "id": "cochabamba--alto-cochabamba",
+    "name": "ALTO COCHABAMBA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4236,
+    "lng": -66.1446
+  },
+  {
+    "id": "cochabamba--alto-kara-kara",
+    "name": "ALTO KARA KARA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.479,
+    "lng": -66.1306
+  },
+  {
+    "id": "cochabamba--alto-mirador",
+    "name": "ALTO MIRADOR",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4537,
+    "lng": -66.1088
+  },
+  {
+    "id": "cochabamba--alto-miraflores",
+    "name": "ALTO MIRAFLORES",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4556,
+    "lng": -66.1129
+  },
+  {
+    "id": "cochabamba--alto-queru-queru",
+    "name": "ALTO QUERU QUERU",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3689,
+    "lng": -66.1517
+  },
+  {
+    "id": "cochabamba--alto-san-isidro",
+    "name": "ALTO SAN ISIDRO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4707,
+    "lng": -66.1519
+  },
+  {
+    "id": "cochabamba--alto-sebastian-pagador",
+    "name": "ALTO SEBASTIAN PAGADOR",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4461,
+    "lng": -66.1106
+  },
+  {
+    "id": "cochabamba--america-oeste",
+    "name": "AMERICA OESTE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3715,
+    "lng": -66.1694
+  },
+  {
+    "id": "cochabamba--amig",
+    "name": "AMIG",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4073,
+    "lng": -66.1869
+  },
+  {
+    "id": "cochabamba--andrada",
+    "name": "ANDRADA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3529,
+    "lng": -66.1411
+  },
+  {
+    "id": "cochabamba--anexo-serrato",
+    "name": "ANEXO SERRATO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4507,
+    "lng": -66.1475
+  },
+  {
+    "id": "cochabamba--aranjuez",
+    "name": "ARANJUEZ",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3762,
+    "lng": -66.1461
+  },
+  {
+    "id": "cochabamba--arrumani",
+    "name": "ARRUMANI",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4766,
+    "lng": -66.1165
+  },
+  {
+    "id": "cochabamba--asiru-marca",
+    "name": "ASIRU MARCA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4629,
+    "lng": -66.223
+  },
+  {
+    "id": "cochabamba--asuncion-llallagua",
+    "name": "ASUNCION LLALLAGUA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3511,
+    "lng": -66.1602
+  },
+  {
+    "id": "cochabamba--avaroa",
+    "name": "AVAROA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3954,
+    "lng": -66.166
+  },
+  {
+    "id": "cochabamba--barrio-lindo",
+    "name": "BARRIO LINDO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4281,
+    "lng": -66.162
+  },
+  {
+    "id": "cochabamba--bartolome-guzman",
+    "name": "BARTOLOME GUZMAN",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4032,
+    "lng": -66.1629
+  },
+  {
+    "id": "cochabamba--bartos",
+    "name": "BARTOS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3834,
+    "lng": -66.2081
+  },
+  {
+    "id": "cochabamba--base-aerea",
+    "name": "BASE AEREA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.42,
+    "lng": -66.1652
+  },
+  {
+    "id": "cochabamba--beato-salomon",
+    "name": "BEATO SALOMON",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3609,
+    "lng": -66.1739
+  },
+  {
+    "id": "cochabamba--bella-vista",
+    "name": "BELLA VISTA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4385,
+    "lng": -66.1082
+  },
+  {
+    "id": "cochabamba--bolivar",
+    "name": "BOLIVAR",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4473,
+    "lng": -66.1962
+  },
+  {
+    "id": "cochabamba--bolivar-encanada",
+    "name": "BOLIVAR ENCANADA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4463,
+    "lng": -66.1516
+  },
+  {
+    "id": "cochabamba--buena-vista",
+    "name": "BUENA VISTA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4637,
+    "lng": -66.1603
+  },
+  {
+    "id": "cochabamba--buena-vista-b",
+    "name": "BUENA VISTA B",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4676,
+    "lng": -66.1524
+  },
+  {
+    "id": "cochabamba--caico",
+    "name": "CAICO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.446,
+    "lng": -66.2411
+  },
+  {
+    "id": "cochabamba--caico-alto",
+    "name": "CAICO ALTO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.455,
+    "lng": -66.2552
+  },
+  {
+    "id": "cochabamba--cala-cala",
+    "name": "CALA CALA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3726,
+    "lng": -66.1646
+  },
+  {
+    "id": "cochabamba--calama",
+    "name": "CALAMA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4709,
+    "lng": -66.1483
+  },
+  {
+    "id": "cochabamba--calampampa",
+    "name": "CALAMPAMPA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3642,
+    "lng": -66.1727
+  },
+  {
+    "id": "cochabamba--calatayud",
+    "name": "CALATAYUD",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3995,
+    "lng": -66.1526
+  },
+  {
+    "id": "cochabamba--calicanto",
+    "name": "CALICANTO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4688,
+    "lng": -66.1161
+  },
+  {
+    "id": "cochabamba--calle-claure",
+    "name": "CALLE CLAURE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3601,
+    "lng": -66.1537
+  },
+  {
+    "id": "cochabamba--camino-a-punata",
+    "name": "CAMINO A PUNATA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4966,
+    "lng": -66.1052
+  },
+  {
+    "id": "cochabamba--campo-ferial",
+    "name": "CAMPO FERIAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4209,
+    "lng": -66.1288
+  },
+  {
+    "id": "cochabamba--candelaria",
+    "name": "CANDELARIA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4444,
+    "lng": -66.1532
+  },
+  {
+    "id": "cochabamba--carangas",
+    "name": "CARANGAS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4546,
+    "lng": -66.1144
+  },
+  {
+    "id": "cochabamba--carlos-iii",
+    "name": "CARLOS III",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3839,
+    "lng": -66.1726
+  },
+  {
+    "id": "cochabamba--carolina",
+    "name": "CAROLINA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3717,
+    "lng": -66.1887
+  },
+  {
+    "id": "cochabamba--cebolla-huerta",
+    "name": "CEBOLLA HUERTA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4778,
+    "lng": -66.2393
+  },
+  {
+    "id": "cochabamba--central",
+    "name": "CENTRAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3937,
+    "lng": -66.1547
+  },
+  {
+    "id": "cochabamba--central-itocta",
+    "name": "CENTRAL ITOCTA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4535,
+    "lng": -66.1161
+  },
+  {
+    "id": "cochabamba--central-taquina",
+    "name": "CENTRAL TAQUIÑA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3331,
+    "lng": -66.1736
+  },
+  {
+    "id": "cochabamba--central-viedma",
+    "name": "CENTRAL VIEDMA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3857,
+    "lng": -66.1494
+  },
+  {
+    "id": "cochabamba--cerro",
+    "name": "CERRO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3809,
+    "lng": -66.133
+  },
+  {
+    "id": "cochabamba--cerro-blanco",
+    "name": "CERRO BLANCO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4365,
+    "lng": -66.1663
+  },
+  {
+    "id": "cochabamba--cerro-verde",
+    "name": "CERRO VERDE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.416,
+    "lng": -66.1462
+  },
+  {
+    "id": "cochabamba--cerro-verde-central",
+    "name": "CERRO VERDE CENTRAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4137,
+    "lng": -66.1436
+  },
+  {
+    "id": "cochabamba--chalancalle",
+    "name": "CHALANCALLE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3766,
+    "lng": -66.1984
+  },
+  {
+    "id": "cochabamba--champa-rancho",
+    "name": "CHAMPA RANCHO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.43,
+    "lng": -66.1817
+  },
+  {
+    "id": "cochabamba--chaquimayu",
+    "name": "CHAQUIMAYU",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4894,
+    "lng": -66.1709
+  },
+  {
+    "id": "cochabamba--chavez-rancho",
+    "name": "CHAVEZ RANCHO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3967,
+    "lng": -66.1864
+  },
+  {
+    "id": "cochabamba--chimba",
+    "name": "CHIMBA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3952,
+    "lng": -66.1699
+  },
+  {
+    "id": "cochabamba--chimba-central",
+    "name": "CHIMBA CENTRAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.404,
+    "lng": -66.1776
+  },
+  {
+    "id": "cochabamba--chimba-chica",
+    "name": "CHIMBA CHICA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3969,
+    "lng": -66.1773
+  },
+  {
+    "id": "cochabamba--chimba-grande",
+    "name": "CHIMBA GRANDE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4041,
+    "lng": -66.1824
+  },
+  {
+    "id": "cochabamba--chiquicollo",
+    "name": "CHIQUICOLLO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3688,
+    "lng": -66.1943
+  },
+  {
+    "id": "cochabamba--chiquicollo-lindealto",
+    "name": "CHIQUICOLLO LINDEALTO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.353,
+    "lng": -66.1846
+  },
+  {
+    "id": "cochabamba--ciudad-del-nino",
+    "name": "CIUDAD DEL NIÑO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3429,
+    "lng": -66.187
+  },
+  {
+    "id": "cochabamba--cobija",
+    "name": "COBIJA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3913,
+    "lng": -66.164
+  },
+  {
+    "id": "cochabamba--cobol",
+    "name": "COBOL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4884,
+    "lng": -66.1616
+  },
+  {
+    "id": "cochabamba--codever",
+    "name": "CODEVER",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4444,
+    "lng": -66.1464
+  },
+  {
+    "id": "cochabamba--colectiveros",
+    "name": "COLECTIVEROS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3614,
+    "lng": -66.1493
+  },
+  {
+    "id": "cochabamba--colquiri-norte",
+    "name": "COLQUIRI NORTE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3569,
+    "lng": -66.1818
+  },
+  {
+    "id": "cochabamba--colquiri-sud",
+    "name": "COLQUIRI SUD",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.361,
+    "lng": -66.1849
+  },
+  {
+    "id": "cochabamba--comunidad-pacolla",
+    "name": "COMUNIDAD PACOLLA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3552,
+    "lng": -66.1336
+  },
+  {
+    "id": "cochabamba--condebamba",
+    "name": "CONDEBAMBA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3616,
+    "lng": -66.1899
+  },
+  {
+    "id": "cochabamba--condominio-el-vergel",
+    "name": "CONDOMINIO EL VERGEL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3665,
+    "lng": -66.1809
+  },
+  {
+    "id": "cochabamba--conia-conia",
+    "name": "CONIA CONIA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3833,
+    "lng": -66.2064
+  },
+  {
+    "id": "cochabamba--contraloria",
+    "name": "CONTRALORIA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3665,
+    "lng": -66.1797
+  },
+  {
+    "id": "cochabamba--cooperativa-san-jose",
+    "name": "COOPERATIVA SAN JOSE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4442,
+    "lng": -66.1615
+  },
+  {
+    "id": "cochabamba--corazonistas",
+    "name": "CORAZONISTAS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3948,
+    "lng": -66.1628
+  },
+  {
+    "id": "cochabamba--coronilla",
+    "name": "CORONILLA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.406,
+    "lng": -66.1599
+  },
+  {
+    "id": "cochabamba--costanera",
+    "name": "COSTANERA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.386,
+    "lng": -66.1621
+  },
+  {
+    "id": "cochabamba--cullku",
+    "name": "CULLKU",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4205,
+    "lng": -66.231
+  },
+  {
+    "id": "cochabamba--dillman",
+    "name": "DILLMAN",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3978,
+    "lng": -66.197
+  },
+  {
+    "id": "cochabamba--domingo-savio",
+    "name": "DOMINGO SAVIO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4493,
+    "lng": -66.1538
+  },
+  {
+    "id": "cochabamba--dora-jalkyer",
+    "name": "DORA JALKYER",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3452,
+    "lng": -66.1768
+  },
+  {
+    "id": "cochabamba--ecologico",
+    "name": "ECOLOGICO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3655,
+    "lng": -66.15
+  },
+  {
+    "id": "cochabamba--ecologico-miraflores",
+    "name": "ECOLOGICO MIRAFLORES",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4534,
+    "lng": -66.1505
+  },
+  {
+    "id": "cochabamba--eduardo-frekkys",
+    "name": "EDUARDO FREKKYS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4012,
+    "lng": -66.2124
+  },
+  {
+    "id": "cochabamba--el-abra",
+    "name": "EL ABRA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4043,
+    "lng": -66.1195
+  },
+  {
+    "id": "cochabamba--el-carmen",
+    "name": "EL CARMEN",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3549,
+    "lng": -66.1896
+  },
+  {
+    "id": "cochabamba--el-jardin",
+    "name": "EL JARDIN",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4371,
+    "lng": -66.1486
+  },
+  {
+    "id": "cochabamba--el-mirador",
+    "name": "EL MIRADOR",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3662,
+    "lng": -66.1395
+  },
+  {
+    "id": "cochabamba--el-palmar",
+    "name": "EL PALMAR",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4657,
+    "lng": -66.2091
+  },
+  {
+    "id": "cochabamba--el-prado",
+    "name": "EL PRADO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3852,
+    "lng": -66.1575
+  },
+  {
+    "id": "cochabamba--el-pueblito",
+    "name": "EL PUEBLITO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3752,
+    "lng": -66.1405
+  },
+  {
+    "id": "cochabamba--el-rosal",
+    "name": "EL ROSAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.367,
+    "lng": -66.1591
+  },
+  {
+    "id": "cochabamba--el-salvador",
+    "name": "EL SALVADOR",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4443,
+    "lng": -66.1216
+  },
+  {
+    "id": "cochabamba--elizabeth-seton",
+    "name": "ELIZABETH SETON",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3927,
+    "lng": -66.2083
+  },
+  {
+    "id": "cochabamba--encanada",
+    "name": "ENCANADA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4486,
+    "lng": -66.1563
+  },
+  {
+    "id": "cochabamba--encarnacion",
+    "name": "ENCARNACION",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3908,
+    "lng": -66.1983
+  },
+  {
+    "id": "cochabamba--ende-ii",
+    "name": "ENDE II",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3889,
+    "lng": -66.1954
+  },
+  {
+    "id": "cochabamba--entre-rios",
+    "name": "ENTRE RIOS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4509,
+    "lng": -66.1108
+  },
+  {
+    "id": "cochabamba--estadium",
+    "name": "ESTADIUM",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3801,
+    "lng": -66.1622
+  },
+  {
+    "id": "cochabamba--eucalipto-norte",
+    "name": "EUCALIPTO NORTE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4253,
+    "lng": -66.1209
+  },
+  {
+    "id": "cochabamba--eucalipto-sud",
+    "name": "EUCALIPTO SUD",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4303,
+    "lng": -66.1202
+  },
+  {
+    "id": "cochabamba--ex-matadero",
+    "name": "EX MATADERO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4005,
+    "lng": -66.1658
+  },
+  {
+    "id": "cochabamba--exaltacion",
+    "name": "EXALTACION",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4164,
+    "lng": -66.1226
+  },
+  {
+    "id": "cochabamba--excombatientes",
+    "name": "EXCOMBATIENTES",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3866,
+    "lng": -66.1736
+  },
+  {
+    "id": "cochabamba--fabril",
+    "name": "FABRIL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3736,
+    "lng": -66.1862
+  },
+  {
+    "id": "cochabamba--fabril-gamboa",
+    "name": "FABRIL GAMBOA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3798,
+    "lng": -66.1874
+  },
+  {
+    "id": "cochabamba--faros-de-aranjuez",
+    "name": "FAROS DE ARANJUEZ",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.363,
+    "lng": -66.1471
+  },
+  {
+    "id": "cochabamba--ferro-caja",
+    "name": "FERRO CAJA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3567,
+    "lng": -66.1638
+  },
+  {
+    "id": "cochabamba--ferroviario",
+    "name": "FERROVIARIO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4144,
+    "lng": -66.1541
+  },
+  {
+    "id": "cochabamba--final-mercado-la-paz",
+    "name": "FINAL MERCADO LA PAZ",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4082,
+    "lng": -66.1558
+  },
+  {
+    "id": "cochabamba--fortaleza-a",
+    "name": "FORTALEZA A",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4507,
+    "lng": -66.2127
+  },
+  {
+    "id": "cochabamba--fortaleza-b",
+    "name": "FORTALEZA B",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4487,
+    "lng": -66.2105
+  },
+  {
+    "id": "cochabamba--fuerza-aerea",
+    "name": "FUERZA AEREA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4192,
+    "lng": -66.1755
+  },
+  {
+    "id": "cochabamba--general-roman",
+    "name": "GENERAL ROMAN",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3964,
+    "lng": -66.1424
+  },
+  {
+    "id": "cochabamba--geronimo-osorio",
+    "name": "GERONIMO OSORIO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3973,
+    "lng": -66.1628
+  },
+  {
+    "id": "cochabamba--guadalupe",
+    "name": "GUADALUPE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.343,
+    "lng": -66.1732
+  },
+  {
+    "id": "cochabamba--hichu-mayu",
+    "name": "HICHU MAYU",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4787,
+    "lng": -66.095
+  },
+  {
+    "id": "cochabamba--higuerani",
+    "name": "HIGUERANI",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.47,
+    "lng": -66.2348
+  },
+  {
+    "id": "cochabamba--hipodromo",
+    "name": "HIPODROMO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3893,
+    "lng": -66.1812
+  },
+  {
+    "id": "cochabamba--hiroshima",
+    "name": "HIROSHIMA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3515,
+    "lng": -66.1666
+  },
+  {
+    "id": "cochabamba--huanuni",
+    "name": "HUANUNI",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4079,
+    "lng": -66.1816
+  },
+  {
+    "id": "cochabamba--huayra-kasa",
+    "name": "HUAYRA KASA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4198,
+    "lng": -66.1464
+  },
+  {
+    "id": "cochabamba--huerta-mayu",
+    "name": "HUERTA MAYU",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4769,
+    "lng": -66.1418
+  },
+  {
+    "id": "cochabamba--illimani",
+    "name": "ILLIMANI",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4194,
+    "lng": -66.1064
+  },
+  {
+    "id": "cochabamba--incacollo",
+    "name": "INCACOLLO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.384,
+    "lng": -66.1415
+  },
+  {
+    "id": "cochabamba--independencia",
+    "name": "INDEPENDENCIA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4179,
+    "lng": -66.1557
+  },
+  {
+    "id": "cochabamba--industrial",
+    "name": "INDUSTRIAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3949,
+    "lng": -66.1996
+  },
+  {
+    "id": "cochabamba--integracion",
+    "name": "INTEGRACION",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4442,
+    "lng": -66.1118
+  },
+  {
+    "id": "cochabamba--irlandes",
+    "name": "IRLANDES",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3779,
+    "lng": -66.1349
+  },
+  {
+    "id": "cochabamba--itocta",
+    "name": "ITOCTA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4545,
+    "lng": -66.1769
+  },
+  {
+    "id": "cochabamba--jacaranda",
+    "name": "JACARANDA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3648,
+    "lng": -66.1875
+  },
+  {
+    "id": "cochabamba--jaihuayco",
+    "name": "JAIHUAYCO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4131,
+    "lng": -66.165
+  },
+  {
+    "id": "cochabamba--jaime-zudanez",
+    "name": "JAIME ZUDAÑEZ",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4064,
+    "lng": -66.1325
+  },
+  {
+    "id": "cochabamba--jardin-taquina",
+    "name": "JARDIN TAQUIÑA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3531,
+    "lng": -66.1772
+  },
+  {
+    "id": "cochabamba--juan-de-la-rosa",
+    "name": "JUAN DE LA ROSA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4003,
+    "lng": -66.1702
+  },
+  {
+    "id": "cochabamba--juan-xxiii",
+    "name": "JUAN XXIII",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3904,
+    "lng": -66.2021
+  },
+  {
+    "id": "cochabamba--judicial",
+    "name": "JUDICIAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.399,
+    "lng": -66.1804
+  },
+  {
+    "id": "cochabamba--kaluyo",
+    "name": "KALUYO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4898,
+    "lng": -66.1125
+  },
+  {
+    "id": "cochabamba--kanata",
+    "name": "KANATA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4145,
+    "lng": -66.1584
+  },
+  {
+    "id": "cochabamba--kara-kara-bajo",
+    "name": "KARA KARA BAJO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4611,
+    "lng": -66.1284
+  },
+  {
+    "id": "cochabamba--kara-kara-central",
+    "name": "KARA KARA CENTRAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4638,
+    "lng": -66.1281
+  },
+  {
+    "id": "cochabamba--kasawasa",
+    "name": "KASAWASA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4824,
+    "lng": -66.148
+  },
+  {
+    "id": "cochabamba--la-cabana",
+    "name": "LA CABAÑA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4568,
+    "lng": -66.1317
+  },
+  {
+    "id": "cochabamba--la-floresta",
+    "name": "LA FLORESTA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3494,
+    "lng": -66.162
+  },
+  {
+    "id": "cochabamba--la-glorieta",
+    "name": "LA GLORIETA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3814,
+    "lng": -66.1709
+  },
+  {
+    "id": "cochabamba--la-merced",
+    "name": "LA MERCED",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3878,
+    "lng": -66.1884
+  },
+  {
+    "id": "cochabamba--la-pampa",
+    "name": "LA PAMPA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4032,
+    "lng": -66.1523
+  },
+  {
+    "id": "cochabamba--la-patria",
+    "name": "LA PATRIA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4202,
+    "lng": -66.1595
+  },
+  {
+    "id": "cochabamba--la-promotora",
+    "name": "LA PROMOTORA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3662,
+    "lng": -66.1823
+  },
+  {
+    "id": "cochabamba--la-rinconada",
+    "name": "LA RINCONADA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4104,
+    "lng": -66.123
+  },
+  {
+    "id": "cochabamba--la-vertiente",
+    "name": "LA VERTIENTE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3577,
+    "lng": -66.1877
+  },
+  {
+    "id": "cochabamba--las-americas",
+    "name": "LAS AMERICAS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3685,
+    "lng": -66.188
+  },
+  {
+    "id": "cochabamba--las-brizas",
+    "name": "LAS BRIZAS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3699,
+    "lng": -66.1471
+  },
+  {
+    "id": "cochabamba--las-delicias",
+    "name": "LAS DELICIAS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4516,
+    "lng": -66.1482
+  },
+  {
+    "id": "cochabamba--las-piedras",
+    "name": "LAS PIEDRAS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4737,
+    "lng": -66.1109
+  },
+  {
+    "id": "cochabamba--lazo-rancho",
+    "name": "LAZO RANCHO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4679,
+    "lng": -66.2502
+  },
+  {
+    "id": "cochabamba--libertad",
+    "name": "LIBERTAD",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4667,
+    "lng": -66.1571
+  },
+  {
+    "id": "cochabamba--libertador",
+    "name": "LIBERTADOR",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.41,
+    "lng": -66.1444
+  },
+  {
+    "id": "cochabamba--linde",
+    "name": "LINDE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3588,
+    "lng": -66.1918
+  },
+  {
+    "id": "cochabamba--litoral",
+    "name": "LITORAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4,
+    "lng": -66.1432
+  },
+  {
+    "id": "cochabamba--lomas-de-aranjuez",
+    "name": "LOMAS DE ARANJUEZ",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3569,
+    "lng": -66.1458
+  },
+  {
+    "id": "cochabamba--lomas-pagador",
+    "name": "LOMAS PAGADOR",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4477,
+    "lng": -66.1021
+  },
+  {
+    "id": "cochabamba--loreto-sud",
+    "name": "LORETO SUD",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.425,
+    "lng": -66.1602
+  },
+  {
+    "id": "cochabamba--los-alamos",
+    "name": "LOS ALAMOS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3731,
+    "lng": -66.1875
+  },
+  {
+    "id": "cochabamba--los-ceibos",
+    "name": "LOS CEIBOS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3486,
+    "lng": -66.1657
+  },
+  {
+    "id": "cochabamba--los-olivos",
+    "name": "LOS OLIVOS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4025,
+    "lng": -66.1852
+  },
+  {
+    "id": "cochabamba--maca",
+    "name": "MACA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3509,
+    "lng": -66.1531
+  },
+  {
+    "id": "cochabamba--magisterio",
+    "name": "MAGISTERIO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.419,
+    "lng": -66.1202
+  },
+  {
+    "id": "cochabamba--magisterio-rural",
+    "name": "MAGISTERIO RURAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.37,
+    "lng": -66.1817
+  },
+  {
+    "id": "cochabamba--maica-central",
+    "name": "MAICA CENTRAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4194,
+    "lng": -66.1973
+  },
+  {
+    "id": "cochabamba--maica-chica",
+    "name": "MAICA CHICA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.424,
+    "lng": -66.1865
+  },
+  {
+    "id": "cochabamba--maica-norte",
+    "name": "MAICA NORTE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4082,
+    "lng": -66.2042
+  },
+  {
+    "id": "cochabamba--maica-quinamari",
+    "name": "MAICA QUINAMARI",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4285,
+    "lng": -66.2265
+  },
+  {
+    "id": "cochabamba--maica-sud",
+    "name": "MAICA SUD",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.426,
+    "lng": -66.2091
+  },
+  {
+    "id": "cochabamba--manfred-reyes-villa",
+    "name": "MANFRED REYES VILLA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4021,
+    "lng": -66.1934
+  },
+  {
+    "id": "cochabamba--mariscal-sucre",
+    "name": "MARISCAL SUCRE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3848,
+    "lng": -66.1947
+  },
+  {
+    "id": "cochabamba--maryknoll",
+    "name": "MARYKNOLL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3654,
+    "lng": -66.1663
+  },
+  {
+    "id": "cochabamba--mcal-santa-cruz",
+    "name": "MCAL. SANTA CRUZ",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4332,
+    "lng": -66.1192
+  },
+  {
+    "id": "cochabamba--mejillones",
+    "name": "MEJILLONES",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4742,
+    "lng": -66.1678
+  },
+  {
+    "id": "cochabamba--mesadilla",
+    "name": "MESADILLA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3704,
+    "lng": -66.1348
+  },
+  {
+    "id": "cochabamba--militar",
+    "name": "MILITAR",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4036,
+    "lng": -66.1736
+  },
+  {
+    "id": "cochabamba--minero-huanuni",
+    "name": "MINERO HUANUNI",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3541,
+    "lng": -66.1603
+  },
+  {
+    "id": "cochabamba--minero-siglo-xx",
+    "name": "MINERO SIGLO XX",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4257,
+    "lng": -66.1472
+  },
+  {
+    "id": "cochabamba--mineros-de-huanuni",
+    "name": "MINEROS DE HUANUNI",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3403,
+    "lng": -66.1729
+  },
+  {
+    "id": "cochabamba--miraflores",
+    "name": "MIRAFLORES",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3691,
+    "lng": -66.1388
+  },
+  {
+    "id": "cochabamba--molinos",
+    "name": "MOLINOS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.447,
+    "lng": -66.1353
+  },
+  {
+    "id": "cochabamba--molle-molle-central",
+    "name": "MOLLE MOLLE CENTRAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3498,
+    "lng": -66.1891
+  },
+  {
+    "id": "cochabamba--molle-molle-sud",
+    "name": "MOLLE MOLLE SUD",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3516,
+    "lng": -66.1898
+  },
+  {
+    "id": "cochabamba--monte-canto",
+    "name": "MONTE CANTO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4335,
+    "lng": -66.2052
+  },
+  {
+    "id": "cochabamba--monte-rancho",
+    "name": "MONTE RANCHO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4655,
+    "lng": -66.0995
+  },
+  {
+    "id": "cochabamba--mula-mayu",
+    "name": "MULA MAYU",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4422,
+    "lng": -66.1272
+  },
+  {
+    "id": "cochabamba--municipal",
+    "name": "MUNICIPAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3792,
+    "lng": -66.1791
+  },
+  {
+    "id": "cochabamba--muyurina",
+    "name": "MUYURINA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3808,
+    "lng": -66.147
+  },
+  {
+    "id": "cochabamba--nueva-itocta",
+    "name": "NUEVA ITOCTA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4473,
+    "lng": -66.1176
+  },
+  {
+    "id": "cochabamba--nueva-santa-vera-cruz",
+    "name": "NUEVA SANTA VERA CRUZ",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4622,
+    "lng": -66.118
+  },
+  {
+    "id": "cochabamba--nuevo-amanecer",
+    "name": "NUEVO AMANECER",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4561,
+    "lng": -66.1035
+  },
+  {
+    "id": "cochabamba--obrero",
+    "name": "OBRERO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4063,
+    "lng": -66.1523
+  },
+  {
+    "id": "cochabamba--obrero-alalay",
+    "name": "OBRERO ALALAY",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.42,
+    "lng": -66.1379
+  },
+  {
+    "id": "cochabamba--pajcha-norte",
+    "name": "PAJCHA NORTE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3594,
+    "lng": -66.1675
+  },
+  {
+    "id": "cochabamba--palermo",
+    "name": "PALERMO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4346,
+    "lng": -66.1094
+  },
+  {
+    "id": "cochabamba--pampa-grande",
+    "name": "PAMPA GRANDE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3986,
+    "lng": -66.2055
+  },
+  {
+    "id": "cochabamba--pampa-ticti-sud",
+    "name": "PAMPA TICTI SUD",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4346,
+    "lng": -66.151
+  },
+  {
+    "id": "cochabamba--pardo-rancho",
+    "name": "PARDO RANCHO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.385,
+    "lng": -66.1909
+  },
+  {
+    "id": "cochabamba--parque-del-maestro",
+    "name": "PARQUE DEL MAESTRO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.395,
+    "lng": -66.1389
+  },
+  {
+    "id": "cochabamba--petrolera-las-delicias",
+    "name": "PETROLERA LAS DELICIAS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3625,
+    "lng": -66.1333
+  },
+  {
+    "id": "cochabamba--petrolero",
+    "name": "PETROLERO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4103,
+    "lng": -66.1492
+  },
+  {
+    "id": "cochabamba--pil",
+    "name": "PIL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.378,
+    "lng": -66.1919
+  },
+  {
+    "id": "cochabamba--piloto",
+    "name": "PILOTO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3752,
+    "lng": -66.1583
+  },
+  {
+    "id": "cochabamba--plan-300",
+    "name": "PLAN 300",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3637,
+    "lng": -66.1312
+  },
+  {
+    "id": "cochabamba--plan-40",
+    "name": "PLAN 40",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4455,
+    "lng": -66.1491
+  },
+  {
+    "id": "cochabamba--policial",
+    "name": "POLICIAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3515,
+    "lng": -66.1876
+  },
+  {
+    "id": "cochabamba--portales",
+    "name": "PORTALES",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3754,
+    "lng": -66.1523
+  },
+  {
+    "id": "cochabamba--porvenir",
+    "name": "PORVENIR",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3343,
+    "lng": -66.1855
+  },
+  {
+    "id": "cochabamba--prefectural",
+    "name": "PREFECTURAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3518,
+    "lng": -66.1561
+  },
+  {
+    "id": "cochabamba--primero-de-mayo",
+    "name": "PRIMERO DE MAYO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3539,
+    "lng": -66.173
+  },
+  {
+    "id": "cochabamba--pucarita-chica",
+    "name": "PUCARITA CHICA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4581,
+    "lng": -66.2043
+  },
+  {
+    "id": "cochabamba--pulacayo",
+    "name": "PULACAYO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3695,
+    "lng": -66.1737
+  },
+  {
+    "id": "cochabamba--quechisla",
+    "name": "QUECHISLA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3765,
+    "lng": -66.186
+  },
+  {
+    "id": "cochabamba--queru-queru",
+    "name": "QUERU QUERU",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3713,
+    "lng": -66.1543
+  },
+  {
+    "id": "cochabamba--quijarro",
+    "name": "QUIJARRO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3824,
+    "lng": -66.2002
+  },
+  {
+    "id": "cochabamba--quintanilla",
+    "name": "QUINTANILLA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3827,
+    "lng": -66.1538
+  },
+  {
+    "id": "cochabamba--recoleta",
+    "name": "RECOLETA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3777,
+    "lng": -66.1532
+  },
+  {
+    "id": "cochabamba--rosedal",
+    "name": "ROSEDAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3674,
+    "lng": -66.1686
+  },
+  {
+    "id": "cochabamba--san-andres",
+    "name": "SAN ANDRES",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3417,
+    "lng": -66.1744
+  },
+  {
+    "id": "cochabamba--san-andres-b",
+    "name": "SAN ANDRES B",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4585,
+    "lng": -66.1132
+  },
+  {
+    "id": "cochabamba--san-antonio",
+    "name": "SAN ANTONIO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4648,
+    "lng": -66.1531
+  },
+  {
+    "id": "cochabamba--san-antonio-2do",
+    "name": "SAN ANTONIO 2do",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4393,
+    "lng": -66.1138
+  },
+  {
+    "id": "cochabamba--san-carlos",
+    "name": "SAN CARLOS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4094,
+    "lng": -66.1524
+  },
+  {
+    "id": "cochabamba--san-francisco",
+    "name": "SAN FRANCISCO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4345,
+    "lng": -66.1146
+  },
+  {
+    "id": "cochabamba--san-gabriel",
+    "name": "SAN GABRIEL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.377,
+    "lng": -66.2017
+  },
+  {
+    "id": "cochabamba--san-gabriel-b",
+    "name": "SAN GABRIEL B",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3741,
+    "lng": -66.205
+  },
+  {
+    "id": "cochabamba--san-joaquin",
+    "name": "SAN JOAQUIN",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4313,
+    "lng": -66.1696
+  },
+  {
+    "id": "cochabamba--san-jose",
+    "name": "SAN JOSE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4523,
+    "lng": -66.2326
+  },
+  {
+    "id": "cochabamba--san-jose-de-la-banda-c",
+    "name": "SAN JOSE DE LA BANDA C",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4457,
+    "lng": -66.1461
+  },
+  {
+    "id": "cochabamba--san-jose-de-la-banda-plan-b",
+    "name": "SAN JOSE DE LA BANDA PLAN B",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4582,
+    "lng": -66.1553
+  },
+  {
+    "id": "cochabamba--san-juan-bosco",
+    "name": "SAN JUAN BOSCO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4356,
+    "lng": -66.1585
+  },
+  {
+    "id": "cochabamba--san-juan-de-dios",
+    "name": "SAN JUAN DE DIOS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3559,
+    "lng": -66.1585
+  },
+  {
+    "id": "cochabamba--san-lorenzo",
+    "name": "SAN LORENZO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3639,
+    "lng": -66.1814
+  },
+  {
+    "id": "cochabamba--san-luis-copacabana",
+    "name": "SAN LUIS COPACABANA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4213,
+    "lng": -66.1564
+  },
+  {
+    "id": "cochabamba--san-marcos",
+    "name": "SAN MARCOS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.442,
+    "lng": -66.1695
+  },
+  {
+    "id": "cochabamba--san-miguel",
+    "name": "SAN MIGUEL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4587,
+    "lng": -66.1385
+  },
+  {
+    "id": "cochabamba--san-miguel-mineros",
+    "name": "SAN MIGUEL MINEROS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4358,
+    "lng": -66.1272
+  },
+  {
+    "id": "cochabamba--san-miguel-pampa",
+    "name": "SAN MIGUEL PAMPA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4647,
+    "lng": -66.1456
+  },
+  {
+    "id": "cochabamba--san-pedro",
+    "name": "SAN PEDRO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3892,
+    "lng": -66.1448
+  },
+  {
+    "id": "cochabamba--san-sebastian",
+    "name": "SAN SEBASTIAN",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3984,
+    "lng": -66.1594
+  },
+  {
+    "id": "cochabamba--san-simon",
+    "name": "SAN SIMON",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4448,
+    "lng": -66.1437
+  },
+  {
+    "id": "cochabamba--san-vicente",
+    "name": "SAN VICENTE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3794,
+    "lng": -66.2052
+  },
+  {
+    "id": "cochabamba--san-vicente-de-paul",
+    "name": "SAN VICENTE DE PAUL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.366,
+    "lng": -66.1348
+  },
+  {
+    "id": "cochabamba--santa-ana",
+    "name": "SANTA ANA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.36,
+    "lng": -66.179
+  },
+  {
+    "id": "cochabamba--santa-barbara-este",
+    "name": "SANTA BARBARA ESTE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4308,
+    "lng": -66.1527
+  },
+  {
+    "id": "cochabamba--santa-barbara-sud",
+    "name": "SANTA BARBARA SUD",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4334,
+    "lng": -66.1543
+  },
+  {
+    "id": "cochabamba--santa-cruz",
+    "name": "SANTA CRUZ",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4148,
+    "lng": -66.1631
+  },
+  {
+    "id": "cochabamba--santa-monica",
+    "name": "SANTA MONICA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3708,
+    "lng": -66.1778
+  },
+  {
+    "id": "cochabamba--santa-rosa-sud",
+    "name": "SANTA ROSA SUD",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3979,
+    "lng": -66.2122
+  },
+  {
+    "id": "cochabamba--santa-vera-cruz",
+    "name": "SANTA VERA CRUZ",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4599,
+    "lng": -66.1244
+  },
+  {
+    "id": "cochabamba--santo-domingo",
+    "name": "SANTO DOMINGO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.451,
+    "lng": -66.2172
+  },
+  {
+    "id": "cochabamba--sarco",
+    "name": "SARCO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3749,
+    "lng": -66.1743
+  },
+  {
+    "id": "cochabamba--sarco-bamba",
+    "name": "SARCO BAMBA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3578,
+    "lng": -66.1906
+  },
+  {
+    "id": "cochabamba--sarco-central",
+    "name": "SARCO CENTRAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.377,
+    "lng": -66.1833
+  },
+  {
+    "id": "cochabamba--sebastian-pagador-1er-grupo",
+    "name": "SEBASTIAN PAGADOR 1er GRUPO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4382,
+    "lng": -66.119
+  },
+  {
+    "id": "cochabamba--sebastian-pagador-2do-grupo",
+    "name": "SEBASTIAN PAGADOR 2do GRUPO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4409,
+    "lng": -66.1184
+  },
+  {
+    "id": "cochabamba--sebastian-pagador-3er-grupo",
+    "name": "SEBASTIAN PAGADOR 3er GRUPO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4451,
+    "lng": -66.1186
+  },
+  {
+    "id": "cochabamba--semapa",
+    "name": "SEMAPA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3632,
+    "lng": -66.1611
+  },
+  {
+    "id": "cochabamba--seminario-i",
+    "name": "SEMINARIO I",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3828,
+    "lng": -66.1977
+  },
+  {
+    "id": "cochabamba--senac",
+    "name": "SENAC",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4442,
+    "lng": -66.1485
+  },
+  {
+    "id": "cochabamba--senor-de-mayo",
+    "name": "SEÑOR DE MAYO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.355,
+    "lng": -66.1687
+  },
+  {
+    "id": "cochabamba--seton",
+    "name": "SETON",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3948,
+    "lng": -66.2044
+  },
+  {
+    "id": "cochabamba--siving-ani",
+    "name": "SIVING ANI",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.467,
+    "lng": -66.1868
+  },
+  {
+    "id": "cochabamba--solterito-alto",
+    "name": "SOLTERITO ALTO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3901,
+    "lng": -66.1334
+  },
+  {
+    "id": "cochabamba--solterito-bajo",
+    "name": "SOLTERITO BAJO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3928,
+    "lng": -66.1366
+  },
+  {
+    "id": "cochabamba--sta-barbara-norte-sanidad",
+    "name": "STA. BARBARA NORTE SANIDAD",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4265,
+    "lng": -66.1564
+  },
+  {
+    "id": "cochabamba--sumumpaya-kullco",
+    "name": "SUMUMPAYA KULLCO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4182,
+    "lng": -66.2253
+  },
+  {
+    "id": "cochabamba--tamborada-a",
+    "name": "TAMBORADA A",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4422,
+    "lng": -66.2029
+  },
+  {
+    "id": "cochabamba--tamborada-b",
+    "name": "TAMBORADA B",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4385,
+    "lng": -66.1857
+  },
+  {
+    "id": "cochabamba--tamborada-c",
+    "name": "TAMBORADA C",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4387,
+    "lng": -66.1938
+  },
+  {
+    "id": "cochabamba--tamborada-calamina",
+    "name": "TAMBORADA CALAMINA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4383,
+    "lng": -66.1781
+  },
+  {
+    "id": "cochabamba--taquina-central",
+    "name": "TAQUIÑA CENTRAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3408,
+    "lng": -66.1802
+  },
+  {
+    "id": "cochabamba--taquina-chica",
+    "name": "TAQUIÑA CHICA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3354,
+    "lng": -66.1652
+  },
+  {
+    "id": "cochabamba--taquina-norte",
+    "name": "TAQUIÑA NORTE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3304,
+    "lng": -66.1805
+  },
+  {
+    "id": "cochabamba--telefonos",
+    "name": "TELEFONOS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3829,
+    "lng": -66.1703
+  },
+  {
+    "id": "cochabamba--temporal-cala-cala",
+    "name": "TEMPORAL CALA CALA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3609,
+    "lng": -66.1645
+  },
+  {
+    "id": "cochabamba--temporal-central",
+    "name": "TEMPORAL CENTRAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3575,
+    "lng": -66.1618
+  },
+  {
+    "id": "cochabamba--temporal-unificado",
+    "name": "TEMPORAL UNIFICADO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3554,
+    "lng": -66.163
+  },
+  {
+    "id": "cochabamba--tercera-villa",
+    "name": "TERCERA VILLA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4247,
+    "lng": -66.1639
+  },
+  {
+    "id": "cochabamba--tercera-villa-norte",
+    "name": "TERCERA VILLA NORTE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4197,
+    "lng": -66.1625
+  },
+  {
+    "id": "cochabamba--ticti-norte",
+    "name": "TICTI NORTE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.345,
+    "lng": -66.1691
+  },
+  {
+    "id": "cochabamba--tioti-sud",
+    "name": "TIOTI SUD",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4327,
+    "lng": -66.1464
+  },
+  {
+    "id": "cochabamba--tirani",
+    "name": "TIRANI",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3433,
+    "lng": -66.1529
+  },
+  {
+    "id": "cochabamba--tirani-colomi",
+    "name": "TIRANI COLOMI",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3374,
+    "lng": -66.1598
+  },
+  {
+    "id": "cochabamba--tirani-hermoso",
+    "name": "TIRANI HERMOSO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3451,
+    "lng": -66.1611
+  },
+  {
+    "id": "cochabamba--trafalgar",
+    "name": "TRAFALGAR",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4454,
+    "lng": -66.1067
+  },
+  {
+    "id": "cochabamba--tunari",
+    "name": "TUNARI",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3591,
+    "lng": -66.1501
+  },
+  {
+    "id": "cochabamba--turupaya",
+    "name": "TURUPAYA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3722,
+    "lng": -66.1421
+  },
+  {
+    "id": "cochabamba--ulalas",
+    "name": "ULALAS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4281,
+    "lng": -66.1408
+  },
+  {
+    "id": "cochabamba--unidos",
+    "name": "UNIDOS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4532,
+    "lng": -66.1131
+  },
+  {
+    "id": "cochabamba--universitario",
+    "name": "UNIVERSITARIO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3947,
+    "lng": -66.1461
+  },
+  {
+    "id": "cochabamba--universitario-alto",
+    "name": "UNIVERSITARIO ALTO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.439,
+    "lng": -66.1429
+  },
+  {
+    "id": "cochabamba--universitario-bajo",
+    "name": "UNIVERSITARIO BAJO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4412,
+    "lng": -66.146
+  },
+  {
+    "id": "cochabamba--urb-avaroa",
+    "name": "URB. AVAROA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3414,
+    "lng": -66.1762
+  },
+  {
+    "id": "cochabamba--urb-caja-petrolera",
+    "name": "URB. CAJA PETROLERA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3674,
+    "lng": -66.1408
+  },
+  {
+    "id": "cochabamba--urb-el-bosque",
+    "name": "URB. EL BOSQUE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3439,
+    "lng": -66.1855
+  },
+  {
+    "id": "cochabamba--urb-el-profesional",
+    "name": "URB. EL PROFESIONAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3674,
+    "lng": -66.185
+  },
+  {
+    "id": "cochabamba--urb-ende-i",
+    "name": "URB. ENDE I",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3853,
+    "lng": -66.1978
+  },
+  {
+    "id": "cochabamba--urb-escudano",
+    "name": "URB. ESCUDANO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3635,
+    "lng": -66.1698
+  },
+  {
+    "id": "cochabamba--urb-estrada",
+    "name": "URB. ESTRADA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3448,
+    "lng": -66.1662
+  },
+  {
+    "id": "cochabamba--urb-eucaliptos",
+    "name": "URB. EUCALIPTOS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3987,
+    "lng": -66.2001
+  },
+  {
+    "id": "cochabamba--urb-fernandez",
+    "name": "URB. FERNANDEZ",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3612,
+    "lng": -66.1368
+  },
+  {
+    "id": "cochabamba--urb-hallein",
+    "name": "URB. HALLEIN",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3697,
+    "lng": -66.1911
+  },
+  {
+    "id": "cochabamba--urb-jose-daza-cardenas",
+    "name": "URB. JOSE DAZA CARDENAS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4088,
+    "lng": -66.1837
+  },
+  {
+    "id": "cochabamba--urb-la-cabana",
+    "name": "URB. LA CABAÑA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4488,
+    "lng": -66.1419
+  },
+  {
+    "id": "cochabamba--urb-la-serena",
+    "name": "URB. LA SERENA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4687,
+    "lng": -66.1103
+  },
+  {
+    "id": "cochabamba--urb-los-angeles",
+    "name": "URB. LOS ANGELES",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4753,
+    "lng": -66.1083
+  },
+  {
+    "id": "cochabamba--urb-moises-asbun",
+    "name": "URB. MOISES ASBUN",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3605,
+    "lng": -66.1554
+  },
+  {
+    "id": "cochabamba--urb-munaypata",
+    "name": "URB. MUNAYPATA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4827,
+    "lng": -66.1834
+  },
+  {
+    "id": "cochabamba--urb-nueva-esperanza",
+    "name": "URB. NUEVA ESPERANZA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4623,
+    "lng": -66.1099
+  },
+  {
+    "id": "cochabamba--urb-olmedo",
+    "name": "URB. OLMEDO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4761,
+    "lng": -66.1801
+  },
+  {
+    "id": "cochabamba--urb-oscar-alfaro",
+    "name": "URB. OSCAR ALFARO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3884,
+    "lng": -66.2064
+  },
+  {
+    "id": "cochabamba--urb-pereira",
+    "name": "URB. PEREIRA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3589,
+    "lng": -66.1699
+  },
+  {
+    "id": "cochabamba--urb-popular-japon",
+    "name": "URB. POPULAR JAPON",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4892,
+    "lng": -66.1848
+  },
+  {
+    "id": "cochabamba--urb-portales",
+    "name": "URB. PORTALES",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3527,
+    "lng": -66.1494
+  },
+  {
+    "id": "cochabamba--urb-porvenir",
+    "name": "URB. PORVENIR",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3664,
+    "lng": -66.1803
+  },
+  {
+    "id": "cochabamba--urb-san-francisco",
+    "name": "URB. SAN FRANCISCO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.472,
+    "lng": -66.1065
+  },
+  {
+    "id": "cochabamba--urb-senac",
+    "name": "URB. SENAC",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3639,
+    "lng": -66.1581
+  },
+  {
+    "id": "cochabamba--urb-villa-flores",
+    "name": "URB. VILLA FLORES",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.474,
+    "lng": -66.1743
+  },
+  {
+    "id": "cochabamba--urb-villa-monsenor-rosales",
+    "name": "URB. VILLA MONSEÑOR ROSALES",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3853,
+    "lng": -66.2017
+  },
+  {
+    "id": "cochabamba--urkupina",
+    "name": "URKUPIÑA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4539,
+    "lng": -66.1179
+  },
+  {
+    "id": "cochabamba--uspa-uspa-km-9",
+    "name": "USPA USPA Km 9",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4812,
+    "lng": -66.1053
+  },
+  {
+    "id": "cochabamba--uyuni",
+    "name": "UYUNI",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4023,
+    "lng": -66.1883
+  },
+  {
+    "id": "cochabamba--valle-hermoso-central",
+    "name": "VALLE HERMOSO CENTRAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4508,
+    "lng": -66.1246
+  },
+  {
+    "id": "cochabamba--valle-hermoso-norte",
+    "name": "VALLE HERMOSO NORTE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4364,
+    "lng": -66.1227
+  },
+  {
+    "id": "cochabamba--velodromo",
+    "name": "VELODROMO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.399,
+    "lng": -66.1739
+  },
+  {
+    "id": "cochabamba--venezuela",
+    "name": "VENEZUELA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3789,
+    "lng": -66.1725
+  },
+  {
+    "id": "cochabamba--verdecio",
+    "name": "VERDECIO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3909,
+    "lng": -66.1776
+  },
+  {
+    "id": "cochabamba--vidrio-lux",
+    "name": "VIDRIO LUX",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3488,
+    "lng": -66.1748
+  },
+  {
+    "id": "cochabamba--villa-aguada",
+    "name": "VILLA AGUADA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4212,
+    "lng": -66.1114
+  },
+  {
+    "id": "cochabamba--villa-alalay",
+    "name": "VILLA ALALAY",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.42,
+    "lng": -66.1417
+  },
+  {
+    "id": "cochabamba--villa-america",
+    "name": "VILLA AMERICA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4695,
+    "lng": -66.1617
+  },
+  {
+    "id": "cochabamba--villa-angel",
+    "name": "VILLA ANGEL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4929,
+    "lng": -66.1781
+  },
+  {
+    "id": "cochabamba--villa-antofagasta",
+    "name": "VILLA ANTOFAGASTA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3881,
+    "lng": -66.1845
+  },
+  {
+    "id": "cochabamba--villa-armonia",
+    "name": "VILLA ARMONIA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4399,
+    "lng": -66.1517
+  },
+  {
+    "id": "cochabamba--villa-belen",
+    "name": "VILLA BELEN",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3822,
+    "lng": -66.1917
+  },
+  {
+    "id": "cochabamba--villa-belen-norte",
+    "name": "VILLA BELEN NORTE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3787,
+    "lng": -66.1937
+  },
+  {
+    "id": "cochabamba--villa-brasilia",
+    "name": "VILLA BRASILIA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4169,
+    "lng": -66.115
+  },
+  {
+    "id": "cochabamba--villa-busch-norte",
+    "name": "VILLA BUSCH NORTE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3904,
+    "lng": -66.1914
+  },
+  {
+    "id": "cochabamba--villa-busch-sud",
+    "name": "VILLA BUSCH SUD",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3964,
+    "lng": -66.1937
+  },
+  {
+    "id": "cochabamba--villa-cactus",
+    "name": "VILLA CACTUS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4168,
+    "lng": -66.1425
+  },
+  {
+    "id": "cochabamba--villa-ciudad-del-nino",
+    "name": "VILLA CIUDAD DEL NIÑO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3482,
+    "lng": -66.1887
+  },
+  {
+    "id": "cochabamba--villa-colon",
+    "name": "VILLA COLON",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3553,
+    "lng": -66.1708
+  },
+  {
+    "id": "cochabamba--villa-coronilla",
+    "name": "VILLA CORONILLA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4055,
+    "lng": -66.1667
+  },
+  {
+    "id": "cochabamba--villa-cosmos",
+    "name": "VILLA COSMOS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4267,
+    "lng": -66.1507
+  },
+  {
+    "id": "cochabamba--villa-encernacion-km-9",
+    "name": "VILLA ENCERNACION Km 9",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.478,
+    "lng": -66.1123
+  },
+  {
+    "id": "cochabamba--villa-felicidad",
+    "name": "VILLA FELICIDAD",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4132,
+    "lng": -66.148
+  },
+  {
+    "id": "cochabamba--villa-flores",
+    "name": "VILLA FLORES",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.484,
+    "lng": -66.1234
+  },
+  {
+    "id": "cochabamba--villa-galindo",
+    "name": "VILLA GALINDO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3904,
+    "lng": -66.1682
+  },
+  {
+    "id": "cochabamba--villa-granado",
+    "name": "VILLA GRANADO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3792,
+    "lng": -66.19
+  },
+  {
+    "id": "cochabamba--villa-guadalupe",
+    "name": "VILLA GUADALUPE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3438,
+    "lng": -66.1637
+  },
+  {
+    "id": "cochabamba--villa-huanuni-rosario",
+    "name": "VILLA HUANUNI ROSARIO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3535,
+    "lng": -66.1638
+  },
+  {
+    "id": "cochabamba--villa-imperial",
+    "name": "VILLA IMPERIAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4412,
+    "lng": -66.1147
+  },
+  {
+    "id": "cochabamba--villa-ingavi",
+    "name": "VILLA INGAVI",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3909,
+    "lng": -66.173
+  },
+  {
+    "id": "cochabamba--villa-jerusalen",
+    "name": "VILLA JERUSALEN",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4225,
+    "lng": -66.1504
+  },
+  {
+    "id": "cochabamba--villa-kennedy",
+    "name": "VILLA KENNEDY",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3692,
+    "lng": -66.1418
+  },
+  {
+    "id": "cochabamba--villa-las-delicias",
+    "name": "VILLA LAS DELICIAS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3947,
+    "lng": -66.2077
+  },
+  {
+    "id": "cochabamba--villa-litoral",
+    "name": "VILLA LITORAL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3914,
+    "lng": -66.1853
+  },
+  {
+    "id": "cochabamba--villa-los-alamos",
+    "name": "VILLA LOS ALAMOS",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3874,
+    "lng": -66.2033
+  },
+  {
+    "id": "cochabamba--villa-luz",
+    "name": "VILLA LUZ",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4255,
+    "lng": -66.1181
+  },
+  {
+    "id": "cochabamba--villa-montenegro",
+    "name": "VILLA MONTENEGRO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3847,
+    "lng": -66.1658
+  },
+  {
+    "id": "cochabamba--villa-moscu",
+    "name": "VILLA MOSCU",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.365,
+    "lng": -66.1439
+  },
+  {
+    "id": "cochabamba--villa-pagador",
+    "name": "VILLA PAGADOR",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4327,
+    "lng": -66.1163
+  },
+  {
+    "id": "cochabamba--villa-pagador-b",
+    "name": "VILLA PAGADOR B",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4436,
+    "lng": -66.1147
+  },
+  {
+    "id": "cochabamba--villa-paraiso",
+    "name": "VILLA PARAISO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4078,
+    "lng": -66.177
+  },
+  {
+    "id": "cochabamba--villa-porvenir",
+    "name": "VILLA PORVENIR",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4318,
+    "lng": -66.1116
+  },
+  {
+    "id": "cochabamba--villa-potosi",
+    "name": "VILLA POTOSI",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4268,
+    "lng": -66.1455
+  },
+  {
+    "id": "cochabamba--villa-progreso",
+    "name": "VILLA PROGRESO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4163,
+    "lng": -66.1492
+  },
+  {
+    "id": "cochabamba--villa-rosario",
+    "name": "VILLA ROSARIO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4244,
+    "lng": -66.1531
+  },
+  {
+    "id": "cochabamba--villa-salvador",
+    "name": "VILLA SALVADOR",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4288,
+    "lng": -66.1354
+  },
+  {
+    "id": "cochabamba--villa-san-andres",
+    "name": "VILLA SAN ANDRES",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4537,
+    "lng": -66.1111
+  },
+  {
+    "id": "cochabamba--villa-san-jasinto",
+    "name": "VILLA SAN JASINTO",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4505,
+    "lng": -66.1175
+  },
+  {
+    "id": "cochabamba--villa-san-joaquin",
+    "name": "VILLA SAN JOAQUIN",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4516,
+    "lng": -66.1172
+  },
+  {
+    "id": "cochabamba--villa-san-jorge",
+    "name": "VILLA SAN JORGE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3847,
+    "lng": -66.1839
+  },
+  {
+    "id": "cochabamba--villa-san-jose",
+    "name": "VILLA SAN JOSE",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4289,
+    "lng": -66.1325
+  },
+  {
+    "id": "cochabamba--villa-san-miguel",
+    "name": "VILLA SAN MIGUEL",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.436,
+    "lng": -66.1366
+  },
+  {
+    "id": "cochabamba--villa-santa-cruz",
+    "name": "VILLA SANTA CRUZ",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4172,
+    "lng": -66.1516
+  },
+  {
+    "id": "cochabamba--villa-taquina",
+    "name": "VILLA TAQUIÑA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3487,
+    "lng": -66.1805
+  },
+  {
+    "id": "cochabamba--villa-urkupina",
+    "name": "VILLA URKUPIÑA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4509,
+    "lng": -66.2613
+  },
+  {
+    "id": "cochabamba--villa-urkupina-nueva",
+    "name": "VILLA URKUPIÑA NUEVA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4268,
+    "lng": -66.1114
+  },
+  {
+    "id": "cochabamba--villa-venezuela",
+    "name": "VILLA VENEZUELA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4272,
+    "lng": -66.128
+  },
+  {
+    "id": "cochabamba--villa-victoria",
+    "name": "VILLA VICTORIA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.4746,
+    "lng": -66.1687
+  },
+  {
+    "id": "cochabamba--virgen-de-fatima",
+    "name": "VIRGEN DE FATIMA",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3801,
+    "lng": -66.1389
+  },
+  {
+    "id": "cochabamba--virgen-de-lujan",
+    "name": "VIRGEN DE LUJAN",
+    "municipality": "Cochabamba",
+    "province": "Cercado",
+    "lat": -17.3666,
+    "lng": -66.1316
+  },
+  {
+    "id": "tiquipaya--26-de-febrero",
+    "name": "26 DE FEBRERO",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3254,
+    "lng": -66.2032
+  },
+  {
+    "id": "tiquipaya--4-esquinas",
+    "name": "4 ESQUINAS",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3576,
+    "lng": -66.2333
+  },
+  {
+    "id": "tiquipaya--callajchullpa",
+    "name": "CALLAJCHULLPA",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3544,
+    "lng": -66.2429
+  },
+  {
+    "id": "tiquipaya--carretera-a-tiquipaya",
+    "name": "CARRETERA A TIQUIPAYA",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.343,
+    "lng": -66.2339
+  },
+  {
+    "id": "tiquipaya--chalancalle",
+    "name": "CHALANCALLE",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3739,
+    "lng": -66.1994
+  },
+  {
+    "id": "tiquipaya--chillimarca",
+    "name": "CHILLIMARCA",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3357,
+    "lng": -66.2012
+  },
+  {
+    "id": "tiquipaya--chiquicollo",
+    "name": "CHIQUICOLLO",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3667,
+    "lng": -66.1998
+  },
+  {
+    "id": "tiquipaya--ciudad-del-nino",
+    "name": "CIUDAD DEL NIÑO",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3418,
+    "lng": -66.1896
+  },
+  {
+    "id": "tiquipaya--collpapampa",
+    "name": "COLLPAPAMPA",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3413,
+    "lng": -66.2267
+  },
+  {
+    "id": "tiquipaya--cuatro-esquinas",
+    "name": "CUATRO ESQUINAS",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.361,
+    "lng": -66.228
+  },
+  {
+    "id": "tiquipaya--cullavi",
+    "name": "CULLAVI",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.33,
+    "lng": -66.2235
+  },
+  {
+    "id": "tiquipaya--el-carmen",
+    "name": "EL CARMEN",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3696,
+    "lng": -66.2086
+  },
+  {
+    "id": "tiquipaya--final-beni",
+    "name": "FINAL BENI",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3419,
+    "lng": -66.2207
+  },
+  {
+    "id": "tiquipaya--kanarancho",
+    "name": "KANARANCHO",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3575,
+    "lng": -66.2115
+  },
+  {
+    "id": "tiquipaya--las-flores",
+    "name": "LAS FLORES",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3477,
+    "lng": -66.2212
+  },
+  {
+    "id": "tiquipaya--linde",
+    "name": "LINDE",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3565,
+    "lng": -66.1936
+  },
+  {
+    "id": "tiquipaya--linde-norte",
+    "name": "LINDE NORTE",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3526,
+    "lng": -66.1961
+  },
+  {
+    "id": "tiquipaya--linde-sur",
+    "name": "LINDE SUR",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3568,
+    "lng": -66.1997
+  },
+  {
+    "id": "tiquipaya--miraflores",
+    "name": "MIRAFLORES",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3203,
+    "lng": -66.1953
+  },
+  {
+    "id": "tiquipaya--molle-molle",
+    "name": "MOLLE MOLLE",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3456,
+    "lng": -66.1962
+  },
+  {
+    "id": "tiquipaya--molle-molle-central",
+    "name": "MOLLE MOLLE CENTRAL",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3486,
+    "lng": -66.193
+  },
+  {
+    "id": "tiquipaya--molle-molle-sud",
+    "name": "MOLLE MOLLE SUD",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3504,
+    "lng": -66.1917
+  },
+  {
+    "id": "tiquipaya--nueva-juventud",
+    "name": "NUEVA JUVENTUD",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3409,
+    "lng": -66.1977
+  },
+  {
+    "id": "tiquipaya--pilapata",
+    "name": "PILAPATA",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3501,
+    "lng": -66.2173
+  },
+  {
+    "id": "tiquipaya--por-definir",
+    "name": "POR DEFINIR",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3353,
+    "lng": -66.1979
+  },
+  {
+    "id": "tiquipaya--porvenir",
+    "name": "PORVENIR",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3358,
+    "lng": -66.1905
+  },
+  {
+    "id": "tiquipaya--pucum-pucum",
+    "name": "PUCUM PUCUM",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.329,
+    "lng": -66.1956
+  },
+  {
+    "id": "tiquipaya--pututu",
+    "name": "PUTUTU",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3357,
+    "lng": -66.208
+  },
+  {
+    "id": "tiquipaya--rosedal",
+    "name": "ROSEDAL",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3293,
+    "lng": -66.2204
+  },
+  {
+    "id": "tiquipaya--rumi-mayo",
+    "name": "RUMI MAYO",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3677,
+    "lng": -66.2129
+  },
+  {
+    "id": "tiquipaya--san-gabriel",
+    "name": "SAN GABRIEL",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3729,
+    "lng": -66.2015
+  },
+  {
+    "id": "tiquipaya--san-gabriel-b",
+    "name": "SAN GABRIEL B",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3711,
+    "lng": -66.2054
+  },
+  {
+    "id": "tiquipaya--sauce-esquina",
+    "name": "SAUCE ESQUINA",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3406,
+    "lng": -66.2113
+  },
+  {
+    "id": "tiquipaya--sirpita",
+    "name": "SIRPITA",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3648,
+    "lng": -66.2196
+  },
+  {
+    "id": "tiquipaya--taquina-norte",
+    "name": "TAQUIÑA NORTE",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3265,
+    "lng": -66.1853
+  },
+  {
+    "id": "tiquipaya--thika-khatu",
+    "name": "THIKA KHATU",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3506,
+    "lng": -66.1995
+  },
+  {
+    "id": "tiquipaya--tiquipaya-central",
+    "name": "TIQUIPAYA CENTRAL",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3329,
+    "lng": -66.2159
+  },
+  {
+    "id": "tiquipaya--tolavi",
+    "name": "TOLAVI",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3415,
+    "lng": -66.2232
+  },
+  {
+    "id": "tiquipaya--trojes",
+    "name": "TROJES",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3435,
+    "lng": -66.2018
+  },
+  {
+    "id": "tiquipaya--urb-23-de-marzo",
+    "name": "URB. 23 DE MARZO",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3607,
+    "lng": -66.229
+  },
+  {
+    "id": "tiquipaya--urb-el-bosque",
+    "name": "URB. EL BOSQUE",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3398,
+    "lng": -66.1875
+  },
+  {
+    "id": "tiquipaya--villa-ciudad-del-nino",
+    "name": "VILLA CIUDAD DEL NIÑO",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3449,
+    "lng": -66.1919
+  },
+  {
+    "id": "tiquipaya--villa-satelite",
+    "name": "VILLA SATELITE",
+    "municipality": "Tiquipaya",
+    "province": "Quillacollo",
+    "lat": -17.3321,
+    "lng": -66.1926
+  }
+]
