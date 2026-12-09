@@ -1,5 +1,6 @@
 import type { AdoptionRequest, Favorite, Pet, Photo, User } from '../types';
 import { SPECIES } from '../types';
+import { contactKeys } from './contact';
 
 export interface IntegrityData {
   users: readonly User[];
@@ -57,8 +58,7 @@ export function checkIntegrity(
   const contacts: string[] = [];
   for (const user of data.users) {
     if (user.phone === null && user.email === null) add('INV-05', `user ${user.id} has no contact`);
-    if (user.phone !== null) contacts.push(`phone:${user.phone.trim()}`);
-    if (user.email !== null) contacts.push(`email:${user.email.trim().toLowerCase()}`);
+    contacts.push(...contactKeys(user));
   }
   if (hasDuplicates(contacts)) add('INV-05', 'a contact is repeated across users');
 

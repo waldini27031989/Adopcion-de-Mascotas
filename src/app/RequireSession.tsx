@@ -1,0 +1,39 @@
+import { useEffect } from 'react';
+import { Navigate, Outlet, useNavigate } from 'react-router-dom';
+import { AppShell } from '../components/AppShell';
+import { useSession } from '../hooks/sessionContext';
+import type { AuthService } from '../services';
+
+interface RequireSessionProps {
+  auth: AuthService;
+  loginPath: string;
+}
+
+/**
+ * Guard: every screen except access needs a session (RN-002). A session whose user no longer
+ * exists is ended and the tab goes back to access with a notice (D-32).
+ */
+export function RequireSession({ auth, loginPath }: RequireSessionProps) {
+  const { userId, user } = useSession();
+  const navigate = useNavigate();
+  const staleSession = userId !== null && user === null;
+
+  useEffect(() => {
+    if (staleSession) auth.resolveSession();
+  }, [staleSession, auth]);
+
+  if (userId === null || staleSession) return <Navigate to={loginPath} replace />;
+  if (user === null) return null;
+
+  return (
+    <AppShell
+      userName={user.name}
+      onSignOut={() => {
+        auth.signOut();
+        navigate(loginPath, { replace: true });
+      }}
+    >
+      <Outlet />
+    </AppShell>
+  );
+}

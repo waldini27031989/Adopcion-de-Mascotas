@@ -11,7 +11,7 @@ import {
   type Species,
   type TriState,
 } from '../types';
-import { checkOption, checkRequiredText, cleanText, textOrNull } from './fields';
+import { checkContact, checkOption, checkRequiredText, cleanText } from './fields';
 import { LIMITS, type FieldErrors, type ValidationResult } from './result';
 
 /** Raw form values: anything may be missing or malformed. */
@@ -40,6 +40,8 @@ export type PetFormField =
   | 'description'
   | 'zoneId'
   | 'contactName'
+  | 'contactPhone'
+  | 'contactEmail'
   | 'contact'
   | 'size'
   | 'vaccinated'
@@ -82,9 +84,10 @@ export function validatePetForm(input: PetFormInput): ValidationResult<PetFormVa
   const contactName = cleanText(input.contactName);
   const contactNameError = checkRequiredText(contactName, LIMITS.userName);
   if (contactNameError) errors.contactName = contactNameError;
-  const phone = textOrNull(input.contactPhone);
-  const email = textOrNull(input.contactEmail);
-  if (phone === null && email === null) errors.contact = 'contact_required';
+  const { phone, email, errors: contactErrors } = checkContact(input.contactPhone, input.contactEmail);
+  if (contactErrors.contact) errors.contact = contactErrors.contact;
+  if (contactErrors.phone) errors.contactPhone = contactErrors.phone;
+  if (contactErrors.email) errors.contactEmail = contactErrors.email;
 
   const optional: Partial<Record<OptionalKey, string | null>> = {};
   for (const { key, options } of OPTIONAL_FIELDS) {

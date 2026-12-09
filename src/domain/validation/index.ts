@@ -3,3 +3,4 @@ export * from './pet';
 export * from './user';
 export * from './request';
 export * from './integrity';
+export * from './contact';

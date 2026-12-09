@@ -92,6 +92,23 @@ describe('validateUserForm', () => {
     });
   });
 
+  it.each(['12345', 'abc12345678', '+591 7000 0001 ext', '1'.repeat(16)])('rejects the phone %j', (phone) => {
+    expect(validateUserForm({ name: 'Marta', phone })).toEqual({ ok: false, errors: { phone: 'invalid_format' } });
+  });
+
+  it.each(['+591 70000003', '591-7000-0003', '(4) 4412345'])('accepts the phone %j', (phone) => {
+    expect(validateUserForm({ name: 'Marta', phone }).ok).toBe(true);
+  });
+
+  it.each(['marta', 'marta@', 'marta@x', 'mar ta@x.co'])('rejects the email %j', (email) => {
+    expect(validateUserForm({ name: 'Marta', email })).toEqual({ ok: false, errors: { email: 'invalid_format' } });
+  });
+
+  it('applies the same formats to the pet contact', () => {
+    const result = validatePetForm({ ...validPet, contactPhone: 'abc', contactEmail: 'nope' });
+    expect(result).toEqual({ ok: false, errors: { contactPhone: 'invalid_format', contactEmail: 'invalid_format' } });
+  });
+
   it('rejects names over 80 characters', () => {
     expect(validateUserForm({ name: 'x'.repeat(81), phone: '1' }).ok).toBe(false);
   });

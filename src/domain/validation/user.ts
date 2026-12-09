@@ -1,4 +1,4 @@
-import { checkRequiredText, cleanText, textOrNull } from './fields';
+import { checkContact, checkRequiredText, cleanText } from './fields';
 import { LIMITS, type FieldErrors, type ValidationResult } from './result';
 
 export interface UserFormInput {
@@ -13,18 +13,17 @@ export interface UserFormValue {
   email: string | null;
 }
 
-export type UserFormField = 'name' | 'contact';
+export type UserFormField = 'name' | 'phone' | 'email' | 'contact';
 
-/** Validates registration: a name and at least a phone or an email (INV-05). */
+/** Validates registration: a name and at least a valid phone or email (INV-05, 03 §4.1). */
 export function validateUserForm(input: UserFormInput): ValidationResult<UserFormValue, UserFormField> {
   const errors: FieldErrors<UserFormField> = {};
   const name = cleanText(input.name);
   const nameError = checkRequiredText(name, LIMITS.userName);
   if (nameError) errors.name = nameError;
 
-  const phone = textOrNull(input.phone);
-  const email = textOrNull(input.email);
-  if (phone === null && email === null) errors.contact = 'contact_required';
+  const { phone, email, errors: contactErrors } = checkContact(input.phone, input.email);
+  Object.assign(errors, contactErrors);
 
   if (Object.keys(errors).length > 0) return { ok: false, errors };
   return { ok: true, value: { name, phone, email } };

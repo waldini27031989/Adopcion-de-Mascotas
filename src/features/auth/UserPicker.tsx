@@ -1,0 +1,43 @@
+import type { User } from '../../domain/types';
+import { es } from '../../i18n/es';
+
+interface UserPickerProps {
+  users: readonly User[];
+  /** Pets published by each user id. */
+  petCounts: ReadonlyMap<string, number>;
+  onPick: (user: User) => void;
+}
+
+/** List of existing users to enter as (RF-001). */
+export function UserPicker({ users, petCounts, onPick }: UserPickerProps) {
+  if (users.length === 0) return <p className="text-ink-soft">{es.auth.noUsers}</p>;
+  return (
+    <ul className="flex flex-col gap-2">
+      {users.map((user) => {
+        const count = petCounts.get(user.id) ?? 0;
+        return (
+          <li key={user.id}>
+            <button
+              type="button"
+              onClick={() => onPick(user)}
+              className="flex min-h-14 w-full items-center gap-3 rounded-control border border-chalk-300 bg-white p-3 text-left shadow-card transition-shadow hover:shadow-lift"
+            >
+              <span
+                aria-hidden
+                className="flex size-10 shrink-0 items-center justify-center rounded-full bg-plum font-display text-lg font-extrabold text-lime"
+              >
+                {user.name.charAt(0).toUpperCase()}
+              </span>
+              <span className="flex flex-col">
+                <span className="font-bold">{user.name}</span>
+                <span className="text-sm font-medium text-ink-soft">
+                  {count === 0 ? es.auth.noPets : es.auth.petCount(count)}
+                </span>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
