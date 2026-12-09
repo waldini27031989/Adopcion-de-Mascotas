@@ -356,7 +356,7 @@ Pantalla dividida: a la izquierda (escritorio) un héroe Plum con un mosaico de 
 └─────────────────────────────┘
 ```
 
-- «Registrarme» abre una hoja inferior (móvil) o modal (escritorio) con **Nombre** y **Teléfono o correo** (al menos uno). Errores en línea: «Escribe tu nombre.», «Indica un teléfono o un correo.», «Ese contacto ya está registrado.» (D-27).
+- «Registrarme» despliega en la misma página, bajo la lista de usuarios y en lugar del botón, un formulario con **Nombre** y **Teléfono o correo** (al menos uno). Errores en línea: «Escribe tu nombre.», «Indica un teléfono o un correo.», «Ese contacto ya está registrado.» (D-27). La lista sigue visible (otra pestaña puede añadir usuarios en vivo, RF-020), «Cancelar» o Esc cierran el formulario y el foco vuelve a «Registrarme».
 - La nota de «sin contraseña» es visible y honesta (RIE-02, RNF-005).
 - Bajo la lista figura el enlace secundario «Restaurar datos de demostración» (RF-022), con el mismo diálogo de 9.12.
 

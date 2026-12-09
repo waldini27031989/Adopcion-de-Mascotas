@@ -1,9 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { Banner } from '../../components/Banner';
 import { BrandMark } from '../../components/BrandMark';
 import { Button } from '../../components/Button';
-import { Dialog } from '../../components/Dialog';
 import { usePersistenceValue } from '../../hooks/persistenceContext';
 import { useSession } from '../../hooks/sessionContext';
 import { es } from '../../i18n/es';
@@ -32,6 +31,20 @@ export function LoginPage({ auth, homePath }: LoginPageProps) {
   const users = usePersistenceValue((db) => db.users.get());
   const pets = usePersistenceValue((db) => db.pets.get());
   const [registering, setRegistering] = useState(false);
+  const headingId = useId();
+  const formRef = useRef<HTMLElement>(null);
+  const registerButtonRef = useRef<HTMLButtonElement>(null);
+  const wasRegistering = useRef(false);
+
+  // Focus moves into the form when it opens and back to its button when it closes.
+  useEffect(() => {
+    if (registering) {
+      formRef.current?.querySelector<HTMLElement>('input')?.focus();
+    } else if (wasRegistering.current) {
+      registerButtonRef.current?.focus();
+    }
+    wasRegistering.current = registering;
+  }, [registering]);
   const [noticeDismissed, setNoticeDismissed] = useState(false);
 
   if (user) return <Navigate to={homePath} replace />;
@@ -59,22 +72,32 @@ export function LoginPage({ auth, homePath }: LoginPageProps) {
         )}
         <h2 className="font-display text-2xl font-semibold text-plum">{es.auth.heading}</h2>
         <UserPicker users={users} petCounts={petCounts} onPick={(picked) => auth.signIn(picked.id)} />
-        <div className="flex items-center gap-3 text-ink-soft" aria-hidden>
-          <span className="h-px flex-1 bg-chalk-300" />
-          {es.auth.or}
-          <span className="h-px flex-1 bg-chalk-300" />
-        </div>
-        <Button variant="secondary" onClick={() => setRegistering(true)}>
-          {es.auth.register}
-        </Button>
+        {registering ? (
+          <section
+            ref={formRef}
+            aria-labelledby={headingId}
+            onKeyDown={(event) => event.key === 'Escape' && setRegistering(false)}
+            className="flex flex-col gap-4 rounded-card border border-chalk-300 bg-white p-4 shadow-card"
+          >
+            <h2 id={headingId} className="font-display text-2xl font-semibold text-plum">
+              {es.auth.registerTitle}
+            </h2>
+            <RegisterForm auth={auth} onCancel={() => setRegistering(false)} />
+          </section>
+        ) : (
+          <>
+            <div className="flex items-center gap-3 text-ink-soft" aria-hidden>
+              <span className="h-px flex-1 bg-chalk-300" />
+              {es.auth.or}
+              <span className="h-px flex-1 bg-chalk-300" />
+            </div>
+            <Button ref={registerButtonRef} variant="secondary" onClick={() => setRegistering(true)}>
+              {es.auth.register}
+            </Button>
+          </>
+        )}
         <p className="text-sm font-medium text-ink-soft">{es.auth.noPassword}</p>
       </main>
-
-      {registering && (
-        <Dialog title={es.auth.registerTitle} closeLabel={es.auth.cancel} onClose={() => setRegistering(false)}>
-          <RegisterForm auth={auth} onCancel={() => setRegistering(false)} />
-        </Dialog>
-      )}
     </div>
   );
 }

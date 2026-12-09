@@ -45,7 +45,7 @@ test('CA-015: data persists, the demo data is not loaded again, and a new tab as
   const { context, tabA } = await freshContext(browser);
   await openTab(tabA);
   await tabA.getByRole('button', { name: 'Registrarme' }).click();
-  const dialog = tabA.getByRole('dialog');
+  const dialog = tabA.getByRole('region', { name: 'Crea tu usuario' });
   await dialog.getByLabel(/Nombre/).fill('Rosa Quispe');
   await dialog.getByLabel('Correo').fill('rosa@mail.com');
   await dialog.getByRole('button', { name: 'Crear usuario y entrar' }).click();
@@ -70,7 +70,7 @@ test('CA-018: a repeated contact is refused and the existing user is suggested',
   const { context, tabA } = await freshContext(browser);
   await openTab(tabA);
   await tabA.getByRole('button', { name: 'Registrarme' }).click();
-  const dialog = tabA.getByRole('dialog');
+  const dialog = tabA.getByRole('region', { name: 'Crea tu usuario' });
   await dialog.getByLabel(/Nombre/).fill('Otra Ana');
   await dialog.getByLabel('Teléfono').fill('591-7000-0001'); // Ana's phone written differently
   await dialog.getByRole('button', { name: 'Crear usuario y entrar' }).click();
@@ -87,12 +87,12 @@ test('RF-002 / CA-014 (access screen): another tab lists a new user live and kee
 
   // Tab B has the registration form half filled.
   await tabB.getByRole('button', { name: 'Registrarme' }).click();
-  const formB = tabB.getByRole('dialog');
+  const formB = tabB.getByRole('region', { name: 'Crea tu usuario' });
   await formB.getByLabel(/Nombre/).fill('Pedro a medias');
 
   // Tab A registers someone.
   await tabA.getByRole('button', { name: 'Registrarme' }).click();
-  const formA = tabA.getByRole('dialog');
+  const formA = tabA.getByRole('region', { name: 'Crea tu usuario' });
   await formA.getByLabel(/Nombre/).fill('Rosa Quispe');
   await formA.getByLabel('Teléfono').fill('71111111');
   await formA.getByRole('button', { name: 'Crear usuario y entrar' }).click();

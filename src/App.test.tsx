@@ -83,50 +83,57 @@ describe('registration (RF-002, D-27)', () => {
   async function openForm() {
     renderApp('/acceso');
     await userEvent.click(screen.getByRole('button', { name: es.auth.register }));
-    return screen.getByRole('dialog', { name: es.auth.registerTitle });
+    return screen.getByRole('region', { name: es.auth.registerTitle });
   }
 
+  it('closes with Escape and gives the focus back to the register button', async () => {
+    await openForm();
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByRole('region', { name: es.auth.registerTitle })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: es.auth.register })).toHaveFocus();
+  });
+
   it('shows an inline error and creates nothing when the name is empty', async () => {
-    const dialog = await openForm();
-    await userEvent.type(within(dialog).getByLabelText(es.auth.fields.phone), '71111111');
-    await userEvent.click(within(dialog).getByRole('button', { name: es.auth.submit }));
-    expect(within(dialog).getByText(es.auth.errors.name.required)).toBeInTheDocument();
-    expect(within(dialog).getByLabelText(new RegExp(es.auth.fields.name))).toHaveFocus();
+    const form = await openForm();
+    await userEvent.type(within(form).getByLabelText(es.auth.fields.phone), '71111111');
+    await userEvent.click(within(form).getByRole('button', { name: es.auth.submit }));
+    expect(within(form).getByText(es.auth.errors.name.required)).toBeInTheDocument();
+    expect(within(form).getByLabelText(new RegExp(es.auth.fields.name))).toHaveFocus();
     expect(db.users.get()).toHaveLength(4);
   });
 
   it('asks for a phone or an email', async () => {
-    const dialog = await openForm();
-    await userEvent.type(within(dialog).getByLabelText(new RegExp(es.auth.fields.name)), 'Rosa');
-    await userEvent.click(within(dialog).getByRole('button', { name: es.auth.submit }));
-    expect(within(dialog).getByText(es.auth.errors.contact.contact_required)).toBeInTheDocument();
+    const form = await openForm();
+    await userEvent.type(within(form).getByLabelText(new RegExp(es.auth.fields.name)), 'Rosa');
+    await userEvent.click(within(form).getByRole('button', { name: es.auth.submit }));
+    expect(within(form).getByText(es.auth.errors.contact.contact_required)).toBeInTheDocument();
   });
 
   it('creates the user, enters with it, and other tabs list it live', async () => {
-    const dialog = await openForm();
-    await userEvent.type(within(dialog).getByLabelText(new RegExp(es.auth.fields.name)), 'Rosa Quispe');
-    await userEvent.type(within(dialog).getByLabelText(es.auth.fields.email), 'rosa@mail.com');
-    await userEvent.click(within(dialog).getByRole('button', { name: es.auth.submit }));
+    const form = await openForm();
+    await userEvent.type(within(form).getByLabelText(new RegExp(es.auth.fields.name)), 'Rosa Quispe');
+    await userEvent.type(within(form).getByLabelText(es.auth.fields.email), 'rosa@mail.com');
+    await userEvent.click(within(form).getByRole('button', { name: es.auth.submit }));
     expect(screen.getByRole('heading', { name: es.explore.title })).toBeInTheDocument();
     expect(screen.getByText('Rosa Quispe')).toBeInTheDocument();
     expect(db.users.get().some((u) => u.name === 'Rosa Quispe' && !u.isSample)).toBe(true);
   });
 
   it('explains a repeated contact and offers to enter as the existing user (CA-018)', async () => {
-    const dialog = await openForm();
-    await userEvent.type(within(dialog).getByLabelText(new RegExp(es.auth.fields.name)), 'Otra Ana');
-    await userEvent.type(within(dialog).getByLabelText(es.auth.fields.phone), '+591 70000001');
-    await userEvent.click(within(dialog).getByRole('button', { name: es.auth.submit }));
-    expect(within(dialog).getByText(es.auth.errors.contact.contact_taken)).toBeInTheDocument();
+    const form = await openForm();
+    await userEvent.type(within(form).getByLabelText(new RegExp(es.auth.fields.name)), 'Otra Ana');
+    await userEvent.type(within(form).getByLabelText(es.auth.fields.phone), '+591 70000001');
+    await userEvent.click(within(form).getByRole('button', { name: es.auth.submit }));
+    expect(within(form).getByText(es.auth.errors.contact.contact_taken)).toBeInTheDocument();
     expect(db.users.get()).toHaveLength(4);
-    await userEvent.click(within(dialog).getByRole('button', { name: es.auth.enterAs('Ana Flores') }));
+    await userEvent.click(within(form).getByRole('button', { name: es.auth.enterAs('Ana Flores') }));
     expect(screen.getByText('Ana Flores')).toBeInTheDocument();
   });
 
   it('closes with Escape and keeps what exists', async () => {
     await openForm();
     await userEvent.keyboard('{Escape}');
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.queryByRole('form')).not.toBeInTheDocument();
   });
 });
 
