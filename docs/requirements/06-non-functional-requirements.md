@@ -42,7 +42,7 @@
 | ID | Requerimiento | Métrica o criterio | Verificación | Estado |
 |---|---|---|---|---|
 | RNF-012 | La plataforma opera sin degradación apreciable con un volumen de demostración ampliado. | Hasta 200 mascotas, 50 usuarios y 1 000 solicitudes cumpliendo RNF-006 y RNF-007. | Prueba con datos sintéticos. | Por validar |
-| RNF-013 | Las fotos tienen un tamaño máximo por archivo y por mascota, y se informa antes de agotar el espacio disponible del navegador. | Máximo a definir (PA-03). | Prueba de carga de fotos. | Por validar |
+| RNF-013 | Las fotos tienen un tamaño máximo por archivo (sin tope por mascota, D-06), y se informa antes de agotar el espacio disponible del navegador. | 5 MB por archivo original; lado mayor 1280 px tras reducir (D-40). | Prueba de carga de fotos. | Por validar |
 
 ## 6. Usabilidad
 

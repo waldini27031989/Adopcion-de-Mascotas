@@ -10,7 +10,7 @@
 | Término | Significado en este proyecto |
 |---|---|
 | **MVP** | Lo indispensable para ejecutar el caso práctico de adopción de punta a punta con dos sesiones (CA-001): los requerimientos **Must**. |
-| **Entrega** | MVP más los requerimientos **Should**. Es lo que se presenta. Pendiente de confirmar (PA-13). |
+| **Entrega** | MVP más los requerimientos **Should**. Es lo que se presenta. Confirmado (D-39). |
 | **Versión posterior** | Funcionalidades que no se hacen ahora (POST-01 a POST-05). |
 | **Fuera de alcance** | Lo que no se implementará (EXC-01 a EXC-11). |
 

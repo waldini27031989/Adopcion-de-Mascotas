@@ -48,7 +48,7 @@ La plataforma se usa de forma **multiusuario simulada**: varias sesiones simult�
 
 | Clase | Contenido |
 |---|---|
-| **Confirmada** | Ver el registro de decisiones D-01 a D-38 en [13-open-questions.md](13-open-questions.md). |
+| **Confirmada** | Ver el registro de decisiones D-01 a D-41 en [13-open-questions.md](13-open-questions.md). |
 | **Hipótesis** | Evaluador: docente o jurado del diplomado (H-01). Un mismo usuario puede ser responsable e interesado según la situación (confirmado en D-23, sin tipo fijo). Alrededor de 12 mascotas y 4 usuarios de ejemplo (H-02). |
 | **Desconocida** | Rúbrica oficial de evaluación, lista final de zonas, tamaño máximo de fotos (ver PA en [13-open-questions.md](13-open-questions.md)). |
 

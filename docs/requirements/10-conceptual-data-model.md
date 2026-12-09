@@ -57,14 +57,17 @@ Este modelo es **conceptual**: describe qué información maneja el negocio, no 
 |---|---|---|
 | Mascota | Sí | A cuál pertenece. |
 | Orden | Sí | La primera es la foto principal. |
-| Imagen | Sí | La imagen. Formato y tamaño máximos: PA-03. |
+| Imagen | Sí | La imagen. JPEG, PNG o WebP, 5 MB, reducida al subir (D-40). |
 
 ### ENT-04 Zona
 
 | Atributo | Obligatorio | Descripción |
 |---|---|---|
-| Nombre | Sí | Nombre de la zona. |
-| Punto representativo | Sí | Ubicación aproximada para el mapa; no es una dirección real. |
+| Nombre | Sí | Nombre del barrio, con tildes corregidas. |
+| Municipio | Sí | Municipio al que pertenece (Cochabamba o Tiquipaya). Desambigua barrios con el mismo nombre. |
+| Provincia | Sí | Provincia (Cercado o Quillacollo). |
+| Punto representativo | Sí | Ubicación aproximada para el mapa, dentro del barrio; no es una dirección real. |
+| Contorno | No | Geometría del barrio (GeoJSON). Solo para calcular el punto; no se muestra ni se guarda por mascota. |
 
 ### ENT-05 Solicitud
 
@@ -139,11 +142,26 @@ erDiagram
 
 ## 5. Datos de referencia
 
-### Zonas de Cochabamba (propuesta, PA-01)
+### Zonas: barrios de Cochabamba y Tiquipaya (D-41)
 
-Centro, Norte, Sur, Cala Cala, Queru Queru, Sarco, Recoleta, Hipódromo.
+Origen: archivo `barrios_cochabamba.json` entregado por el cliente, en `src/data/barrios_cochabamba.json`.
 
-Es una propuesta de partida. La lista final y los puntos representativos se confirman antes de implementar.
+| Dato del archivo | Valor |
+|---|---|
+| Registros | 509, todos con geometría MultiPolygon |
+| Municipios | Cochabamba (450 registros, provincia Cercado) y Tiquipaya (59, provincia Quillacollo) |
+| Barrios distintos | 453 combinaciones municipio + nombre (hay 56 registros repetidos) |
+| Encuadre | longitud -66.272 a -66.086, latitud -17.501 a -17.307 |
+| Tamaño | 4,3 MB |
+
+Reglas de preparación de los datos:
+
+- Los registros con igual municipio y nombre se unen en una sola zona.
+- 25 nombres tienen la codificación dañada (por ejemplo «URKUPIÃ‘A» debe ser «URKUPIÑA») y se corrigen al preparar los datos.
+- El punto representativo se calcula una vez, dentro del polígono, y no se pide al usuario.
+- Los contornos pesan demasiado para cargarlos en cada vista. La aplicación usa una lista reducida con nombre, municipio, provincia y punto. Los contornos quedan fuera del uso normal.
+- La lista de zonas es un catálogo de referencia. No se guarda en LocalStorage (ENT-04).
+- Con 453 zonas, el filtro y el campo de publicación necesitan selector con búsqueda por texto, no una lista corta de botones.
 
 ### Datos de ejemplo iniciales (H-02)
 
