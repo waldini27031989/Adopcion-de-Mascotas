@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Ana Flores",
+    "phone": "+591 70000001",
+    "email": null,
+    "isSample": true,
+    "id": "usr-ana",
+    "version": 1,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z",
+    "updatedBy": "system"
+  },
+  {
+    "name": "Luis Vargas",
+    "phone": "+591 70000002",
+    "email": null,
+    "isSample": true,
+    "id": "usr-luis",
+    "version": 1,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z",
+    "updatedBy": "system"
+  },
+  {
+    "name": "Marta Rojas",
+    "phone": "+591 70000003",
+    "email": null,
+    "isSample": true,
+    "id": "usr-marta",
+    "version": 1,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z",
+    "updatedBy": "system"
+  },
+  {
+    "name": "Pablo Soliz",
+    "phone": "+591 70000004",
+    "email": null,
+    "isSample": true,
+    "id": "usr-pablo",
+    "version": 1,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z",
+    "updatedBy": "system"
+  }
+]

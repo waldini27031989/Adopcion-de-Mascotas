@@ -1,0 +1,29 @@
+[
+  {
+    "userId": "usr-marta",
+    "petId": "pet-luna",
+    "id": "fav-marta-luna",
+    "version": 1,
+    "createdAt": "2026-01-22T00:00:00.000Z",
+    "updatedAt": "2026-01-22T00:00:00.000Z",
+    "updatedBy": "usr-marta"
+  },
+  {
+    "userId": "usr-marta",
+    "petId": "pet-mia",
+    "id": "fav-marta-mia",
+    "version": 1,
+    "createdAt": "2026-01-22T00:00:00.000Z",
+    "updatedAt": "2026-01-22T00:00:00.000Z",
+    "updatedBy": "usr-marta"
+  },
+  {
+    "userId": "usr-marta",
+    "petId": "pet-nina",
+    "id": "fav-marta-nina",
+    "version": 1,
+    "createdAt": "2026-01-22T00:00:00.000Z",
+    "updatedAt": "2026-01-22T00:00:00.000Z",
+    "updatedBy": "usr-marta"
+  }
+]
