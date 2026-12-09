@@ -16,6 +16,8 @@ export interface StoreConfig<S> {
 export class Store<S> {
   private cachedText: string | null = null;
   private cached: S | null = null;
+  /** Last raw text this instance wrote or saw; lets `refresh` ignore events that changed nothing. */
+  private knownText: string | null | undefined = undefined;
   private readonly listeners = new Set<() => void>();
 
   constructor(private readonly config: StoreConfig<S>) {}
@@ -33,6 +35,7 @@ export class Store<S> {
       this.cached = this.config.parse(text);
       this.cachedText = text;
     }
+    this.knownText = text;
     return this.cached;
   }
 
@@ -63,6 +66,19 @@ export class Store<S> {
     else this.config.adapter.setItem(this.config.key, text);
   }
 
+  /**
+   * Called when another tab may have written this key (RF-020). Notifies subscribers only if the
+   * stored text differs from what this instance last wrote or saw. It does not throw on damaged
+   * data: subscribers find out when they read, and the data layer reports `corrupt_data`.
+   */
+  refresh(): boolean {
+    const text = this.readRaw();
+    if (text === this.knownText) return false;
+    this.knownText = text;
+    this.notify();
+    return true;
+  }
+
   subscribe(listener: () => void): () => void {
     this.listeners.add(listener);
     return () => this.listeners.delete(listener);
@@ -77,6 +93,7 @@ export class Store<S> {
     this.config.adapter.setItem(this.config.key, text);
     this.cachedText = text;
     this.cached = this.config.parse(text);
+    this.knownText = text;
     this.notify();
   }
 }

@@ -19,6 +19,7 @@ import {
   type PhotosSnapshot,
 } from './db/schema';
 import { Store } from './db/store';
+import { listenToStorage, type StorageEventSource } from './db/sync';
 import { LocalStorageAdapter } from './storage/LocalStorageAdapter';
 import type { StorageAdapter } from './storage/StorageAdapter';
 
@@ -66,8 +67,16 @@ export interface Persistence {
   reset(data: InitialData): void;
   /** True when `adopt.db` exists. */
   hasData(): boolean;
-  /** Notifies after any write made through this instance. */
+  /**
+   * Notifies after any change: writes made through this instance and, once `startSync` is on,
+   * writes made by other tabs. Same signature for both (02 §6.4).
+   */
   subscribe(listener: () => void): () => void;
+  /**
+   * Installs the single `storage` listener of this instance (RF-020). Safe to call twice: the
+   * second call returns the same stop function. Defaults to the browser window.
+   */
+  startSync(target?: StorageEventSource): () => void;
 }
 
 export function createPersistence(
@@ -102,6 +111,8 @@ export function createPersistence(
       photosStore.transact((draft) => collectionOver(draft.photos, clock).update(id, changes, version, actorId)),
     delete: (id) => photosStore.transact((draft) => collectionOver(draft.photos, clock).delete(id)),
   };
+
+  let stopSync: (() => void) | null = null;
 
   return {
     users: dbCollection((s) => s.users),
@@ -153,6 +164,19 @@ export function createPersistence(
     },
 
     hasData: () => dbStore.readRaw() !== null,
+
+    startSync(target = window) {
+      if (stopSync) return stopSync;
+      const stopListening = listenToStorage(target, {
+        [DB_KEY]: () => dbStore.refresh(),
+        [PHOTOS_KEY]: () => photosStore.refresh(),
+      });
+      stopSync = () => {
+        stopListening();
+        stopSync = null;
+      };
+      return stopSync;
+    },
 
     subscribe(listener) {
       const offDb = dbStore.subscribe(listener);
