@@ -1,0 +1,48 @@
+import { LogOut } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { es } from '../i18n/es';
+import { BrandMark } from './BrandMark';
+import { Button } from './Button';
+
+interface AppShellProps {
+  userName: string;
+  onSignOut: () => void;
+  children: ReactNode;
+}
+
+/**
+ * Frame of every screen after access: plum top bar with the brand, the user of this tab and sign-out.
+ * The navigation links join the bar as their screens are built (04 §8.2).
+ */
+export function AppShell({ userName, onSignOut, children }: AppShellProps) {
+  return (
+    <div className="flex min-h-screen flex-col">
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-lime focus:px-4 focus:py-2 focus:text-ink"
+      >
+        {es.nav.skipToContent}
+      </a>
+      <header className="on-dark bg-plum text-chalk">
+        <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-4 px-4 py-3 md:px-6">
+          <BrandMark tone="inverse" />
+          <div className="flex items-center gap-3">
+            <p className="hidden text-sm sm:block">
+              {es.nav.connectedAs} <strong>{userName}</strong>
+            </p>
+            <Button
+              variant="inverse"
+              iconLeft={<LogOut aria-hidden size={20} />}
+              onClick={onSignOut}
+            >
+              {es.nav.signOut}
+            </Button>
+          </div>
+        </div>
+      </header>
+      <main id="contenido" className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 md:px-6">
+        {children}
+      </main>
+    </div>
+  );
+}

@@ -1,0 +1,95 @@
+import { ImageOff, MapPin } from 'lucide-react';
+import type { ReactNode } from 'react';
+import type { Photo } from '../domain/types';
+import type { PublicPet } from '../domain/views';
+import { es } from '../i18n/es';
+import { StatusBadge, type StatusKind } from './StatusBadge';
+
+export type PetCardVariant = 'catalogo' | 'coverflow' | 'resumen' | 'fila';
+
+interface PetCardProps {
+  pet: PublicPet;
+  /** Main photo; the card shows a placeholder when there is none. */
+  photo: Pick<Photo, 'src' | 'alt'> | null;
+  /** Zone text already resolved by the caller (04 §10.2). */
+  zoneLabel: string;
+  variant?: PetCardVariant;
+  /** Overrides the status shown: a request state in lists such as "My requests". */
+  status?: StatusKind;
+  onOpen: () => void;
+  /** Controls that sit over the card, such as the like heart. Kept outside the open button. */
+  actions?: ReactNode;
+}
+
+const FRAME: Record<PetCardVariant, string> = {
+  catalogo: 'flex-col',
+  coverflow: 'flex-col',
+  resumen: 'flex-row items-center gap-3 p-3',
+  fila: 'flex-row items-center gap-3 p-3',
+};
+
+// Rows and map summaries put the photo beside the text; the big cards stack them.
+const BODY: Record<PetCardVariant, string> = {
+  catalogo: 'flex-col',
+  coverflow: 'flex-col',
+  resumen: 'flex-row items-center gap-3',
+  fila: 'flex-row items-center gap-3',
+};
+
+const PHOTO: Record<PetCardVariant, string> = {
+  catalogo: 'aspect-[4/5] w-full',
+  coverflow: 'aspect-[3/4] w-full rounded-3xl',
+  resumen: 'size-20 shrink-0 rounded-control',
+  fila: 'size-20 shrink-0 rounded-control',
+};
+
+/**
+ * The one pet card of every view (RNF-024): only the size changes, not the behavior.
+ * It receives `PublicPet`, so the owner's contact can never be rendered here (02 §3).
+ */
+export function PetCard({ pet, photo, zoneLabel, variant = 'catalogo', status, onOpen, actions }: PetCardProps) {
+  const overlay = variant === 'coverflow';
+  // Availability is shown when it is bad news (04 §10.2) or in list rows; a request state overrides it.
+  const availability: StatusKind = pet.available ? 'available' : 'unavailable';
+  const shownStatus = status ?? (!pet.available || variant === 'fila' ? availability : null);
+  const summary = es.ui.petSummary(es.species[pet.species], es.lifeStage[pet.lifeStage], es.sex[pet.sex]);
+
+  return (
+    <article
+      className={`relative flex overflow-hidden rounded-card border border-chalk-300 bg-white shadow-card transition-shadow hover:shadow-lift ${FRAME[variant]}`}
+    >
+      <button type="button" onClick={onOpen} className={`flex min-w-0 flex-1 text-left ${BODY[variant]}`}>
+        <span className={`relative block overflow-hidden bg-chalk-200 ${PHOTO[variant]}`}>
+          {photo ? (
+            <img src={photo.src} alt={photo.alt} loading="lazy" className="size-full object-cover" />
+          ) : (
+            <span className="flex size-full flex-col items-center justify-center gap-1 text-ink-soft">
+              <ImageOff aria-hidden size={24} />
+              <span className="text-sm">{es.ui.petPhotoMissing}</span>
+            </span>
+          )}
+          {overlay && (
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum-900/90 to-transparent p-4 pt-12 text-chalk">
+              <span className="block font-display text-2xl font-semibold">{pet.name}</span>
+              <span className="block text-sm">{summary}</span>
+            </span>
+          )}
+        </span>
+        <span className={`flex min-w-0 flex-col gap-1 ${variant === 'catalogo' || overlay ? 'p-3' : ''}`}>
+          {!overlay && <span className="truncate font-display text-xl font-semibold text-plum">{pet.name}</span>}
+          {!overlay && <span className="text-sm font-medium">{summary}</span>}
+          <span className="flex items-center gap-1 text-sm text-ink-soft">
+            <MapPin aria-hidden size={16} className="shrink-0" />
+            <span className="truncate">{zoneLabel}</span>
+          </span>
+          {shownStatus && (
+            <span className="mt-1">
+              <StatusBadge status={shownStatus} size="sm" />
+            </span>
+          )}
+        </span>
+      </button>
+      {actions && <div className="absolute right-2 top-2">{actions}</div>}
+    </article>
+  );
+}

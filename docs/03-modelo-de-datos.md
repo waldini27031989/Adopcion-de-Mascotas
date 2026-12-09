@@ -136,6 +136,15 @@ Esta clave no lleva `rev`: la publicación escribe fotos y luego datos, y el con
 
 El contacto no se repite en otro usuario (IC-05, D-27). No hay rol ni contraseña (RN-003, D-01, D-24).
 
+**Formato del contacto** (RF-002; aplica también a `contact` de la mascota, 4.2). El RF-002 pide rechazar formatos inválidos sin definirlos; se fija este mínimo:
+
+| Dato | Formato válido | Para comparar (D-27, INV-05) |
+|---|---|---|
+| `phone` | Solo dígitos, espacios, `-`, `(`, `)` y un `+` inicial opcional; entre 7 y 15 dígitos. | Solo los dígitos. «+591 70000001» y «591-70000001» son el mismo. |
+| `email` | `algo@dominio.ext`, sin espacios, hasta 120 caracteres. | En minúsculas. |
+
+La comparación no equipara «70000001» con «+591 70000001» (no se infiere el prefijo del país).
+
 ### 4.2 Pet (ENT-02)
 
 | Campo | Tipo | Oblig. | Valores y reglas |
@@ -329,7 +338,7 @@ Se comprueban al arrancar (sección 7) y se vuelven a comprobar en las pruebas t
 | INV-02 | `pet.ownerId` apunta a un usuario existente. | IC-01 |
 | INV-03 | `pet.species` es `dog` o `cat`. | IC-03, RN-001 |
 | INV-04 | `pet.zoneId` existe en `zones.json`. | IC-04, RN-014 |
-| INV-05 | Todo usuario tiene `phone` o `email`; ningún contacto se repite en otro usuario. | IC-05, D-27 |
+| INV-05 | Todo usuario tiene `phone` o `email`; ningún contacto se repite en otro usuario (comparación normalizada, 4.1). | IC-05, D-27 |
 | INV-06 | Toda mascota tiene al menos una foto, y sus `order` no se repiten. | IC-02, RN-015 |
 | INV-07 | `photo.petId` apunta a una mascota existente. | IC-15 |
 | INV-08 | Existe como máximo una solicitud por par (`requesterId`, `petId`), en cualquier estado. | IC-06, RN-007 |

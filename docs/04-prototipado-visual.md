@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Versión | 0.1 (propuesta, **pendiente de confirmación**) |
-| Estado | La paleta base (Acid Lime, Plum, Chalk, Black) y el estilo **Cover Flow** fueron definidos por el cliente. Todo lo demás son propuestas de diseño **VD-01 a VD-17** (la v0.1 pasó por una revisión de diseño de interfaz, cuyos cambios son VD-15 a VD-17 y los ajustes de VD-05, VD-06, VD-08 y VD-10), que se confirman en la sección 13. |
+| Estado | La paleta base (Acid Lime, Plum, Chalk, Black) y el estilo **Cover Flow** fueron definidos por el cliente. Todo lo demás son propuestas de diseño **VD-01 a VD-18** (la v0.1 pasó por una revisión de diseño de interfaz, cuyos cambios son VD-15 a VD-17 y los ajustes de VD-05, VD-06, VD-08 y VD-10; VD-18 se añadió por decisión del usuario), que se confirman en la sección 13. |
 | Entrada | [01-vision-y-alcance](01-vision-y-alcance.md) · [05](requirements/05-functional-requirements.md) (RF) · [06](requirements/06-non-functional-requirements.md) (RNF) · [07](requirements/07-business-rules.md) (RN) · [13](requirements/13-open-questions.md) (D-01 a D-41) · [02-arquitectura](02-arquitectura.md) (AD-xx) |
 | Alcance | Colores, tipografía, distribución, navegación, wireframes, componentes y experiencia de usuario. No incluye código de la aplicación. |
 
@@ -11,7 +11,7 @@ Los identificadores RF, RN, RNF y D remiten a los documentos de requisitos. Los 
 
 ## 1. Propósito y principios de diseño
 
-La plataforma conecta a quien ofrece una mascota con quien quiere adoptarla. La interfaz debe sentirse **audaz, juguetona y moderna**: un fondo de tiza (Chalk) cálido, superficies ciruela (Plum) profundas y un acento lima ácido (Acid Lime) que marca siempre «aquí se hace algo». Evita el aspecto clínico de una veterinaria y el aspecto genérico de una plantilla.
+La plataforma conecta a quien ofrece una mascota con quien quiere adoptarla. La interfaz debe sentirse **audaz, juguetona y moderna**: un fondo de tiza (Chalk) cálido, superficies ciruela (Plum) profundas como color principal de marca y un acento lima ácido (Acid Lime) presente en todo lo interactivo y seleccionado, que marca siempre «aquí se hace algo». Evita el aspecto clínico de una veterinaria y el aspecto genérico de una plantilla.
 
 | # | Principio | Consecuencia de diseño |
 |---|---|---|
@@ -52,8 +52,8 @@ La plataforma conecta a quien ofrece una mascota con quien quiere adoptarla. La 
 
 | Token | Nombre | Hex | Rol |
 |---|---|---|---|
-| `lime` | Acid Lime | `#D7FF3F` | Acción primaria, resaltados, estado «aceptada», foco sobre superficies oscuras. |
-| `plum` | Plum | `#54265F` | Marca, titulares, barra de navegación, superficies oscuras (héroe, Cover Flow). |
+| `lime` | Acid Lime | `#D7FF3F` | **Acento de alta presencia (VD-18):** acción primaria, elemento activo y seleccionado, titular destacado sobre Plum, insignias, estado «aceptada», foco sobre superficies oscuras. |
+| `plum` | Plum | `#54265F` | **Color principal de marca:** marca, titulares, barra de navegación, superficies oscuras (héroe, Cover Flow). |
 | `chalk` | Chalk | `#F8F5EB` | Fondo general. |
 | `ink` | Black | `#222126` | Texto principal. |
 
@@ -116,7 +116,7 @@ Calculado con la fórmula WCAG 2.1 (script de verificación en el espacio de tra
 1. **`lime` jamás va como texto, icono ni borde sobre Chalk o blanco** (ratio 1,05:1). Sobre esos fondos, Lime solo aparece como **relleno** con texto `ink`.
 2. Sobre Plum o Ink, Lime sí sirve como texto, icono y anillo de foco.
 3. Botón primario (VD-15): relleno `lime` + texto `ink` + **borde completo `ink` de 2 px**. Sobre Chalk el Lime solo tiene 1,05:1 contra el fondo, así que el borde es lo que identifica el control (WCAG 1.4.11, 3:1). Sobre superficies Plum el borde puede omitirse.
-4. Proporción orientativa por pantalla: 60 % Chalk, 25 % Plum, 10 % Ink (texto) y 5 % Lime. Lime es escaso a propósito.
+4. Proporción orientativa por pantalla: 55 % Chalk, 20 % Plum, 15 % Lime y 10 % Ink (texto). Lime aparece en más sitios que antes (activo, seleccionado, insignias, titulares sobre Plum, iconos de vacíos), siempre como relleno con texto `ink` o `plum`, o como texto sobre Plum.
 5. El *placeholder* de los campos usa `ink-soft` (6,49:1 sobre Chalk); nunca un gris más claro.
 6. Se trabaja en **modo claro** (VD-03): no se implementa modo oscuro completo en la demostración. Las superficies Plum dan el contraste dramático.
 
@@ -315,7 +315,7 @@ La solicitud es el objetivo del producto: **«Solicitudes» es un elemento de pr
 - En **Solicitudes**, el `NoticeBadge` muestra las solicitudes **resueltas sin ver** (D-30), de modo que el interesado vea la respuesta sin abrir ningún menú. La lista las resalta.
 - Sin avisos, ningún contador se muestra. El número va con texto accesible («2 solicitudes nuevas»).
 - El elemento activo se marca con **píldora Lime + texto en negrita**, no solo con color.
-- La barra superior es Plum con texto Chalk; el elemento activo es una píldora Lime con texto Ink. La barra inferior es Plum con iconos Chalk y activo Lime. Respeta `safe-area-inset-bottom` y el botón elevado no debe tapar el contenido (se reserva su alto como margen inferior).
+- La barra superior es Plum con texto Chalk; el elemento activo es una píldora Lime con texto Ink. La barra inferior es Plum con iconos Chalk y activo Lime. El `NoticeBadge` es Lime con número Ink y borde Ink, legible sobre Plum y sobre Chalk. Respeta `safe-area-inset-bottom` y el botón elevado no debe tapar el contenido (se reserva su alto como margen inferior). Respeta `safe-area-inset-bottom` y el botón elevado no debe tapar el contenido (se reserva su alto como margen inferior).
 - Sin sesión (o si la sesión deja de existir, D-32) solo se ve la pantalla de Acceso, con el aviso correspondiente.
 
 ### 8.3 Selector de vista (VD-09)
@@ -816,11 +816,12 @@ Checklist de aceptación visual (RNF-018, RNF-019, RNF-020, RNF-021).
 | VD-15 | Botón primario Lime con borde Ink completo de 2 px. | Borde solo inferior (el control no se identificaba sobre Chalk, WCAG 1.4.11). |
 | VD-16 | La tarjeta del catálogo no lleva «Quiero adoptar»; la acción primaria vive en Exploración y en el perfil. | Un botón Lime por tarjeta (12 llamadas a la acción compitiendo, tarjeta apretada en móvil). |
 | VD-17 | Galería del perfil plana, con miniaturas y ampliación. | Cover Flow de fotos. |
+| VD-18 | Plum sigue como color principal de marca y Lime gana presencia: píldora activa, chips y opciones seleccionadas, insignias, titular destacado sobre Plum e iconos de estados vacíos, siempre como relleno con texto `ink`/`plum` o como texto sobre Plum. | Lime como color primario de superficies (barra y héroe en Lime): se probó y se descartó por decisión del usuario. |
 
 ### 13.3 Siguientes pasos
 
-1. Confirmar o ajustar VD-01 a VD-17 (en especial VD-04 tipografía, VD-08 navegación y VD-12 nombre).
-2. Al crear el proyecto Vite, volcar la sección 3.6 en `src/index.css` y registrar las fuentes.
-3. Construir primero `Button`, `Field`, `StatusBadge`, `PetCard`, `PetActions`, `PhotoGallery` y `CoverFlow` (los reutilizan todas las pantallas), y probar el contraste con una herramienta automática (RNF-018).
+1. Confirmar o ajustar VD-01 a VD-18 (en especial VD-04 tipografía, VD-08 navegación y VD-12 nombre).
+2. En IMP-07 (primera iteración con pantallas), volcar la sección 3.6 en `src/index.css` y registrar las fuentes.
+3. Construir `Button`, `Field` y los demás componentes base sin datos en IMP-07, y probar el contraste con una herramienta automática (RNF-018). Los componentes de presentación (`StatusBadge`, `IconButton`, `NoticeBadge`, `TextLink`, controles de formulario, `EmptyState`, `Skeleton`, `Toast` y `PetCard`) también se construyen en IMP-07. Los que llevan lógica o datos (`PetActions`, `PhotoGallery`, `CoverFlow`, `ContactCard`, `FilterBar`, `ViewSwitcher`, `PhotoUploader` y la navegación) llegan con su iteración, según [05](05-plan-de-implementacion.md).
 4. Validar el Cover Flow en un dispositivo móvil real (rendimiento de 5 tarjetas con transformaciones 3D) antes de fijar la cantidad de tarjetas visibles.
 5. Si se desea, derivar de este documento un prototipo navegable de las cuatro pantallas clave (Acceso, Exploración, Perfil, Solicitudes recibidas).
