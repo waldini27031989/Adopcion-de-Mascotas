@@ -52,9 +52,9 @@ La plataforma conecta a quien ofrece una mascota con quien quiere adoptarla. La 
 
 | Token | Nombre | Hex | Rol |
 |---|---|---|---|
-| `lime` | Acid Lime | `#D7FF3F` | **Acento de alta presencia (VD-18):** acción primaria, elemento activo y seleccionado, titular destacado sobre Plum, insignias, estado «aceptada», foco sobre superficies oscuras. |
-| `plum` | Plum | `#54265F` | **Color principal de marca:** marca, titulares, barra de navegación, superficies oscuras (héroe, Cover Flow). |
-| `chalk` | Chalk | `#F8F5EB` | Fondo general. |
+| `lime` | Acid Lime | `#D9EF45` | **Acento de alta presencia (VD-18):** acción primaria, elemento activo y seleccionado, titular destacado sobre Plum, insignias, estado «aceptada», foco sobre superficies oscuras. |
+| `plum` | Plum | `#292044` | **Color principal de marca:** marca, titulares, barra de navegación, superficies oscuras (héroe, Cover Flow). |
+| `chalk` | Chalk | `#EFF0E8` | Fondo general. |
 | `ink` | Black | `#222126` | Texto principal. |
 
 ### 3.2 Derivados propuestos (VD-01)
@@ -63,13 +63,13 @@ Se añaden solo los tonos necesarios para hover, bordes, estados y texto secunda
 
 | Token | Hex | Uso |
 |---|---|---|
-| `plum-900` | `#3D1B46` | Fondo del Cover Flow y pie; hover de superficies Plum. |
-| `plum-500` | `#7A3F89` | Enlaces, iconos activos sobre Chalk. |
-| `plum-300` | `#9A6BA5` | **Borde de campos** y controles (≥ 3:1 sobre Chalk). |
-| `plum-100` | `#EFE4F2` | Fondo de elementos seleccionados, chips activos. |
-| `lime-600` | `#C2EB1F` | Hover/presionado del botón Lime. |
-| `chalk-200` | `#EEE9DA` | Tarjetas y paneles sobre Chalk. |
-| `chalk-300` | `#DDD6C2` | Divisores decorativos (no portan información). |
+| `plum-900` | `#1A142C` | Fondo del Cover Flow y pie; hover de superficies Plum. |
+| `plum-500` | `#5B4A8A` | Enlaces, iconos activos sobre Chalk. |
+| `plum-300` | `#8374B0` | **Borde de campos** y controles (≥ 3:1 sobre Chalk). |
+| `plum-100` | `#E6E3F0` | Fondo de elementos seleccionados, chips activos. |
+| `lime-600` | `#C6DD2E` | Hover/presionado del botón Lime. |
+| `chalk-200` | `#E3E5DA` | Tarjetas y paneles sobre Chalk. |
+| `chalk-300` | `#CDD0C0` | Divisores decorativos (no portan información). |
 | `ink-soft` | `#5A5760` | Texto secundario y de ayuda. |
 | `danger` | `#B3261E` | Botón destructivo/«Rechazar» (con texto blanco). |
 | `white` | `#FFFFFF` | Superficie de tarjetas elevadas y campos. |
@@ -92,24 +92,24 @@ Calculado con la fórmula WCAG 2.1 (script de verificación en el espacio de tra
 
 | Texto / elemento | Fondo | Ratio | Resultado |
 |---|---|---|---|
-| `ink` | `chalk` | 14,66 | AAA |
-| `ink-soft` | `chalk` | 6,49 | AA |
-| `ink-soft` | `chalk-200` | 5,83 | AA |
-| `plum` | `chalk` | 10,58 | AAA |
-| `plum-500` | `chalk` | 6,64 | AA |
-| `plum` | `plum-100` | 9,37 | AAA |
-| `ink` | `lime` | 13,91 | AAA |
-| `plum` | `lime` | 10,04 | AAA |
-| `lime` | `plum` | 10,04 | AAA |
-| `lime` | `ink` | 13,91 | AAA |
-| `chalk` | `plum` | 10,58 | AAA |
-| `white` | `plum-900` | 14,55 | AAA |
+| `ink` | `chalk` | 13,93 | AAA |
+| `ink-soft` | `chalk` | 6,17 | AA |
+| `ink-soft` | `chalk-200` | 5,56 | AA |
+| `plum` | `chalk` | 13,22 | AAA |
+| `plum-500` | `chalk` | 6,56 | AA |
+| `plum` | `plum-100` | 12,00 | AAA |
+| `ink` | `lime` | 12,47 | AAA |
+| `plum` | `lime` | 11,83 | AAA |
+| `lime` | `plum` | 11,83 | AAA |
+| `lime` | `ink` | 12,47 | AAA |
+| `chalk` | `plum` | 13,22 | AAA |
+| `white` | `plum-900` | 17,79 | AAA |
 | `white` | `danger` | 6,54 | AA |
 | Estado Disponible | `#DDF3E3` | 6,67 | AA |
 | Estado No disponible | `#E6E3DA` | 7,09 | AA |
 | Estado Pendiente | `#FFE9B8` | 7,32 | AA |
 | Estado Rechazada | `#FADDE1` | 6,35 | AA |
-| Borde `plum-300` | `chalk` | 3,83 | AA (no texto) |
+| Borde `plum-300` | `chalk` | 3,60 | AA (no texto) |
 
 ### 3.5 Reglas de uso
 
@@ -124,16 +124,16 @@ Calculado con la fórmula WCAG 2.1 (script de verificación en el espacio de tra
 
 ```css
 @theme {
-  --color-lime: #D7FF3F;
-  --color-lime-600: #C2EB1F;
-  --color-plum: #54265F;
-  --color-plum-900: #3D1B46;
-  --color-plum-500: #7A3F89;
-  --color-plum-300: #9A6BA5;
-  --color-plum-100: #EFE4F2;
-  --color-chalk: #F8F5EB;
-  --color-chalk-200: #EEE9DA;
-  --color-chalk-300: #DDD6C2;
+  --color-lime: #D9EF45;
+  --color-lime-600: #C6DD2E;
+  --color-plum: #292044;
+  --color-plum-900: #1A142C;
+  --color-plum-500: #5B4A8A;
+  --color-plum-300: #8374B0;
+  --color-plum-100: #E6E3F0;
+  --color-chalk: #EFF0E8;
+  --color-chalk-200: #E3E5DA;
+  --color-chalk-300: #CDD0C0;
   --color-ink: #222126;
   --color-ink-soft: #5A5760;
   --color-danger: #B3261E;
@@ -148,8 +148,8 @@ Calculado con la fórmula WCAG 2.1 (script de verificación en el espacio de tra
 
   --radius-card: 1.25rem;
   --radius-control: 0.75rem;
-  --shadow-card: 0 1px 0 rgb(34 33 38 / .06), 0 8px 24px -12px rgb(61 27 70 / .35);
-  --shadow-lift: 0 2px 0 rgb(34 33 38 / .08), 0 24px 40px -16px rgb(61 27 70 / .5);
+  --shadow-card: 0 1px 0 rgb(34 33 38 / .06), 0 8px 24px -12px rgb(26 20 44 / .35);
+  --shadow-lift: 0 2px 0 rgb(34 33 38 / .08), 0 24px 40px -16px rgb(26 20 44 / .5);
 }
 ```
 
