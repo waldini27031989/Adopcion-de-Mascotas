@@ -6,7 +6,7 @@ import { createPetService } from './petService';
 import { createPhotoService } from './photoService';
 
 export type { AuthService, RegisterResult } from './authService';
-export type { PetService, PublishField, PublishResult } from './petService';
+export type { AvailabilityResult, PetService, PhotoChange, PublishField, PublishResult } from './petService';
 export type { PhotoService, PrepareResult, NewPhoto, StorageStatus } from './photoService';
 
 /** Application services, wired to the real persistence and the tab's session. */

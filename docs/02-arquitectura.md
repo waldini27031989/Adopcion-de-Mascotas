@@ -186,6 +186,8 @@ Toda escritura de varios pasos pasa por una función única (`transact`). Su sec
 
 Un servicio como «aceptar solicitud» es una sola transacción que modifica la solicitud, la mascota y las demás solicitudes pendientes (RF-017, RF-018, RN-009). Los pasos 1 a 4 ocurren dentro de la misma tarea del navegador, por lo que en la práctica no hay intercalado entre pestañas. LocalStorage no ofrece bloqueos ni transacciones (TEC-06), y este diseño no los supone: lo que garantiza es que la escritura es una sola.
 
+Cuando una operación toca las dos claves (editar una mascota con sus fotos, `transactAll`), primero se escribe `adopt.db` y después `adopt.photos`; si la segunda escritura falla, se repone la primera. El control de versión de la mascota se comprueba antes de tocar nada, de modo que un conflicto no deja rastro.
+
 **Dos niveles de control de versión:**
 
 - **Edición de un registro (RN-018):** el formulario recuerda la `version` con la que abrió el registro y la envía al guardar. Si cambió, se rechaza con «Este registro fue modificado en otra sesión» y se ofrece cargar la versión actual.

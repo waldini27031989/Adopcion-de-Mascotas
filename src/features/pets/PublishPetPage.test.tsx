@@ -33,7 +33,7 @@ function renderPage(petService: PetService = service) {
         <MemoryRouter initialEntries={['/publicar']}>
           <Routes>
             <Route path="/publicar" element={<PublishPetPage myPetsPath="/mis-mascotas" service={petService} />} />
-            <Route path="/mis-mascotas" element={<MyPetsPage />} />
+            <Route path="/mis-mascotas" element={<MyPetsPage publishPath="/publicar" editPath={(id) => `/mis-mascotas/${id}/editar`} service={service} />} />
           </Routes>
         </MemoryRouter>
       </SessionProvider>
@@ -120,6 +120,7 @@ describe('PublishPetPage (RF-004)', () => {
 
   it('when there is no room, explains it, keeps what was typed and saves nothing (CA-019, RNF-033)', async () => {
     const full: PetService = {
+      ...service,
       publish: () => {
         throw new DomainError('storage_full');
       },

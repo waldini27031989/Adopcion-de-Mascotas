@@ -31,7 +31,39 @@ export const es = {
   },
   myPets: {
     title: 'Mis mascotas',
-    soon: 'Aquí aparecerán tus mascotas.',
+    publish: 'Publicar',
+    emptyTitle: 'Aún no publicaste ninguna mascota',
+    emptyText: 'Cuando publiques una, aparecerá aquí para que la gestiones.',
+    emptyAction: 'Publicar mi primera mascota',
+    pending: (count: number) =>
+      count === 0 ? 'Sin solicitudes pendientes' : count === 1 ? '1 solicitud pendiente' : `${count} solicitudes pendientes`,
+    edit: 'Editar',
+    switchName: (state: string, name: string) => `${state}: ${name}`,
+    confirmTitle: (name: string) => `¿Marcar a ${name} como no disponible?`,
+    confirmBody: (count: number) =>
+      count === 1
+        ? 'Se cerrará 1 solicitud pendiente y esa persona recibirá el aviso «Mascota ya no disponible». ¿Continuar?'
+        : `Se cerrarán ${count} solicitudes pendientes y esas personas recibirán el aviso «Mascota ya no disponible». ¿Continuar?`,
+    confirm: 'Sí, marcar no disponible',
+    cancel: 'Cancelar',
+    closeDialog: 'Cerrar',
+    conflict: 'Este registro fue modificado en otra sesión. Ya ves su estado actual; vuelve a intentarlo.',
+    nowAvailable: (name: string) => `${name} vuelve a estar disponible`,
+    nowUnavailable: (name: string) => `${name} ya no está disponible`,
+    dismissError: 'Cerrar aviso',
+  },
+  editPet: {
+    title: (name: string) => `Editar ${name}`,
+    submit: 'Guardar cambios',
+    saved: (name: string) => `Cambios de ${name} guardados`,
+    notFoundTitle: 'No encontramos esa mascota',
+    notFoundText: 'Puede que ya no exista o que no sea tuya.',
+    back: 'Volver a Mis mascotas',
+    conflictTitle: 'Este registro fue modificado en otra sesión',
+    conflictText:
+      'Otra sesión guardó cambios en esta mascota. No se guardó nada para no pisarlos. Puedes cargar la versión actual o seguir editando.',
+    loadCurrent: 'Cargar versión actual',
+    keepEditing: 'Seguir editando',
   },
   zone: {
     placeholder: 'Busca tu zona o barrio',
