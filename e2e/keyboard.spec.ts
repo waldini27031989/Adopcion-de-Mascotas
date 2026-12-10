@@ -4,12 +4,13 @@ import { expect, test, type Page } from '@playwright/test';
 const HEADING_ACCESS = 'Entra como…';
 
 /** Accessible-ish label of the focused element: aria-label, then visible text, then label text. */
-function focusedLabel(page: Page): Promise<string> {
-  return page.evaluate(() => {
-    const el = document.activeElement as HTMLElement | null;
-    if (!el || el === document.body) return '';
+async function focusedLabel(page: Page): Promise<string> {
+  const focused = page.locator(':focus');
+  if ((await focused.count()) === 0) return '';
+  return focused.first().evaluate((el) => {
+    if (el.tagName === 'BODY') return '';
     const labelled = el.getAttribute('aria-label') ?? el.textContent ?? '';
-    const fromLabels = (el as HTMLInputElement).labels?.[0]?.textContent ?? '';
+    const fromLabels = (el as unknown as { labels?: ArrayLike<{ textContent: string | null }> }).labels?.[0]?.textContent ?? '';
     return `${labelled} ${fromLabels}`.replace(/\s+/g, ' ').trim();
   });
 }
@@ -43,8 +44,8 @@ test('keyboard only: choose a user, open a pet, send an adoption request and see
 
   await tabTo(page, /Quiero adoptar/);
   // The focus ring must be visible on the focused control.
-  const outline = await page.evaluate(() => {
-    const style = getComputedStyle(document.activeElement as Element);
+  const outline = await page.locator(':focus').first().evaluate((el) => {
+    const style = el.ownerDocument.defaultView!.getComputedStyle(el);
     return { width: parseFloat(style.outlineWidth), style: style.outlineStyle };
   });
   expect(outline.style).not.toBe('none');
@@ -54,7 +55,7 @@ test('keyboard only: choose a user, open a pet, send an adoption request and see
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   // Focus moved inside the dialog.
-  expect(await page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]'))).toBe(true);
+  expect(await page.locator(':focus').first().evaluate((el) => !!el.closest('[role="dialog"]'))).toBe(true);
 
   await tabTo(page, /^Mensaje/);
   await page.keyboard.type('Tengo patio y tiempo');
