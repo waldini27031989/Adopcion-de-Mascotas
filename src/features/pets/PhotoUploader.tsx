@@ -65,8 +65,8 @@ export function PhotoUploader({ photos, onChange, error, service = photoService 
   };
 
   return (
-    <fieldset className="grid gap-3">
-      <legend className="font-bold">{es.photos.label}</legend>
+    <fieldset aria-invalid={error ? true : undefined} className="grid gap-3">
+      <legend className="sr-only">{es.photos.label}</legend>
       {nearLimit && <Banner tone="warning">{es.photos.lowSpace}</Banner>}
       {rejections.length > 0 && (
         <Banner tone="error" onDismiss={() => setRejections([])} dismissLabel={es.photos.dismissErrors}>
