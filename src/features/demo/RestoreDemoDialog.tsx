@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
 import { Dialog } from '../../components/Dialog';
 import { Field } from '../../components/Field';
@@ -27,7 +28,8 @@ export function RestoreDemoDialog({ onClose, onRestored, service = demoService }
     if (!ready) return;
     try {
       service.reset();
-    } catch {
+    } catch (error) {
+      console.error('Restoring the demo data failed', error);
       setFailed(true);
       return;
     }
@@ -40,12 +42,12 @@ export function RestoreDemoDialog({ onClose, onRestored, service = demoService }
       <form onSubmit={submit} className="flex flex-col gap-4">
         <p>{es.restore.body}</p>
         <Field
-          label={es.restore.typeLabel}
+          label={es.restore.typeLabel(es.restore.keyword)}
           value={typed}
           onChange={(event) => setTyped(event.target.value)}
           autoComplete="off"
-          error={failed ? es.restore.failed : undefined}
         />
+        {failed && <Banner tone="error">{es.restore.failed}</Banner>}
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <Button variant="ghost" onClick={onClose}>
             {es.restore.cancel}
