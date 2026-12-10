@@ -200,6 +200,25 @@ describe('live changes and keyboard', () => {
     expect(screen.getByText('Perfil')).toBeInTheDocument();
   });
 
+  it('resumes at the same pet when coming back from its profile, once', async () => {
+    const view = renderExploration();
+    await userEvent.click(screen.getByRole('button', { name: es.explore.cards.next }));
+    await waitFor(() => expect(screen.getByText(/^2 de \d+$/)).toBeInTheDocument());
+    screen.getByRole('region', { name: es.explore.cards.label }).focus();
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByText('Perfil')).toBeInTheDocument();
+    view.unmount();
+
+    // Back from the profile: same tab, same session.
+    const back = renderExploration();
+    expect(screen.getByText(/^2 de \d+$/)).toBeInTheDocument();
+    back.unmount();
+
+    // The resume point is used only once.
+    renderExploration();
+    expect(screen.getByText(/^1 de \d+$/)).toBeInTheDocument();
+  });
+
   it('opens the profile from «Ver perfil»', async () => {
     renderExploration();
     // Every mounted card has its open button; the first one is the card in front.

@@ -1,6 +1,6 @@
 import { Heart, Maximize2, Minimize2, PawPrint, X } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
-import { useEffect, useState, type KeyboardEvent } from 'react';
+import { useContext, useEffect, useState, type KeyboardEvent } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { Banner } from '../../components/Banner';
@@ -12,7 +12,7 @@ import { PetCard } from '../../components/PetCard';
 import { Toast } from '../../components/Toast';
 import { getZoneById } from '../../data/zones';
 import { toTitleCase } from '../../domain/text';
-import { useSession } from '../../hooks/sessionContext';
+import { SessionContext, useSession } from '../../hooks/sessionContext';
 import { usePassedPets } from '../../hooks/useBrowseFilters';
 import { useFavoritePetIds } from '../../hooks/useFavorites';
 import { useRequestedPetIds } from '../../hooks/useNotices';
@@ -40,6 +40,7 @@ export function ExplorationView({ favorites = favoriteService, adoption = adopti
   const { result, filters, clear, petPath, catalogPath, requestsPath } = useOutletContext<BrowseOutletContext>();
   const navigate = useAnimatedNavigate();
   const userId = useSession().userId ?? '';
+  const session = useContext(SessionContext);
   const { passed, pass } = usePassedPets();
   const liked = useFavoritePetIds(userId);
   const requested = useRequestedPetIds(userId);
@@ -49,7 +50,11 @@ export function ExplorationView({ favorites = favoriteService, adoption = adopti
   const users = usePersistenceValue((db) => db.users.get());
 
   const baseQueue = explorationQueue(result.hits, { passed, favorites: liked, requested });
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => {
+    // Coming back from a pet profile opened from here: resume at that pet.
+    const resumeId = session.takeResumePet();
+    return Math.max(baseQueue.findIndex((pet) => pet.id === resumeId), 0);
+  });
   // The pet just liked/passed stays in its slot while its stamp plays, so the stamp and the toast
   // are shown over that pet instead of over the next one.
   const [leaving, setLeaving] = useState<{ pet: (typeof baseQueue)[number]; at: number } | null>(null);
@@ -102,6 +107,11 @@ export function ExplorationView({ favorites = favoriteService, adoption = adopti
     setIndex(next);
   }
 
+  function openProfile(petId: string) {
+    session.setResumePet(petId);
+    navigate(petPath(petId));
+  }
+
   function handlePass() {
     if (!active || leaving) return;
     setLeaving({ pet: active, at: current });
@@ -139,7 +149,7 @@ export function ExplorationView({ favorites = favoriteService, adoption = adopti
     const key = event.key.toLowerCase();
     if (key === 'p') handlePass();
     else if (key === 'l') handleLike();
-    else if (key === 'enter') navigate(petPath(active.id));
+    else if (key === 'enter') openProfile(active.id);
   }
 
   if (queue.length === 0) {
@@ -240,7 +250,7 @@ export function ExplorationView({ favorites = favoriteService, adoption = adopti
               photo={cover ? { src: photoUrl(cover), alt: cover.alt } : null}
               zoneLabel={zone ? toTitleCase(zone.name) : ''}
               photoCount={photoCounts.get(pet.id)}
-              onOpen={() => navigate(petPath(pet.id))}
+              onOpen={() => openProfile(pet.id)}
               actions={
                 isActive ? (
                   <PetActions

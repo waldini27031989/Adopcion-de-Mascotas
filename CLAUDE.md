@@ -30,6 +30,7 @@ Este apartado no lleva inventario de módulos: cambiar de iteración no debería
 2. **Usa la skill que corresponda** (tabla abajo) en lugar de improvisar el procedimiento.
 3. **Una funcionalidad por vez**, con el método y la definición de terminado de [docs/05-plan-de-implementacion.md](docs/05-plan-de-implementacion.md) (§1).
 4. **Solo haces commit o push cuando el usuario lo pide.**
+5. **Mantén [CHANGELOG.md](CHANGELOG.md) al día** al implementar, modificar, corregir o eliminar algo (regla en `.claude/rules/changelog.md`).
 
 ## Fuente oficial y contradicciones
 
