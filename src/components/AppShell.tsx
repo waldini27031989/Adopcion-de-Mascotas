@@ -1,6 +1,9 @@
 import { LogOut } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { es } from '../i18n/es';
+import { useSlidingIndicator } from '../motion/useSlidingIndicator';
+import { SlidingIndicator } from './SlidingIndicator';
 import { NoticeBadge } from './NoticeBadge';
 import { BrandMark } from './BrandMark';
 import { Button } from './Button';
@@ -20,6 +23,8 @@ interface AppShellProps {
  * The navigation links join the bar as their screens are built (04 §8.2).
  */
 export function AppShell({ userName, navLinks = [], onSignOut, footer, children }: AppShellProps) {
+  const { pathname } = useLocation();
+  const { attachContainer, attachIndicator } = useSlidingIndicator(pathname);
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -46,7 +51,8 @@ export function AppShell({ userName, navLinks = [], onSignOut, footer, children 
         </div>
         {navLinks.length > 0 && (
           <div className="border-t border-white/10">
-            <nav aria-label={es.nav.main} className="mx-auto flex w-full max-w-page flex-wrap gap-1 px-4 py-2 md:px-6">
+            <nav ref={attachContainer} aria-label={es.nav.main} className="relative mx-auto flex w-full max-w-page flex-wrap gap-1 px-4 py-2 md:px-6">
+              <SlidingIndicator attachIndicator={attachIndicator} tone="lime" />
               {navLinks.map((link) => (
                 <TextLink key={link.to} to={link.to} variant="nav">
                   {link.label}

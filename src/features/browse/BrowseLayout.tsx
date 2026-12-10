@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom';
 import { es } from '../../i18n/es';
 import { FilterBar } from './FilterBar';
 import { pageTitleClass } from '../../components/surfaces';
+import { LATERAL_ROOT } from '../../motion/viewTransition';
 import { useBrowse } from './useBrowse';
 import { ViewSwitcher, type ViewOption } from './ViewSwitcher';
 
@@ -28,7 +29,7 @@ export function BrowseLayout({ views, petPath, catalogPath, requestsPath }: Brow
           aggregations={browse.result.aggregations}
           resultCount={browse.result.total}
         />
-        <div>
+        <div id={LATERAL_ROOT}>
           <Outlet context={{ ...browse, petPath, catalogPath, requestsPath }} />
         </div>
       </div>

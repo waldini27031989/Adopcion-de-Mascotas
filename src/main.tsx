@@ -9,6 +9,8 @@ import { RestoreDemoButton } from './features/demo/RestoreDemoDialog';
 import { bootstrap } from './data/boot';
 import { persistence } from './data/persistence';
 import { es } from './i18n/es';
+import { installPopstateTransitions } from './motion/popstateTransitions';
+import { PATHS } from './routes';
 import { authService } from './services';
 import { session } from './session';
 
@@ -24,6 +26,7 @@ if (bootstrap(persistence) === 'corrupt') {
     />,
   );
 } else {
+  installPopstateTransitions({ lateral: [PATHS.catalog, PATHS.exploration, PATHS.map] }); // back and forward animate like any other screen change (VD-22)
   persistence.startSync(); // one `storage` listener for the whole tab (RF-020)
   root.render(
     <StrictMode>

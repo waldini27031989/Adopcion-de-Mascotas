@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const SHOTS = '/tmp/claude-1000/s/767644515551/scratchpad';
+// Captures go to the (git-ignored) Playwright output folder, never to a machine-specific path.
+const SHOTS = 'test-results/motion-shots';
 
 async function enterExploration(page: Page) {
   await page.goto('/#/acceso');
