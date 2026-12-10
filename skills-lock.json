@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "frontend-conventions": {
+      "source": "JoostKiens/frontend-convention-skills",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "e644e47b51520c4f21853cbbc17adeec4b3ab495c07a74c4c3d4a61a93641e81"
+    },
+    "react-expert": {
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github",
+      "skillPath": "plugin/skills/react-expert/SKILL.md",
+      "computedHash": "240eda0ec5577448aa91322bb83bb665947f5c6a27e436af495d762de87bfc27"
+    }
+  }
+}
