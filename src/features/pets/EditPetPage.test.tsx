@@ -31,7 +31,7 @@ function renderEditor(name = 'Ana Flores', petId = 'pet-luna') {
             <Route path="/mis-mascotas/:id/editar" element={<EditPetPage myPetsPath="/mis-mascotas" service={service} />} />
             <Route
               path="/mis-mascotas"
-              element={<MyPetsPage publishPath="/publicar" editPath={(id) => `/mis-mascotas/${id}/editar`} service={service} />}
+              element={<MyPetsPage publishPath="/publicar" editPath={(id) => `/mis-mascotas/${id}/editar`} requestsPath={(id) => `/mis-mascotas/${id}/solicitudes`} service={service} />}
             />
           </Routes>
         </MemoryRouter>

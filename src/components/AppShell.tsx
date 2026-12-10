@@ -1,13 +1,14 @@
 import { LogOut } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { es } from '../i18n/es';
+import { NoticeBadge } from './NoticeBadge';
 import { BrandMark } from './BrandMark';
 import { Button } from './Button';
 import { TextLink } from './TextLink';
 
 interface AppShellProps {
   userName: string;
-  navLinks?: ReadonlyArray<{ to: string; label: string }>;
+  navLinks?: ReadonlyArray<{ to: string; label: string; /** Unseen items shown next to the label. */ badge?: number }>;
   onSignOut: () => void;
   children: ReactNode;
 }
@@ -46,6 +47,7 @@ export function AppShell({ userName, navLinks = [], onSignOut, children }: AppSh
             {navLinks.map((link) => (
               <TextLink key={link.to} to={link.to} variant="nav">
                 {link.label}
+                {link.badge ? <span className="ml-2"><NoticeBadge count={link.badge} /></span> : null}
               </TextLink>
             ))}
           </nav>
