@@ -77,3 +77,39 @@ describe('session store (RF-003, RN-002)', () => {
     },
   );
 });
+
+describe('passed pets (RN-017)', () => {
+  it('keeps passed ids for the tab, across a "reload", without repeats', () => {
+    const storage = new MemoryAdapter();
+    const store = createSessionStore(storage);
+    store.pass('pet-a');
+    store.pass('pet-b');
+    store.pass('pet-a');
+    expect([...createSessionStore(storage).getPassed()]).toEqual(['pet-a', 'pet-b']);
+  });
+
+  it('starts empty in a new tab and returns a stable set until it changes', () => {
+    const store = createSessionStore(new MemoryAdapter());
+    const first = store.getPassed();
+    expect(first.size).toBe(0);
+    expect(store.getPassed()).toBe(first);
+    store.pass('pet-a');
+    expect(store.getPassed()).not.toBe(first);
+  });
+
+  it('is emptied on sign-out and notifies listeners', () => {
+    const store = createSessionStore(new MemoryAdapter());
+    let calls = 0;
+    store.subscribe(() => calls++);
+    store.pass('pet-a');
+    store.clear();
+    expect(calls).toBe(2);
+    expect(store.getPassed().size).toBe(0);
+  });
+
+  it('treats damaged data as nothing passed', () => {
+    const storage = new MemoryAdapter();
+    storage.setItem('adopt.passed', '{oops');
+    expect(createSessionStore(storage).getPassed().size).toBe(0);
+  });
+});

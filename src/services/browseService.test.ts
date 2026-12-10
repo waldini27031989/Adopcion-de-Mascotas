@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { getSeedData } from '../data/seed';
 import type { Pet } from '../domain/types';
+import { toPublicPet as toPublic } from '../domain/views';
 import { NO_FILTERS } from '../session/sessionStore';
-import { browse, candidatesFor } from './browseService';
+import { browse, candidatesFor, explorationQueue, groupByZone } from './browseService';
 
 function pet(id: string, over: Partial<Pet>): Pet {
   const base = getSeedData().pets[0]!;
@@ -36,5 +37,51 @@ describe('browseService (RF-008, RF-012, RN-005)', () => {
 
   it('returns nothing when no pet matches', () => {
     expect(browse(pets, 'me', { species: 'cat', lifeStage: 'senior', zoneId: null }).total).toBe(0);
+  });
+});
+
+describe('explorationQueue (D-31, RN-017)', () => {
+  const hits = ['a', 'b', 'c', 'd'].map((id) => ({ ...pet(id, {}), contact: undefined }) as never);
+  const none = new Set<string>();
+
+  it('keeps the search order when nothing is excluded', () => {
+    expect(explorationQueue(hits, { passed: none, favorites: none, requested: none }).map((p) => p.id)).toEqual(['a', 'b', 'c', 'd']);
+  });
+
+  it('leaves out passed, favorite and already requested pets', () => {
+    const queue = explorationQueue(hits, { passed: new Set(['a']), favorites: new Set(['b']), requested: new Set(['c']) });
+    expect(queue.map((p) => p.id)).toEqual(['d']);
+  });
+});
+
+describe('groupByZone (RF-011, AD-15, RN-014)', () => {
+  const zones = new Map([
+    ['z1', { id: 'z1', name: 'Sarco', municipality: 'Cochabamba', province: 'Cercado', lat: -17.1, lng: -66.1 }],
+    ['z2', { id: 'z2', name: 'Albarrancho', municipality: 'Cochabamba', province: 'Cercado', lat: -17.2, lng: -66.2 }],
+  ]);
+  const get = (id: string) => zones.get(id);
+  const pets = [
+    toPublic(pet('a', { zoneId: 'z2' })),
+    toPublic(pet('b', { zoneId: 'z1' })),
+    toPublic(pet('c', { zoneId: 'z1' })),
+    toPublic(pet('d', { zoneId: 'unknown' })),
+  ];
+
+  it('makes one group per zone, with the biggest first, keeping the pets\' order', () => {
+    const groups = groupByZone(pets, get);
+    expect(groups.map((g) => [g.zone.id, g.pets.map((p) => p.id)])).toEqual([
+      ['z1', ['b', 'c']],
+      ['z2', ['a']],
+    ]);
+  });
+
+  it('uses the zone\'s own point and nothing more exact', () => {
+    const [first] = groupByZone(pets, get);
+    expect([first!.zone.lat, first!.zone.lng]).toEqual([-17.1, -66.1]);
+  });
+
+  it('leaves out pets whose zone is unknown and returns nothing for no pets', () => {
+    expect(groupByZone(pets, get).flatMap((g) => g.pets.map((p) => p.id))).not.toContain('d');
+    expect(groupByZone([], get)).toEqual([]);
   });
 });
