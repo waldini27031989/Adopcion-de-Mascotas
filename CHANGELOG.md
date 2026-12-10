@@ -6,6 +6,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El
 
 ## [Sin publicar]
 
+### Añadido
+
+- Prueba e2e del recorrido solo con teclado: enlace de salto, elegir usuario, abrir una mascota, enviar la solicitud de adopción, foco visible y cierre del diálogo con Escape.
+- Prueba e2e del registro con datos inválidos (nombre vacío y teléfono mal escrito) y documento de casos de verificación manual con un caso exitoso y uno inválido.
+
 ### Modificado
 
 - Al volver del perfil de una mascota abierto desde la exploración Cover Flow (escritorio y móvil), la vista se queda en esa mascota en lugar de volver a la primera.
