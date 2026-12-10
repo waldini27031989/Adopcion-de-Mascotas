@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
+import { NoticeBadge } from '../../components/NoticeBadge';
 import { Dialog } from '../../components/Dialog';
 import { EmptyState } from '../../components/EmptyState';
 import { PetCard } from '../../components/PetCard';
@@ -14,6 +15,7 @@ import { DomainError } from '../../domain/errors';
 import { toTitleCase } from '../../domain/text';
 import { toPublicPet } from '../../domain/views';
 import { useMyPets, type OwnedPet } from '../../hooks/usePets';
+import { useOwnerNotices } from '../../hooks/useNotices';
 import { useSession } from '../../hooks/sessionContext';
 import { es } from '../../i18n/es';
 import { photoUrl } from '../../lib/assetUrl';
@@ -22,12 +24,13 @@ import { petService, type PetService } from '../../services';
 interface MyPetsPageProps {
   publishPath: string;
   editPath: (petId: string) => string;
+  requestsPath: (petId: string) => string;
   /** Replaceable in tests. */
   service?: PetService;
 }
 
 /** «Mis mascotas»: every pet of the user with its state, and the availability switch (RF-006, RF-007). */
-export function MyPetsPage({ publishPath, editPath, service = petService }: MyPetsPageProps) {
+export function MyPetsPage({ publishPath, editPath, requestsPath, service = petService }: MyPetsPageProps) {
   const { user } = useSession();
   const navigate = useNavigate();
   const location = useLocation();
@@ -37,6 +40,7 @@ export function MyPetsPage({ publishPath, editPath, service = petService }: MyPe
   const [error, setError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState<OwnedPet | null>(null);
   const items = useMyPets(user?.id ?? '');
+  const { byPet: unseen } = useOwnerNotices(user?.id ?? '');
   if (!user) return null;
 
   function apply(item: OwnedPet, available: boolean) {
@@ -96,9 +100,13 @@ export function MyPetsPage({ publishPath, editPath, service = petService }: MyPe
                   onOpen={() => navigate(editPath(pet.id))}
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-                  <p className={pendingCount > 0 ? 'font-bold text-plum' : 'text-ink-soft'}>
+                  <p className={`flex items-center gap-2 ${pendingCount > 0 ? 'font-bold text-plum' : 'text-ink-soft'}`}>
                     {es.myPets.pending(pendingCount)}
+                    <NoticeBadge count={unseen.get(pet.id) ?? 0} />
                   </p>
+                  <TextLink to={requestsPath(pet.id)} aria-label={es.myPets.viewRequestsFor(pet.name)}>
+                    {es.myPets.viewRequests}
+                  </TextLink>
                   <Switch
                     label={state}
                     aria-label={es.myPets.switchName(state, pet.name)}

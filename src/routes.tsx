@@ -4,10 +4,14 @@ import { LoginPage } from './features/auth/LoginPage';
 import { BrowseLayout } from './features/browse/BrowseLayout';
 import { CatalogView } from './features/browse/CatalogView';
 import type { ViewOption } from './features/browse/ViewSwitcher';
+import { MyRequestsPage } from './features/requests/MyRequestsPage';
+import { ReceivedRequestsPage } from './features/requests/ReceivedRequestsPage';
 import { PetDetailPage } from './features/pet-detail/PetDetailPage';
 import { EditPetPage } from './features/pets/EditPetPage';
 import { MyPetsPage } from './features/pets/MyPetsPage';
 import { PublishPetPage } from './features/pets/PublishPetPage';
+import { useSession } from './hooks/sessionContext';
+import { useOwnerNotices, useRequesterNoticeIds } from './hooks/useNotices';
 import { es } from './i18n/es';
 import type { AuthService } from './services';
 
@@ -20,6 +24,8 @@ export const PATHS = {
   publish: '/publicar',
   myPets: '/mis-mascotas',
   editPet: '/mis-mascotas/:id/editar',
+  myRequests: '/mis-solicitudes',
+  petRequests: '/mis-mascotas/:id/solicitudes',
 } as const;
 
 const petPath = (petId: string) => `/mascotas/${petId}`;
@@ -31,26 +37,35 @@ const VIEWS: readonly ViewOption[] = [
   { id: 'map', to: '/explorar/mapa', enabled: false },
 ];
 
+const requestsPath = (petId: string) => `/mis-mascotas/${petId}/solicitudes`;
 const editPath = (petId: string) => `/mis-mascotas/${petId}/editar`;
 
-const NAV_LINKS = [
-  { to: PATHS.explore, label: es.nav.explore },
-  { to: PATHS.publish, label: es.nav.publish },
-  { to: PATHS.myPets, label: es.nav.myPets },
-];
+
 
 export function AppRoutes({ auth }: { auth: AuthService }) {
+  const { userId } = useSession();
+  const { total: newRequests } = useOwnerNotices(userId ?? '');
+  const resolved = useRequesterNoticeIds(userId ?? '').length;
+  // «Mis mascotas» shows the unseen pending requests, live (RF-015, 04 §8.2).
+  const navLinks = [
+    { to: PATHS.explore, label: es.nav.explore },
+    { to: PATHS.myRequests, label: es.myRequests.nav, badge: resolved },
+    { to: PATHS.publish, label: es.nav.publish },
+    { to: PATHS.myPets, label: es.nav.myPets, badge: newRequests },
+  ];
   return (
     <Routes>
       <Route path={PATHS.login} element={<LoginPage auth={auth} homePath={PATHS.explore} />} />
-      <Route element={<RequireSession auth={auth} loginPath={PATHS.login} navLinks={NAV_LINKS} />}>
+      <Route element={<RequireSession auth={auth} loginPath={PATHS.login} navLinks={navLinks} />}>
         <Route path={PATHS.explore} element={<BrowseLayout views={VIEWS} petPath={petPath} />}>
           <Route index element={<Navigate to={PATHS.catalog} replace />} />
           <Route path="catalogo" element={<CatalogView />} />
         </Route>
         <Route path={PATHS.pet} element={<PetDetailPage catalogPath={PATHS.catalog} />} />
         <Route path={PATHS.publish} element={<PublishPetPage myPetsPath={PATHS.myPets} />} />
-        <Route path={PATHS.myPets} element={<MyPetsPage publishPath={PATHS.publish} editPath={editPath} />} />
+        <Route path={PATHS.myPets} element={<MyPetsPage publishPath={PATHS.publish} editPath={editPath} requestsPath={requestsPath} />} />
+        <Route path={PATHS.myRequests} element={<MyRequestsPage explorePath={PATHS.catalog} petPath={petPath} />} />
+        <Route path={PATHS.petRequests} element={<ReceivedRequestsPage myPetsPath={PATHS.myPets} />} />
         <Route path={PATHS.editPet} element={<EditPetPage myPetsPath={PATHS.myPets} />} />
       </Route>
       <Route path="*" element={<Navigate to={PATHS.explore} replace />} />

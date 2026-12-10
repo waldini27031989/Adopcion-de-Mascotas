@@ -7,7 +7,7 @@ import type { AuthService } from '../services';
 interface RequireSessionProps {
   auth: AuthService;
   loginPath: string;
-  navLinks: ReadonlyArray<{ to: string; label: string }>;
+  navLinks: ReadonlyArray<{ to: string; label: string; badge?: number }>;
 }
 
 /**
