@@ -14,7 +14,7 @@ Resumen operativo de `docs/02-arquitectura.md` y `docs/03-modelo-de-datos.md` (m
 - **Semilla:** los JSON de `src/data/seed/` solo inicializan; nunca sobrescriben lo ya persistido.
 - **Modelo:** colecciones como arreglos; enumeraciones en inglés en los datos y etiquetas en español en `i18n/es.ts`; todo registro modificable lleva `id`, `version`, `createdAt`, `updatedAt`, `updatedBy`, con control optimista de versión. Respetar INV-01 a INV-17.
 - **Multi-pestaña:** sesión en SessionStorage (nunca en LocalStorage); sincronización con el evento `storage`, sin polling.
-- **Contacto protegido por tipos:** las tarjetas reciben `PublicPet`; solo `ContactCard` recibe `PetWithContact`.
+- **Contacto protegido por tipos:** las tarjetas reciben `PublicPet`; solo `ContactCard` recibe `PetWithContact`. `viewPetFor` (`domain/views.ts`) es el único lugar que decide si se ve el contacto (RN-006); `ContactCard` es el único sitio donde se muestra.
 - **Búsqueda:** módulo `search/` puro; sin servidor ni servicio real.
 - **Zonas:** catálogo de solo lectura generado por `scripts/build-zones.mjs`; la mascota guarda solo `zoneId`.
 - **Tres vistas, un solo `PetActions`:** catálogo, Cover Flow y mapa comparten componente de tarjeta y acciones; la tarjeta del catálogo no lleva «Quiero adoptar».
