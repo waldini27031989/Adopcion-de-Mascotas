@@ -2,11 +2,14 @@ import { persistence } from '../data/persistence';
 import { session } from '../session';
 import { canvasImageProcessor } from '../lib/canvasImageProcessor';
 import { createAuthService } from './authService';
+import { createPetService } from './petService';
 import { createPhotoService } from './photoService';
 
 export type { AuthService, RegisterResult } from './authService';
+export type { PetService, PublishField, PublishResult } from './petService';
 export type { PhotoService, PrepareResult, NewPhoto, StorageStatus } from './photoService';
 
 /** Application services, wired to the real persistence and the tab's session. */
 export const authService = createAuthService(persistence, session);
 export const photoService = createPhotoService(persistence, canvasImageProcessor);
+export const petService = createPetService(persistence, photoService);

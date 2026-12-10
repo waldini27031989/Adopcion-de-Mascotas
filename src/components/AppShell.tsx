@@ -3,9 +3,11 @@ import type { ReactNode } from 'react';
 import { es } from '../i18n/es';
 import { BrandMark } from './BrandMark';
 import { Button } from './Button';
+import { TextLink } from './TextLink';
 
 interface AppShellProps {
   userName: string;
+  navLinks?: ReadonlyArray<{ to: string; label: string }>;
   onSignOut: () => void;
   children: ReactNode;
 }
@@ -14,7 +16,7 @@ interface AppShellProps {
  * Frame of every screen after access: plum top bar with the brand, the user of this tab and sign-out.
  * The navigation links join the bar as their screens are built (04 §8.2).
  */
-export function AppShell({ userName, onSignOut, children }: AppShellProps) {
+export function AppShell({ userName, navLinks = [], onSignOut, children }: AppShellProps) {
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -39,6 +41,15 @@ export function AppShell({ userName, onSignOut, children }: AppShellProps) {
             </Button>
           </div>
         </div>
+        {navLinks.length > 0 && (
+          <nav aria-label={es.nav.main} className="mx-auto flex w-full max-w-[1280px] flex-wrap gap-1 px-4 pb-3 md:px-6">
+            {navLinks.map((link) => (
+              <TextLink key={link.to} to={link.to} variant="nav">
+                {link.label}
+              </TextLink>
+            ))}
+          </nav>
+        )}
       </header>
       <main id="contenido" className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 md:px-6">
         {children}
