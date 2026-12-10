@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import type { Pet, Photo } from '../domain/types';
+import type { AdoptionRequest, Pet, Photo } from '../domain/types';
+import { viewPetFor, type PetView } from '../domain/views';
 import { usePersistenceValue } from './persistenceContext';
 
 export interface OwnedPet {
@@ -43,4 +44,49 @@ export function usePetWithPhotos(petId: string | undefined): PetWithPhotos | nul
   const pet = usePersistenceValue((db) => (petId ? db.pets.getById(petId) : undefined));
   const photos = usePersistenceValue((db) => db.photos.get());
   return useMemo(() => (pet ? { pet, photos: photosOf(photos, pet.id) } : null), [pet, photos]);
+}
+
+/** Every pet in the store, live across tabs. Callers filter and derive in `useMemo`. */
+export function useAllPets(): readonly Pet[] {
+  return usePersistenceValue((db) => db.pets.get());
+}
+
+/** Cover photo (order 0) per pet id, live across tabs. */
+export function useCoverPhotos(): ReadonlyMap<string, Photo> {
+  const photos = usePersistenceValue((db) => db.photos.get());
+  return useMemo(() => {
+    const covers = new Map<string, Photo>();
+    for (const photo of photos) {
+      const current = covers.get(photo.petId);
+      if (!current || photo.order < current.order) covers.set(photo.petId, photo);
+    }
+    return covers;
+  }, [photos]);
+}
+
+export interface PetDetail {
+  /** The pet as this viewer may see it: the contact is only present when they may see it (RN-006). */
+  view: PetView;
+  photos: Photo[];
+  ownerName: string;
+  /** The viewer's own request on this pet, if any. */
+  myRequest: AdoptionRequest | null;
+}
+
+/** One pet for a viewer, with photos, owner name and the viewer's request; null if it does not exist. Live. */
+export function usePetDetail(petId: string | undefined, viewerId: string): PetDetail | null {
+  const pet = usePersistenceValue((db) => (petId ? db.pets.getById(petId) : undefined));
+  const photos = usePersistenceValue((db) => db.photos.get());
+  const requests = usePersistenceValue((db) => db.requests.get());
+  const owner = usePersistenceValue((db) => (pet ? db.users.getById(pet.ownerId) : undefined));
+  return useMemo(() => {
+    if (!pet) return null;
+    const mine = requests.filter((request) => request.petId === pet.id && request.requesterId === viewerId);
+    return {
+      view: viewPetFor(pet, viewerId, mine),
+      photos: photosOf(photos, pet.id),
+      ownerName: owner?.name ?? pet.contact.name,
+      myRequest: mine[0] ?? null,
+    };
+  }, [pet, photos, requests, owner, viewerId]);
 }

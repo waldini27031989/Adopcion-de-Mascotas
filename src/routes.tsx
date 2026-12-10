@@ -1,7 +1,10 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { RequireSession } from './app/RequireSession';
 import { LoginPage } from './features/auth/LoginPage';
-import { ExplorePage } from './features/browse/ExplorePage';
+import { BrowseLayout } from './features/browse/BrowseLayout';
+import { CatalogView } from './features/browse/CatalogView';
+import type { ViewOption } from './features/browse/ViewSwitcher';
+import { PetDetailPage } from './features/pet-detail/PetDetailPage';
 import { EditPetPage } from './features/pets/EditPetPage';
 import { MyPetsPage } from './features/pets/MyPetsPage';
 import { PublishPetPage } from './features/pets/PublishPetPage';
@@ -12,10 +15,21 @@ import type { AuthService } from './services';
 export const PATHS = {
   login: '/acceso',
   explore: '/explorar',
+  catalog: '/explorar/catalogo',
+  pet: '/mascotas/:id',
   publish: '/publicar',
   myPets: '/mis-mascotas',
   editPet: '/mis-mascotas/:id/editar',
 } as const;
+
+const petPath = (petId: string) => `/mascotas/${petId}`;
+
+// Cover Flow and map arrive in IMP-18 and IMP-19.
+const VIEWS: readonly ViewOption[] = [
+  { id: 'catalog', to: PATHS.catalog, enabled: true },
+  { id: 'cards', to: '/explorar/exploracion', enabled: false },
+  { id: 'map', to: '/explorar/mapa', enabled: false },
+];
 
 const editPath = (petId: string) => `/mis-mascotas/${petId}/editar`;
 
@@ -30,7 +44,11 @@ export function AppRoutes({ auth }: { auth: AuthService }) {
     <Routes>
       <Route path={PATHS.login} element={<LoginPage auth={auth} homePath={PATHS.explore} />} />
       <Route element={<RequireSession auth={auth} loginPath={PATHS.login} navLinks={NAV_LINKS} />}>
-        <Route path={`${PATHS.explore}/*`} element={<ExplorePage />} />
+        <Route path={PATHS.explore} element={<BrowseLayout views={VIEWS} petPath={petPath} />}>
+          <Route index element={<Navigate to={PATHS.catalog} replace />} />
+          <Route path="catalogo" element={<CatalogView />} />
+        </Route>
+        <Route path={PATHS.pet} element={<PetDetailPage catalogPath={PATHS.catalog} />} />
         <Route path={PATHS.publish} element={<PublishPetPage myPetsPath={PATHS.myPets} />} />
         <Route path={PATHS.myPets} element={<MyPetsPage publishPath={PATHS.publish} editPath={editPath} />} />
         <Route path={PATHS.editPet} element={<EditPetPage myPetsPath={PATHS.myPets} />} />
