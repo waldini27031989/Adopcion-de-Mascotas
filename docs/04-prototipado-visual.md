@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Versión | 0.1 (propuesta, **pendiente de confirmación**) |
-| Estado | La paleta base (Acid Lime, Plum, Chalk, Black) y el estilo **Cover Flow** fueron definidos por el cliente. Todo lo demás son propuestas de diseño **VD-01 a VD-23** (la v0.1 pasó por una revisión de diseño de interfaz, cuyos cambios son VD-15 a VD-17 y los ajustes de VD-05, VD-06, VD-08 y VD-10; VD-18 se añadió por decisión del usuario; VD-19 y VD-20 provienen de la fase de modernización visual; VD-21 a VD-23, de las fases de movimiento, navegación avanzada y experiencia táctil), que se confirman en la sección 13. |
+| Estado | La paleta base (Acid Lime, Plum, Chalk, Black) y el estilo **Cover Flow** fueron definidos por el cliente. Todo lo demás son propuestas de diseño **VD-01 a VD-25** (la v0.1 pasó por una revisión de diseño de interfaz, cuyos cambios son VD-15 a VD-17 y los ajustes de VD-05, VD-06, VD-08 y VD-10; VD-18 se añadió por decisión del usuario; VD-19 y VD-20 provienen de la fase de modernización visual; VD-21 a VD-23, de las fases de movimiento, navegación avanzada y experiencia táctil; VD-24 y VD-25, de la portada de inicio y la simplificación de Acceso), que se confirman en la sección 13. |
 | Entrada | [01-vision-y-alcance](01-vision-y-alcance.md) · [05](requirements/05-functional-requirements.md) (RF) · [06](requirements/06-non-functional-requirements.md) (RNF) · [07](requirements/07-business-rules.md) (RN) · [13](requirements/13-open-questions.md) (D-01 a D-41) · [02-arquitectura](02-arquitectura.md) (AD-xx) |
 | Alcance | Colores, tipografía, distribución, navegación, wireframes, componentes y experiencia de usuario. No incluye código de la aplicación. |
 
@@ -289,10 +289,11 @@ Reglas de distribución:
 
 ### 8.1 Estructura
 
-La plataforma no tiene navegación anónima (D-35): toda pestaña pasa primero por **Acceso**. Las rutas usan *hash* (AD-03).
+La plataforma no tiene navegación anónima (D-35): `#/` presenta una portada de bienvenida pública sin usuarios ni datos del dominio, y desde allí toda pestaña pasa por **Acceso** (`#/acceso`) antes de entrar a las vistas funcionales. Las rutas usan *hash* (AD-03).
 
 ```mermaid
 flowchart TD
+    INI["#/<br/>Inicio (portada)"]
     ACC["#/acceso<br/>Elegir o registrar usuario"]
     EXP["#/explorar<br/>selector de vista"]
     CAT["#/explorar/catalogo<br/>Catálogo"]
@@ -307,6 +308,7 @@ flowchart TD
     FAV["#/favoritos<br/>Mis favoritos"]
     MENU["Menú Yo (móvil)<br/>favoritos · cambiar usuario · restaurar demo"]
 
+    INI -->|Buscar mi mascota ideal| ACC
     ACC --> EXP
     EXP --> CAT
     EXP --> EXPL
@@ -355,35 +357,58 @@ Los nombres, especies y zonas de los wireframes son ilustrativos; los datos de e
 
 Convenciones: `[ Botón ]` acción, `( ) ` opción, `▓` foto, `▼` desplegable, `◉` activo, `♡` favorito. Se muestra móvil (360 px) y, cuando cambia, escritorio.
 
-### 9.1 Acceso (RF-001, RF-002, RF-003)
+### 9.0 Inicio (portada, VD-24)
 
-Pantalla dividida: a la izquierda (escritorio) un héroe Plum con un mosaico de fotos de mascotas; a la derecha, el acceso. En móvil, el héroe se reduce a una franja superior.
+Portada pública en `#/` dividida en dos bandas horizontales a ancho completo, sin mostrar usuarios ni registro:
 
 ```
-┌─────────────────────────────┐
-│ ░░ Plum ░░░░░░░░░░░░░░░░░░ │
-│  🐾 Hogar Peludo            │
-│  Encuentra a quien          │
-│  te está esperando.         │
-│  ▓▓ ▓▓▓▓ ▓▓  (mosaico)      │
-├─────────────────────────────┤
-│ Entra como…                 │
-│ ┌───────────────────────┐   │
-│ │ (A) Ana Rojas         │   │
-│ │     2 mascotas        │   │
-│ ├───────────────────────┤   │
-│ │ (C) Carlos Mamani     │   │
-│ ├───────────────────────┤   │
-│ │ (L) Lucía Vargas      │   │
-│ └───────────────────────┘   │
-│ ─────── o ───────           │
-│ [ Registrarme ]             │
-│ Es una demostración: no hay │
-│ contraseña.                 │
-└─────────────────────────────┘
+┌──────────────────────────────────────────────────────────┐
+│  🐾 Hogar Peludo                                         │
+│                                                          │
+│           ▓▓▓▓ Foto rotativa de mascotas ▓▓▓▓            │
+│      Encuentra la mascota que mejor encaja contigo       │
+│            [  Buscar mi mascota ideal  ]  (Lime)         │
+│                                                          │
+│                  [■] [□] [□] [□]  [⏸]                    │
+├──────────────────────────────────────────────────────────┤
+│ ░░░░░░░░░░░░░░░ Franja inferior Plum ░░░░░░░░░░░░░░░░░░░ │
+│                                                          │
+│    ( 🐾 )    Adopción de mascotas por afinidad           │
+│   Emblema    «No elegimos a un amigo por su estatura,    │
+│              su color o su nombre...» (max 70ch)         │
+└──────────────────────────────────────────────────────────┘
 ```
 
-- «Registrarme» despliega en la misma página, bajo la lista de usuarios y en lugar del botón, un formulario con **Nombre** y **Teléfono o correo** (al menos uno). Errores en línea: «Escribe tu nombre.», «Indica un teléfono o un correo.», «Ese contacto ya está registrado.» (D-27). La lista sigue visible (otra pestaña puede añadir usuarios en vivo, RF-020), «Cancelar» o Esc cierran el formulario y el foco vuelve a «Registrarme».
+- **Banda superior:** carrusel a sangre completa con conjunto fijo de fotos de demostración (`seed/pets/`), rotación automática periódica (5 s) con transición suave y velo Plum para garantizar contraste AA del titular y controles. Incluye indicadores rectangulares clicables (área táctil ≥ 44 px), botón de pausar/reanudar, navegación por teclado y respeto a `prefers-reduced-motion` (RNF-018).
+- **Acción principal:** botón Lime con texto Ink **«Buscar mi mascota ideal»** que lleva a `#/acceso` (o directo a `#/explorar` si la pestaña ya tiene sesión).
+- **Banda inferior:** franja sólida Plum (`bg-plum text-chalk`) con emblema de marca y la leyenda completa de afinidad al final de la página (apilada en móvil desde 360 px y en dos columnas desde escritorio).
+
+### 9.1 Acceso (RF-001, RF-002, RF-003, VD-25)
+
+Cabecera superior a ancho completo en Plum con `BrandMark` inverso centrado (mismo estilo que `AppShell`), seguida de una columna única centrada sobre Chalk, sin mosaico de fotos (las fotos rotativas pasaron a la portada `#/`, VD-24).
+
+```
+┌─────────────────────────────────────────┐
+│ ░░░░░░░░░  🐾 Hogar Peludo  ░░░░░░░░░░░ │
+├─────────────────────────────────────────┤
+│ ← Volver al inicio                      │
+│                                         │
+│ Entra como…  (h1, Plum)                 │
+│ Elige un perfil o crea el tuyo.         │
+│ ┌─────────────────────────────────────┐ │
+│ │ (A) Ana Flores · 4 mascotas       > │ │
+│ └─────────────────────────────────────┘ │
+│ ┌─────────────────────────────────────┐ │
+│ │ (L) Luis Vargas · 8 mascotas      > │ │
+│ └─────────────────────────────────────┘ │
+│ ────────────────── o ────────────────── │
+│ [             Registrarme             ] │
+│ Es una demostración: no hay contraseña. │
+│ ↻ Restaurar datos de demostración       │
+└─────────────────────────────────────────┘
+```
+
+- «Registrarme» reemplaza en la misma página el encabezado «Entra como…» y la lista de usuarios por un formulario con **Nombre** y **Teléfono o correo** (al menos uno). Errores en línea: «Escribe tu nombre.», «Indica un teléfono o un correo.», «Ese contacto ya está registrado.» (D-27). «Cancelar» o Esc cierran el formulario, restauran la lista actualizada en vivo (RF-020) y devuelven el foco a «Registrarme».
 - La nota de «sin contraseña» es visible y honesta (RIE-02, RNF-005).
 - Bajo la lista figura el enlace secundario «Restaurar datos de demostración» (RF-022), con el mismo diálogo de 9.12.
 
@@ -844,6 +869,8 @@ Checklist de aceptación visual (RNF-018, RNF-019, RNF-020, RNF-021).
 | VD-21 | Fase de movimiento: dos duraciones (`enter` 360 ms, `exit` 200 ms) y tres curvas (`ease-in`, `ease-in-out`, `ease-spring`) se suman a los tokens de VD-20. Un único módulo `src/motion/` con los resortes de JS (librería `motion`, solo para el Cover Flow, los diálogos y los avisos); el resto, CSS y View Transitions como mejora progresiva. Solo `transform` y `opacity`. Con movimiento reducido no hay resorte ni seguimiento del arrastre. No cambia colores, formas ni distribución. | Varias librerías de animación; animar propiedades que recalculan el layout. |
 | VD-22 | Fase de navegación avanzada (detalle y criterios en [06](06-navegacion-avanzada.md)): atrás y adelante del navegador usan la misma transición que los enlaces, con dirección (avanzar entra por el lado, volver sale por el otro, cambio de sección sube, cambio de vista de Explorar se desliza dentro de un marco quieto); el elemento compartido viaja también de vuelta a su tarjeta; el scroll se guarda y restaura por entrada de historial; la píldora de la barra, el selector de vista y las pestañas de solicitudes se desplazan hasta la opción real (recorte animado, sin librería); un diálogo bloquea el scroll y deja `inert` el resto de la página. Sin dependencias nuevas; sin soporte de View Transitions o con movimiento reducido, todo ocurre al instante. No cambia colores, formas ni rutas. | `layoutId` de `motion` (más código y dos pantallas montadas); View Transitions para los indicadores (el grupo nombrado se pinta sobre el texto del resto de la barra); cerrar la hoja con «atrás» (obliga a meter el diálogo en el historial). |
 | VD-23 | Fase táctil y responsive (detalle y criterios en [07](07-experiencia-tactil-responsive.md)): por debajo de 768 px la navegación es la barra inferior de VD-08 (Explorar, Solicitudes, Publicar elevado, Mascotas, Yo) con una cabecera compacta y una hoja «Yo» para Favoritos, sesión y restaurar; los filtros son un botón «Filtros» a la derecha de «Explorar» en todos los anchos: abre un popup anclado al botón desde 768 px (sin fondo atenuado; se cierra al pulsar fuera o con Esc) y una hoja inferior por debajo; las hojas se cierran arrastrando, tocando fuera, con la X o con Esc; los avisos se descartan deslizando; hay respuesta visual al pulsar, objetivos de 44 px, `100dvh`, `safe-area` y `overscroll` contenido. Todo gesto conserva su botón o tecla (RNF-019) y respeta el movimiento reducido. Sin dependencias nuevas; escritorio sin cambios. No se decide deslizando en Exploración, no hay vibración ni PWA. | Decidir deslizando en el Cover Flow (cambia un gesto que ya funciona y roza las «coincidencias» excluidas); barra lateral en teléfono horizontal; PWA (evaluada, sin implementar). |
+| VD-24 | Portada pública en `#/` (sección 9.0): dos bandas a ancho completo con la paleta oficial (héroe fotográfico rotativo con conjunto fijo de `seed/pets/`, velo Plum, titular Chalk, botón primario Lime «Buscar mi mascota ideal» hacia `#/acceso` e indicadores accesibles con pausa/reanudar; franja inferior sólida Plum con emblema y leyenda de afinidad). No muestra la lista de usuarios ni el registro, que permanecen en `#/acceso` (D-35, RF-001, RF-002). | Mostrar usuarios directamente en la portada; usar fotos vivas de persistencia en la portada; añadir iconos de redes sociales inexistentes. |
+| VD-25 | Simplificación de Acceso en `#/acceso` (sección 9.1): se retira el panel lateral Plum y el mosaico de fotos (ya cubiertos por la portada de VD-24) y se presenta una cabecera superior a ancho completo en Plum con `BrandMark` inverso centrado (en continuidad con `AppShell`), seguida de una columna única centrada sobre Chalk con retorno al inicio, encabezado `h1`, tarjetas de usuarios con foco/hover en Plum (sin borde Lime sobre blanco), nota de demostración y restauración. Al pulsar «Registrarme» se ocultan «Entra como…» y la lista de usuarios para mostrar solo el formulario de registro; «Cancelar» o Esc devuelven a la lista. | Mantener pantalla dividida duplicando fotos entre Inicio y Acceso; mantener la lista de usuarios visible encima del formulario de registro. |
 
 ### 13.3 Siguientes pasos
 

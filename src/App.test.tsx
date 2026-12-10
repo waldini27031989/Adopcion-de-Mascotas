@@ -31,6 +31,19 @@ beforeEach(() => {
   auth = createAuthService(db, session);
 });
 
+describe('landing home page (VD-24)', () => {
+  it('shows the home page at / without users and enters access via the CTA', async () => {
+    renderApp('/');
+    expect(screen.getByRole('heading', { name: es.home.headline })).toBeInTheDocument();
+    expect(screen.getByText(es.home.manifestoBody)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Ana Flores/ })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: es.home.cta }));
+    expect(screen.getByRole('heading', { name: es.auth.heading })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Ana Flores/ })).toBeInTheDocument();
+  });
+});
+
 describe('access guard (RN-002)', () => {
   it('sends a tab without a session to the access screen', () => {
     renderApp('/explorar');
@@ -38,8 +51,10 @@ describe('access guard (RN-002)', () => {
     expect(screen.queryByRole('heading', { name: es.explore.title })).not.toBeInTheDocument();
   });
 
-  it('lists the users with their pet counts', () => {
-    renderApp('/acceso');
+  it('lists the users with their pet counts and shows no pet photos (VD-25)', () => {
+    const { container } = renderApp('/acceso');
+    expect(within(screen.getByRole('banner')).getByText(es.app.brand)).toBeInTheDocument();
+    expect(container.querySelectorAll('img')).toHaveLength(0);
     const ana = screen.getByRole('button', { name: /Ana Flores/ });
     expect(within(ana).getByText('4 mascotas')).toBeInTheDocument();
     expect(within(screen.getByRole('button', { name: /Pablo Soliz/ })).getByText(es.auth.noPets)).toBeInTheDocument();
@@ -86,10 +101,14 @@ describe('registration (RF-002, D-27)', () => {
     return screen.getByRole('region', { name: es.auth.registerTitle });
   }
 
-  it('closes with Escape and gives the focus back to the register button', async () => {
+  it('hides the user list while registering and restores it with Escape', async () => {
     await openForm();
+    expect(screen.queryByRole('heading', { name: es.auth.heading })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Ana Flores/ })).not.toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('region', { name: es.auth.registerTitle })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: es.auth.heading })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Ana Flores/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: es.auth.register })).toHaveFocus();
   });
 
