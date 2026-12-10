@@ -188,8 +188,22 @@ export const es = {
       approximate: 'Ubicación aproximada de la zona. Nunca mostramos la dirección exacta.',
       zones: 'Zonas con mascotas',
       zoneCount: (name: string, count: number) => `${name}: ${count === 1 ? '1 mascota' : `${count} mascotas`}`,
+      speciesSummary: (dogs: number, cats: number) => {
+        const parts: string[] = [];
+        if (dogs > 0) parts.push(dogs === 1 ? '1 perro' : `${dogs} perros`);
+        if (cats > 0) parts.push(cats === 1 ? '1 gato' : `${cats} gatos`);
+        return parts.join(' y ');
+      },
+      petBrief: (species: string, lifeStage: string, size?: string) =>
+        size ? `${species} · ${lifeStage} · ${size}` : `${species} · ${lifeStage}`,
       markerTitle: (name: string, count: number) => `${name}: ${count === 1 ? '1 mascota' : `${count} mascotas`}`,
       selected: (name: string) => `Mascotas en ${name}`,
+      closeDialog: 'Cerrar detalles de la zona',
+      viewProfile: 'Ver perfil completo',
+      zonePetsLabel: 'Mascotas en esta zona',
+      previous: 'Mascota anterior',
+      next: 'Mascota siguiente',
+      position: (current: number, total: number) => `${current} de ${total}`,
       view: 'Ver',
       viewName: (name: string) => `Ver perfil de ${name}`,
       loading: 'Cargando el mapa…',
