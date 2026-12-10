@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Estado | **Aprobada (con las recomendaciones de §11) e implementada de T0 a T3, T5 y T6; T4 y T7 omitidas por decisión; T8 (documentación) cerrado con este apartado y VD-23. Pendiente de verificar en un dispositivo real (§12)** |
+| Estado | **Aprobada (con las recomendaciones de §11) e implementada de T0 a T3, T5 y T6; T4 y T7 omitidas por decisión; T8 (documentación) cerrado con este apartado y VD-23. T10 y T11 descartados (§12)** |
 | Fecha | 2026-12-09 |
 | Parte de | [04 §7 y §8.2 (VD-08)](04-prototipado-visual.md), [06 (VD-22)](06-navegacion-avanzada.md) |
 | Decisión | Registrada como **VD-23** en [04 §13.2](04-prototipado-visual.md) |
@@ -221,12 +221,12 @@ Estado de los problemas de §5 que no eran un grupo propio:
 |---|---|
 | T9 (Toast) | Resuelto en T5 |
 | T10 (cambiar de vista deslizando) | **Descartado por decisión del usuario.** El eje horizontal ya lo usan el Cover Flow y el mapa, y un gesto presente solo en una vista confunde; el selector de vista es la vía |
-| T11 (Safari iOS) | Pendiente de verificar en un dispositivo |
+| T11 (Safari iOS) | **Descartado por decisión del usuario:** no se verifica en dispositivo ni en WebKit. El código usa `dvh` con respaldo en `vh`, `safe-area` y `overscroll-behavior`, sin alternativa específica para iOS |
 | T12 (`hover` con toque) | Resuelto sin código: Tailwind 4 emite `hover:` dentro de `@media (hover: hover)` |
 | T13 (gestos del mapa) | Sin intervención (RNF-011) |
 
 Límites conocidos:
-- **Safari iOS** (T11): `dvh`, `safe-area`, rebote y bloqueo de scroll no se han verificado en un dispositivo.
+- **Safari iOS** (T11): descartado. `dvh`, `safe-area`, rebote y bloqueo de scroll no se han verificado y no se verificarán en esta fase.
 - **Teclado en pantalla:** que oculte la barra inferior (`visualViewport`) no se puede emular en Chrome de escritorio.
 - **Teléfono horizontal (667×375):** la barra inferior ocupa unos 70 px; no se implementó ocultarla al hacer scroll ni pasarla a lateral.
 - **Hoja con scroll:** un arrastre desde el cuerpo de una hoja cuyo contenido desplaza lo toma el navegador; se cierra desde el asa o la cabecera, con la X, con Esc o tocando fuera.
