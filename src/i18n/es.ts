@@ -10,6 +10,7 @@ import type {
   TriState,
 } from '../domain/types';
 import type { FieldErrorCode } from '../domain/validation/result';
+import { PHOTO_LIMITS, type PhotoRejection } from '../domain/validation/photo';
 import { LIMITS } from '../domain/validation/result';
 
 export const es = {
@@ -24,6 +25,106 @@ export const es = {
     connectedAs: 'Conectado como',
     signOut: 'Cerrar sesión',
     explore: 'Explorar',
+    publish: 'Publicar mascota',
+    myPets: 'Mis mascotas',
+    main: 'Navegación principal',
+  },
+  myPets: {
+    title: 'Mis mascotas',
+    publish: 'Publicar',
+    emptyTitle: 'Aún no publicaste ninguna mascota',
+    emptyText: 'Cuando publiques una, aparecerá aquí para que la gestiones.',
+    emptyAction: 'Publicar mi primera mascota',
+    pending: (count: number) =>
+      count === 0 ? 'Sin solicitudes pendientes' : count === 1 ? '1 solicitud pendiente' : `${count} solicitudes pendientes`,
+    edit: 'Editar',
+    switchName: (state: string, name: string) => `${state}: ${name}`,
+    confirmTitle: (name: string) => `¿Marcar a ${name} como no disponible?`,
+    confirmBody: (count: number) =>
+      count === 1
+        ? 'Se cerrará 1 solicitud pendiente y esa persona recibirá el aviso «Mascota ya no disponible». ¿Continuar?'
+        : `Se cerrarán ${count} solicitudes pendientes y esas personas recibirán el aviso «Mascota ya no disponible». ¿Continuar?`,
+    confirm: 'Sí, marcar no disponible',
+    cancel: 'Cancelar',
+    closeDialog: 'Cerrar',
+    conflict: 'Este registro fue modificado en otra sesión. Ya ves su estado actual; vuelve a intentarlo.',
+    nowAvailable: (name: string) => `${name} vuelve a estar disponible`,
+    nowUnavailable: (name: string) => `${name} ya no está disponible`,
+    dismissError: 'Cerrar aviso',
+  },
+  editPet: {
+    title: (name: string) => `Editar ${name}`,
+    submit: 'Guardar cambios',
+    saved: (name: string) => `Cambios de ${name} guardados`,
+    notFoundTitle: 'No encontramos esa mascota',
+    notFoundText: 'Puede que ya no exista o que no sea tuya.',
+    back: 'Volver a Mis mascotas',
+    conflictTitle: 'Este registro fue modificado en otra sesión',
+    conflictText:
+      'Otra sesión guardó cambios en esta mascota. No se guardó nada para no pisarlos. Puedes cargar la versión actual o seguir editando.',
+    loadCurrent: 'Cargar versión actual',
+    keepEditing: 'Seguir editando',
+  },
+  zone: {
+    placeholder: 'Busca tu zona o barrio',
+    empty: 'No encontramos esa zona.',
+    more: 'Hay más zonas: sigue escribiendo para acotar.',
+    count: (count: number) => (count === 1 ? '1 zona encontrada' : `${count} zonas encontradas`),
+  },
+  petForm: {
+    publishTitle: 'Publicar una mascota',
+    sections: {
+      photos: 'Fotos',
+      about: 'Sobre la mascota',
+      where: 'Dónde está',
+      contact: 'Contacto',
+      details: 'Detalles (opcional)',
+    },
+    fields: {
+      name: 'Nombre',
+      species: 'Especie',
+      lifeStage: 'Etapa de vida',
+      sex: 'Sexo',
+      description: 'Descripción',
+      zone: 'Zona de Cochabamba',
+      contactName: 'Nombre de contacto',
+      contactPhone: 'Teléfono',
+      contactEmail: 'Correo',
+      size: 'Tamaño',
+      vaccinated: 'Vacunación',
+      sterilized: 'Esterilización',
+      goodWithKids: 'Convive con niños',
+      goodWithPets: 'Convive con otras mascotas',
+    },
+    unspecified: 'Sin indicar',
+    descriptionHint: `Hasta ${LIMITS.description} caracteres.`,
+    zoneHint: 'Solo la zona o el barrio: nunca pedimos una dirección exacta.',
+    contactHint: 'Se propone con los datos de tu perfil y puedes ajustarlos. Indica al menos un teléfono o un correo.',
+    submit: 'Publicar mascota',
+    errorSummary: 'Revisa los campos marcados.',
+    published: (name: string) => `${name} ya está publicada`,
+    errors: {
+      name: {
+        required: 'Escribe un nombre para la mascota.',
+        too_long: `El nombre admite hasta ${LIMITS.petName} caracteres.`,
+      },
+      species: { required: 'Elige la especie.' },
+      lifeStage: { required: 'Elige la etapa de vida.' },
+      sex: { required: 'Elige el sexo.' },
+      description: {
+        required: 'Escribe una descripción breve.',
+        too_long: `La descripción admite hasta ${LIMITS.description} caracteres.`,
+      },
+      zoneId: { required: 'Elige la zona donde está la mascota.', invalid_option: 'Elige una zona de la lista.' },
+      contactName: {
+        required: 'Escribe el nombre de contacto.',
+        too_long: `El nombre admite hasta ${LIMITS.userName} caracteres.`,
+      },
+      contact: { contact_required: 'Indica un teléfono o un correo.' },
+      contactPhone: { invalid_format: 'Revisa el teléfono: solo números, de 7 a 15 dígitos.' },
+      contactEmail: { invalid_format: 'Revisa el correo: debe verse como nombre@dominio.com.' },
+      photos: { required: 'Añade al menos una foto de tu mascota.' },
+    } as Partial<Record<string, Partial<Record<FieldErrorCode, string>>>>,
   },
   explore: {
     title: 'Explorar',
@@ -106,6 +207,26 @@ export const es = {
     noticeCount: (count: number) => (count === 1 ? '1 aviso nuevo' : `${count} avisos nuevos`),
     petSummary: (species: string, stage: string, sex: string) => `${species} · ${stage} · ${sex}`,
     petPhotoMissing: 'Sin foto',
+  },
+  photos: {
+    label: 'Fotos',
+    add: 'Añadir fotos',
+    hint: `JPG, PNG o WebP, hasta ${PHOTO_LIMITS.maxBytes / (1024 * 1024)} MB cada una. Se reducen para ocupar poco espacio.`,
+    cover: 'Portada',
+    processing: 'Procesando…',
+    thumbnailAlt: (position: number) => `Foto ${position}`,
+    moveEarlier: (position: number) => `Mover la foto ${position} antes`,
+    moveLater: (position: number) => `Mover la foto ${position} después`,
+    remove: (position: number) => `Quitar la foto ${position}`,
+    rejected: {
+      unsupported_format: (name: string) => `«${name}»: formato no admitido. Usa JPG, PNG o WebP.`,
+      too_large: (name: string) => `«${name}»: pesa más de ${PHOTO_LIMITS.maxBytes / (1024 * 1024)} MB.`,
+      unreadable: (name: string) => `«${name}»: no se pudo leer la imagen.`,
+    } satisfies Record<PhotoRejection, (name: string) => string>,
+    dismissErrors: 'Cerrar aviso de fotos',
+    lowSpace: 'Queda poco espacio para fotos.',
+    storageFull:
+      'No hay espacio para guardar estas fotos. Quita algunas fotos o libera espacio del navegador e inténtalo de nuevo.',
   },
   errors: {
     validation: 'Revisa los datos ingresados.',

@@ -7,13 +7,14 @@ import type { AuthService } from '../services';
 interface RequireSessionProps {
   auth: AuthService;
   loginPath: string;
+  navLinks: ReadonlyArray<{ to: string; label: string }>;
 }
 
 /**
  * Guard: every screen except access needs a session (RN-002). A session whose user no longer
  * exists is ended and the tab goes back to access with a notice (D-32).
  */
-export function RequireSession({ auth, loginPath }: RequireSessionProps) {
+export function RequireSession({ auth, loginPath, navLinks }: RequireSessionProps) {
   const { userId, user } = useSession();
   const navigate = useNavigate();
   const staleSession = userId !== null && user === null;
@@ -28,6 +29,7 @@ export function RequireSession({ auth, loginPath }: RequireSessionProps) {
   return (
     <AppShell
       userName={user.name}
+      navLinks={navLinks}
       onSignOut={() => {
         auth.signOut();
         navigate(loginPath, { replace: true });

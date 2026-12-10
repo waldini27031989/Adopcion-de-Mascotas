@@ -160,6 +160,68 @@ describe('transact: all or nothing (RNF-029)', () => {
     expect(adapter.getItem(DB_KEY)).toBe(before);
     expect(db.users.get()).toHaveLength(1);
   });
+
+  it('reports the space used and the capacity of the adapter (RNF-013)', () => {
+    const before = db.usage().used;
+    db.users.create(userInput('Ana'), 'system');
+    adapter.setCapacity(1000);
+    const usage = db.usage();
+    expect(usage.used).toBeGreaterThan(before);
+    expect(usage.capacity).toBe(1000);
+  });
+});
+
+describe('transactAll (pet and photos together)', () => {
+  const photoInput = (petId: string) => ({ petId, order: 0, kind: 'data' as const, src: 'data:x', alt: 'x' });
+
+  it('writes both keys', () => {
+    const user = db.users.create(userInput('Ana'), 'system');
+    db.transactAll((tx) => {
+      const pet = tx.pets.create(petInput(user.id), user.id);
+      tx.photos.create(photoInput(pet.id), user.id);
+    });
+    expect(db.pets.get()).toHaveLength(1);
+    expect(db.photos.get()).toHaveLength(1);
+  });
+
+  it('writes neither when the operation throws', () => {
+    const before = [adapter.getItem(DB_KEY), adapter.getItem(PHOTOS_KEY)];
+    expect(() =>
+      db.transactAll((tx) => {
+        tx.users.create(userInput('Pablo'), 'system');
+        throw new Error('boom');
+      }),
+    ).toThrow('boom');
+    expect([adapter.getItem(DB_KEY), adapter.getItem(PHOTOS_KEY)]).toEqual(before);
+  });
+
+  it('puts the db key back when the photos do not fit (RNF-033)', () => {
+    const user = db.users.create(userInput('Ana'), 'system');
+    const before = adapter.getItem(DB_KEY);
+    const photosBefore = adapter.getItem(PHOTOS_KEY);
+    adapter.setCapacity((before ?? '').length + (photosBefore ?? '').length + 300);
+    const error = catchError(() =>
+      db.transactAll((tx) => {
+        const pet = tx.pets.create(petInput(user.id), user.id);
+        tx.photos.create({ ...photoInput(pet.id), src: 'x'.repeat(2000) }, user.id);
+      }),
+    );
+    expect(error.code).toBe('storage_full');
+    expect(adapter.getItem(DB_KEY)).toBe(before);
+    expect(adapter.getItem(PHOTOS_KEY)).toBe(photosBefore);
+  });
+
+  it('does not touch what another writer saved when the db write itself conflicts', () => {
+    const other = createPersistence(adapter, clock);
+    const error = catchError(() =>
+      db.transactAll((tx) => {
+        other.users.create(userInput('Pablo'), 'system'); // interleaved write from "another tab"
+        tx.users.create(userInput('Ana'), 'system');
+      }),
+    );
+    expect(error.code).toBe('version_conflict');
+    expect(db.users.get().map((u) => u.name)).toEqual(['Pablo']);
+  });
 });
 
 describe('subscribe', () => {

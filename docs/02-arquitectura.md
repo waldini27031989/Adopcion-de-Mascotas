@@ -160,7 +160,7 @@ Es suficiente para la demostración, pero no para un uso real. El riesgo se mant
 
 ### 6.1 Adaptador de almacenamiento
 
-Interfaz mínima de lectura, escritura y borrado de claves de texto, con una implementación sobre LocalStorage y otra en memoria para pruebas. Es el único archivo que conoce el navegador. Captura el error de cuota y lo convierte en un error de dominio de «almacenamiento lleno».
+Interfaz mínima de lectura, escritura y borrado de claves de texto, con una implementación sobre LocalStorage y otra en memoria para pruebas. Es el único archivo que conoce el navegador. Captura el error de cuota y lo convierte en un error de dominio de «almacenamiento lleno». También informa del espacio usado y de la capacidad estimada (5 millones de caracteres, porque el navegador no la expone), que alimenta el aviso del 80 %.
 
 ### 6.2 Fachada de persistencia (TEC-05)
 
@@ -185,6 +185,8 @@ Toda escritura de varios pasos pasa por una función única (`transact`). Su sec
 5. Actualiza el estado en memoria y avisa a los suscriptores.
 
 Un servicio como «aceptar solicitud» es una sola transacción que modifica la solicitud, la mascota y las demás solicitudes pendientes (RF-017, RF-018, RN-009). Los pasos 1 a 4 ocurren dentro de la misma tarea del navegador, por lo que en la práctica no hay intercalado entre pestañas. LocalStorage no ofrece bloqueos ni transacciones (TEC-06), y este diseño no los supone: lo que garantiza es que la escritura es una sola.
+
+Cuando una operación toca las dos claves (editar una mascota con sus fotos, `transactAll`), primero se escribe `adopt.db` y después `adopt.photos`; si la segunda escritura falla, se repone la primera. El control de versión de la mascota se comprueba antes de tocar nada, de modo que un conflicto no deja rastro.
 
 **Dos niveles de control de versión:**
 
