@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ownerNotices } from './notices';
+import { ownerNotices, requesterNoticeIds } from './notices';
 import type { AdoptionRequest, Pet } from './types';
 
 const pet = (id: string, ownerId: string) => ({ id, ownerId }) as Pet;
@@ -28,5 +28,24 @@ describe('ownerNotices (RF-015)', () => {
       'me',
     );
     expect(notices.total).toBe(0);
+  });
+});
+
+describe('requesterNoticeIds (D-30)', () => {
+  const mine = (id: string, status: AdoptionRequest['status'], seenByRequester: boolean, requesterId = 'me') =>
+    ({ id, status, seenByRequester, requesterId }) as AdoptionRequest;
+
+  it('lists the user\'s resolved requests not yet seen', () => {
+    const ids = requesterNoticeIds(
+      [
+        mine('a', 'accepted', false),
+        mine('b', 'rejected', false),
+        mine('c', 'pending', false),
+        mine('d', 'accepted', true),
+        mine('e', 'accepted', false, 'other'),
+      ],
+      'me',
+    );
+    expect(ids).toEqual(['a', 'b']);
   });
 });

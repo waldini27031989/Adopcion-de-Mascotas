@@ -8,7 +8,7 @@ import type { AdoptionRequest, Pet, PetContact } from './types';
 export type PublicPet = Omit<Pet, 'contact'>;
 
 /** Drops the contact so the pet can go to cards and lists (02 §3). */
-export function toPublicPet(pet: Pet): PublicPet {
+export function toPublicPet(pet: PublicPet & { contact?: PetContact }): PublicPet {
   const { contact: _contact, ...publicPet } = pet;
   void _contact;
   return publicPet;
