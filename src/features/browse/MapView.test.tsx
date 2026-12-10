@@ -73,13 +73,55 @@ describe('map view (RF-011, RN-005, RN-014, CA-012)', () => {
     expect(document.querySelectorAll('.leaflet-marker-icon')).toHaveLength(9);
   });
 
-  it('lets the user tell apart and choose each pet of a shared zone, then open the profile', async () => {
+  it('opens an interactive modal for a shared zone, lets the user switch pets, and opens the profile (VD-26)', async () => {
     renderMap();
     await userEvent.click(await zoneList().findByRole('button', { name: es.explore.map.zoneCount('Queru Queru', 2) }));
-    const panel = screen.getByRole('region', { name: es.explore.map.selected('Queru Queru') });
-    expect(within(panel).getAllByRole('article')).toHaveLength(2);
-    await userEvent.click(within(panel).getAllByRole('button', { name: /Perro|Gato/ })[0]!);
+    const dialog = screen.getByRole('dialog', { name: es.explore.map.selected('Queru Queru') });
+    const petTabs = within(within(dialog).getByRole('list', { name: es.explore.map.zonePetsLabel })).getAllByRole('button');
+    expect(petTabs).toHaveLength(2);
+    expect(within(dialog).getByRole('img')).toBeInTheDocument();
+    expect(within(dialog).queryByRole('button', { name: es.adopt.action })).not.toBeInTheDocument();
+
+    // Switching to the second pet updates the visible article inside the modal.
+    const secondPetName = petTabs[1]!.textContent!;
+    await userEvent.click(petTabs[1]!);
+    expect(within(dialog).getByRole('heading', { level: 3, name: secondPetName })).toBeInTheDocument();
+
+    await userEvent.click(within(dialog).getByRole('button', { name: es.explore.map.viewProfile }));
     expect(screen.getByText('Perfil')).toBeInTheDocument();
+  });
+
+  it('shows a tooltip with animal type, age and size on hover/focus of each zone button and dismisses it with Escape', async () => {
+    renderMap();
+    const sharedButton = await zoneList().findByRole('button', { name: es.explore.map.zoneCount('Queru Queru', 2) });
+    expect(sharedButton).toHaveAccessibleDescription(/Perro · Cachorro · Pequeño/);
+    expect(sharedButton).toHaveAccessibleDescription(/Perro · Joven · Mediano/);
+
+    await userEvent.hover(sharedButton);
+    const tooltip = screen.getByRole('tooltip');
+    expect(tooltip).toHaveTextContent('Perro · Cachorro · Pequeño');
+    expect(tooltip).toHaveTextContent('Perro · Joven · Mediano');
+
+    await userEvent.unhover(sharedButton);
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+
+    act(() => sharedButton.focus());
+    expect(screen.getByRole('tooltip')).toHaveTextContent('Perro · Cachorro · Pequeño');
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+  });
+
+  it('closes the zone modal with Escape and the close button', async () => {
+    renderMap();
+    await userEvent.click(await zoneList().findByRole('button', { name: es.explore.map.zoneCount('Sarco', 1) }));
+    const dialog = screen.getByRole('dialog', { name: es.explore.map.selected('Sarco') });
+    await userEvent.click(within(dialog).getByRole('button', { name: es.explore.map.closeDialog }));
+    expect(screen.queryByRole('dialog', { name: es.explore.map.selected('Sarco') })).not.toBeInTheDocument();
+
+    await userEvent.click(zoneList().getByRole('button', { name: es.explore.map.zoneCount('Sarco', 1) }));
+    expect(screen.getByRole('dialog', { name: es.explore.map.selected('Sarco') })).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog', { name: es.explore.map.selected('Sarco') })).not.toBeInTheDocument();
   });
 
   it('shows no address and no contact (RN-014, RN-006)', async () => {
@@ -110,15 +152,15 @@ describe('map view (RF-011, RN-005, RN-014, CA-012)', () => {
     expect(zoneList().getAllByRole('button')).toHaveLength(8);
   });
 
-  it('drops the selection when its zone loses its last pet', async () => {
+  it('closes the modal when its zone loses its last pet', async () => {
     renderMap();
     await userEvent.click(await zoneList().findByRole('button', { name: es.explore.map.zoneCount('Sarco', 1) }));
-    expect(screen.getByRole('region', { name: es.explore.map.selected('Sarco') })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: es.explore.map.selected('Sarco') })).toBeInTheDocument();
     const sarco = db.pets.get().find((p) => p.zoneId === 'cochabamba--sarco')!;
     act(() => {
       db.pets.update(sarco.id, { available: false }, sarco.version, sarco.ownerId);
     });
-    expect(screen.queryByRole('region', { name: es.explore.map.selected('Sarco') })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: es.explore.map.selected('Sarco') })).not.toBeInTheDocument();
   });
 
   it('says so when no pet matches, with a way to clear the filters', async () => {

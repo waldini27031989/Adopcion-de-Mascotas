@@ -1,21 +1,25 @@
 import 'leaflet/dist/leaflet.css';
 import L, { type LatLngBoundsExpression } from 'leaflet';
-import { useMemo, useRef, useState } from 'react';
-import { MapContainer, Marker, TileLayer } from 'react-leaflet';
+import { AnimatePresence } from 'motion/react';
+import { useId, useMemo, useRef, useState } from 'react';
+import { MapContainer, Marker, TileLayer, Tooltip } from 'react-leaflet';
 import { useOutletContext } from 'react-router-dom';
 import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { Button } from '../../components/Button';
 import { MapUnavailable } from '../../components/MapUnavailable';
-import { PetCard } from '../../components/PetCard';
 import { getZoneById } from '../../data/zones';
 import { toTitleCase } from '../../domain/text';
+import type { PublicPet } from '../../domain/views';
+import { useSession } from '../../hooks/sessionContext';
+import { useFavoritePetIds } from '../../hooks/useFavorites';
 import { useCoverPhotos } from '../../hooks/usePets';
 import { es } from '../../i18n/es';
-import { photoUrl } from '../../lib/assetUrl';
 import { hasStoredFilters } from '../../session';
+import { favoriteService, type FavoriteService } from '../../services';
 import { groupByZone } from '../../services/browseService';
 import type { BrowseOutletContext } from './CatalogView';
 import { EmptyResults } from './EmptyResults';
+import { MapZoneDialog } from './MapZoneDialog';
 
 const CITY_CENTER: [number, number] = [-17.3935, -66.157];
 const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -32,13 +36,39 @@ function markerIcon(count: number, selected: boolean): L.DivIcon {
   });
 }
 
+/** Summarizes how many dogs and cats are available in a zone for the marker tooltip. */
+function describeZoneSpecies(pets: readonly PublicPet[]): string {
+  let dogs = 0;
+  let cats = 0;
+  for (const pet of pets) {
+    if (pet.species === 'dog') dogs += 1;
+    else if (pet.species === 'cat') cats += 1;
+  }
+  return es.explore.map.speciesSummary(dogs, cats);
+}
+
+/** One compact line per pet (type, life stage and size) for the zone button tooltip below the map. */
+function describeZonePetDetails(pets: readonly PublicPet[]): string[] {
+  return pets.map((pet) =>
+    es.explore.map.petBrief(
+      es.species[pet.species],
+      es.lifeStage[pet.lifeStage],
+      pet.size ? es.size[pet.size] : undefined,
+    ),
+  );
+}
+
 /** The pets of the current search as one marker per zone, at the zone's representative point (RF-011, RN-014, AD-15). */
-export default function MapView() {
+export default function MapView({ favorites = favoriteService }: { /** Replaceable in tests. */ favorites?: FavoriteService }) {
   const { result, filters, clear, petPath, catalogPath } = useOutletContext<BrowseOutletContext>();
   const navigate = useAnimatedNavigate();
   const covers = useCoverPhotos();
+  const { userId } = useSession();
+  const liked = useFavoritePetIds(userId ?? '');
   const groups = useMemo(() => groupByZone(result.hits, getZoneById), [result.hits]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [tooltipZoneId, setTooltipZoneId] = useState<string | null>(null);
+  const tooltipPrefix = useId();
   const [failed, setFailed] = useState(false);
   const tilesLoaded = useRef(false);
   // The map frames the zones that had pets when it opened; later changes do not make it jump.
@@ -66,7 +96,7 @@ export default function MapView() {
             zoom={12}
             bounds={bounds}
             boundsOptions={{ padding: [40, 40], maxZoom: 14 }}
-            scrollWheelZoom={false}
+            scrollWheelZoom
             className="isolate size-full"
           >
             <TileLayer
@@ -86,7 +116,11 @@ export default function MapView() {
                 icon={markerIcon(pets.length, zone.id === selected?.zone.id)}
                 title={es.explore.map.markerTitle(toTitleCase(zone.name), pets.length)}
                 eventHandlers={{ click: () => setSelectedId(zone.id) }}
-              />
+              >
+                <Tooltip direction="top" offset={[0, -44]} opacity={1} className="map-zone-tooltip">
+                  {describeZoneSpecies(pets)}
+                </Tooltip>
+              </Marker>
             ))}
           </MapContainer>
         </div>
@@ -94,43 +128,78 @@ export default function MapView() {
 
       {/* The same zones as buttons: markers are hard to reach without a pointer, and this list is the keyboard path. */}
       <ul aria-label={es.explore.map.zones} className="flex flex-wrap gap-2">
-        {groups.map(({ zone, pets }) => (
-          <li key={zone.id}>
-            <button
-              type="button"
-              aria-pressed={zone.id === selected?.zone.id}
-              onClick={() => setSelectedId(zone.id)}
-              className={`min-h-11 rounded-full border px-4 shadow-xs transition-colors duration-(--duration-fast) ease-out ${
-                zone.id === selected?.zone.id ? 'border-plum bg-plum-100 font-bold text-plum' : 'border-plum-300 bg-surface font-medium text-ink hover:bg-plum-50'
-              }`}
-            >
-              {es.explore.map.zoneCount(toTitleCase(zone.name), pets.length)}
-            </button>
-          </li>
-        ))}
+        {groups.map(({ zone, pets }) => {
+          const tooltipId = `${tooltipPrefix}-${zone.id}`;
+          const petLines = describeZonePetDetails(pets);
+          const showTooltip = tooltipZoneId === zone.id;
+          return (
+            <li key={zone.id} className="relative">
+              <button
+                type="button"
+                aria-pressed={zone.id === selected?.zone.id}
+                aria-describedby={tooltipId}
+                onMouseEnter={() => setTooltipZoneId(zone.id)}
+                onMouseLeave={() => setTooltipZoneId((current) => (current === zone.id ? null : current))}
+                onFocus={() => setTooltipZoneId(zone.id)}
+                onBlur={() => setTooltipZoneId((current) => (current === zone.id ? null : current))}
+                onKeyDown={(event) => {
+                  if (event.key === 'Escape' && showTooltip) {
+                    event.stopPropagation();
+                    setTooltipZoneId(null);
+                  }
+                }}
+                onClick={() => {
+                  setTooltipZoneId(null);
+                  setSelectedId(zone.id);
+                }}
+                className={`min-h-11 rounded-full border px-4 shadow-xs transition-colors duration-(--duration-fast) ease-out ${
+                  zone.id === selected?.zone.id ? 'border-plum bg-plum-100 font-bold text-plum' : 'border-plum-300 bg-surface font-medium text-ink hover:bg-plum-50'
+                }`}
+              >
+                {es.explore.map.zoneCount(toTitleCase(zone.name), pets.length)}
+              </button>
+              <span
+                id={tooltipId}
+                role="tooltip"
+                hidden={!showTooltip}
+                className="pointer-events-none absolute bottom-full left-0 z-20 mb-2 w-max max-w-64 rounded-control border border-plum-500/40 bg-plum-900 px-3 py-1.5 text-left text-xs font-medium leading-snug text-chalk shadow-card sm:left-1/2 sm:-translate-x-1/2"
+              >
+                <span className="flex flex-col gap-0.5">
+                  {petLines.map((line, i) => (
+                    <span key={`${zone.id}-${i}`}>{line}</span>
+                  ))}
+                </span>
+                <span
+                  aria-hidden
+                  className="absolute -bottom-1 left-5 size-2 rotate-45 border-b border-r border-plum-500/40 bg-plum-900 sm:left-1/2 sm:-translate-x-1/2"
+                />
+              </span>
+            </li>
+          );
+        })}
       </ul>
 
-      {selected && (
-        <section aria-label={es.explore.map.selected(toTitleCase(selected.zone.name))} className="flex flex-col gap-2">
-          <h2 className="font-display text-xl font-semibold text-plum">{es.explore.map.selected(toTitleCase(selected.zone.name))}</h2>
-          <ul className="grid gap-3 md:grid-cols-2">
-            {selected.pets.map((pet) => {
-              const cover = covers.get(pet.id);
-              return (
-                <li key={pet.id} className="flex flex-col gap-2">
-                  <PetCard
-                    variant="resumen"
-                    pet={pet}
-                    photo={cover ? { src: photoUrl(cover), alt: cover.alt } : null}
-                    zoneLabel={toTitleCase(selected.zone.name)}
-                    onOpen={() => navigate(petPath(pet.id))}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
+      <AnimatePresence>
+        {selected && (
+          <MapZoneDialog
+            key={selected.zone.id}
+            zoneName={toTitleCase(selected.zone.name)}
+            pets={selected.pets}
+            covers={covers}
+            likedIds={liked}
+            onToggleLike={(petId, currentlyLiked) => {
+              if (!userId) return;
+              if (currentlyLiked) favorites.unlike(userId, petId);
+              else favorites.like(userId, petId);
+            }}
+            onOpenPet={(petId) => {
+              setSelectedId(null);
+              navigate(petPath(petId));
+            }}
+            onClose={() => setSelectedId(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

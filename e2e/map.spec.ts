@@ -16,14 +16,27 @@ test('CA-012: one marker per zone with the pet count; a shared zone lists each p
   await page.goto('/#/explorar/mapa');
 
   await expect(page.getByText('Ubicación aproximada de la zona. Nunca mostramos la dirección exacta.')).toBeVisible();
+  const zoneButton = page.getByRole('button', { name: 'Queru Queru: 2 mascotas' });
+  await zoneButton.hover();
+  await expect(page.getByRole('tooltip')).toContainText('Perro · Cachorro · Pequeño');
+  await expect(page.getByRole('tooltip')).toContainText('Perro · Joven · Mediano');
+
   const shared = page.locator('.leaflet-marker-icon[title="Queru Queru: 2 mascotas"]');
   await expect(shared).toBeVisible();
   await expect(shared).toHaveText('2');
+  await shared.hover();
+  await expect(page.locator('.leaflet-tooltip.map-zone-tooltip')).toHaveText('2 perros');
   await shared.click();
 
-  const panel = page.getByRole('region', { name: 'Mascotas en Queru Queru' });
-  await expect(panel.getByRole('article')).toHaveCount(2);
-  await panel.getByRole('button', { name: /Perro|Gato/ }).first().click();
+  const dialog = page.getByRole('dialog', { name: 'Mascotas en Queru Queru' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('img')).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Quiero adoptar' })).toHaveCount(0);
+
+  // Shared zone allows switching to the next pet inside the modal before opening its profile.
+  await dialog.getByRole('button', { name: 'Mascota siguiente' }).click();
+  await expect(dialog.getByText('2 de 2')).toBeVisible();
+  await dialog.getByRole('button', { name: 'Ver perfil completo' }).click();
   await expect(page).toHaveURL(/#\/mascotas\/pet-/);
 });
 

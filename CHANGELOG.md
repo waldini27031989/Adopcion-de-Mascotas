@@ -8,6 +8,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El
 
 ### Añadido
 
+- Modal interactivo por zona en el mapa (`/explorar/mapa`) con foto, rasgos públicos, selector para zonas compartidas y botón de favorito; tooltips en la paleta oficial para marcadores (tipo de mascota) y botones de zona (tipo, edad y tamaño), y zoom con rueda del ratón (VD-26, RF-011).
 - Prueba e2e del recorrido solo con teclado: enlace de salto, elegir usuario, abrir una mascota, enviar la solicitud de adopción, foco visible y cierre del diálogo con Escape.
 - Prueba e2e del registro con datos inválidos (nombre vacío y teléfono mal escrito) y documento de casos de verificación manual con un caso exitoso y uno inválido.
 
