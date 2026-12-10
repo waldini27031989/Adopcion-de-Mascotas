@@ -27,3 +27,6 @@ test-results
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Delivery report drafts and evidence (not versioned)
+entrega/

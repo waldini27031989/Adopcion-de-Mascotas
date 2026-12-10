@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -62,6 +62,9 @@ beforeEach(() => {
   session = createSessionStore(storage);
 });
 
+// The acted pet stays in place while its stamp plays, then leaves the queue.
+const leftQueue = (name: string) => waitFor(() => expect(frontName()).not.toBe(name));
+
 describe('exploration queue (RF-010, D-31)', () => {
   it('leaves out the user\'s favorites and pets they already requested', () => {
     renderExploration();
@@ -94,7 +97,7 @@ describe('«Pasar» (RN-017, CA-010)', () => {
     const first = frontName();
     const count = total();
     await userEvent.click(screen.getByRole('button', { name: es.ui.passName(first) }));
-    expect(frontName()).not.toBe(first);
+    await leftQueue(first);
     expect(total()).toBe(count - 1);
   });
 
@@ -126,6 +129,9 @@ describe('«Me gusta» (RF-013, RN-016, CA-010)', () => {
     expect(screen.getByText(es.explore.cards.saved)).toBeInTheDocument();
     const pet = db.pets.get().find((p) => p.name === first)!;
     expect(db.favorites.get().some((f) => f.userId === 'usr-marta' && f.petId === pet.id)).toBe(true);
+    // The message is shown over the liked pet, not over the next one.
+    expect(frontName()).toBe(first);
+    await leftQueue(first);
     expect(total()).toBe(count - 1);
   });
 
@@ -185,17 +191,38 @@ describe('live changes and keyboard', () => {
     const first = frontName();
     region.focus();
     await userEvent.keyboard('p');
+    await leftQueue(first);
     const second = frontName();
-    expect(second).not.toBe(first);
     await userEvent.keyboard('l');
     expect(db.favorites.get().some((f) => f.userId === 'usr-marta' && db.pets.getById(f.petId)?.name === second)).toBe(true);
+    await leftQueue(second);
     await userEvent.keyboard('{Enter}');
     expect(screen.getByText('Perfil')).toBeInTheDocument();
   });
 
+  it('resumes at the same pet when coming back from its profile, once', async () => {
+    const view = renderExploration();
+    await userEvent.click(screen.getByRole('button', { name: es.explore.cards.next }));
+    await waitFor(() => expect(screen.getByText(/^2 de \d+$/)).toBeInTheDocument());
+    screen.getByRole('region', { name: es.explore.cards.label }).focus();
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByText('Perfil')).toBeInTheDocument();
+    view.unmount();
+
+    // Back from the profile: same tab, same session.
+    const back = renderExploration();
+    expect(screen.getByText(/^2 de \d+$/)).toBeInTheDocument();
+    back.unmount();
+
+    // The resume point is used only once.
+    renderExploration();
+    expect(screen.getByText(/^1 de \d+$/)).toBeInTheDocument();
+  });
+
   it('opens the profile from «Ver perfil»', async () => {
     renderExploration();
-    await userEvent.click(screen.getByRole('button', { name: new RegExp(es.explore.cards.viewProfile) }));
+    // Every mounted card has its open button; the first one is the card in front.
+    await userEvent.click(screen.getAllByRole('button', { name: new RegExp(es.explore.cards.viewProfile) })[0]!);
     expect(screen.getByText('Perfil')).toBeInTheDocument();
   });
 });
@@ -204,12 +231,14 @@ describe('end of the queue', () => {
   it('shows «No hay más mascotas por ahora» with a way to the catalog', async () => {
     renderExploration();
     while (screen.queryByRole('button', { name: es.adopt.action })) {
-      await userEvent.click(screen.getByRole('button', { name: es.ui.passName(frontName()) }));
+      const name = frontName();
+      await userEvent.click(screen.getByRole('button', { name: es.ui.passName(name) }));
+      await waitFor(() => expect(screen.queryByRole('button', { name: es.ui.passName(name) })).not.toBeInTheDocument());
     }
     expect(screen.getByRole('heading', { name: es.explore.cards.endTitle })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: es.explore.cards.toCatalog }));
     expect(screen.getByText("Pantalla del catálogo")).toBeInTheDocument();
-  });
+  }, 30_000);
 
   it('offers to remove the filters when they are what emptied the queue', async () => {
     renderExploration();

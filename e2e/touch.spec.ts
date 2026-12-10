@@ -86,7 +86,8 @@ test.describe('Bottom sheet gestures', () => {
 
 test.describe('Cover Flow gestures', () => {
   test('TCH-05: a vertical drag scrolls the page and keeps the card; a horizontal one moves to the next', async ({ browser }) => {
-    const context = await browser.newContext({ viewport: { width: 390, height: 600 }, hasTouch: true, isMobile: true });
+    // Short screen: the card takes the free height, so the page only scrolls when the screen is this low.
+    const context = await browser.newContext({ viewport: { width: 390, height: 360 }, hasTouch: true, isMobile: true });
     const page = await context.newPage();
     await enter(page);
     await page.goto('/#/explorar/exploracion');
@@ -95,19 +96,20 @@ test.describe('Cover Flow gestures', () => {
     const active = () => carousel.locator('[role=group]:has(> div:not([inert]))').getAttribute('aria-label');
     const before = await active();
     const { drag } = await touchSession(context, page);
-    // Bring the carousel into the screen so the touches land on it.
-    await page.evaluate("window.scrollTo(0, document.querySelector('section[aria-roledescription]').getBoundingClientRect().top + window.scrollY - 80)");
-    await page.waitForTimeout(200);
     const scrolled = Number(await page.evaluate('window.scrollY'));
     const box = (await carousel.boundingBox())!;
 
-    await drag(box.x + box.width / 2, box.y + 250, 6, -150);
+    // The carousel starts in view and the page has room below it, so the swipe has something to scroll.
+    await drag(box.x + box.width / 2, box.y + 120, 6, -150);
     await page.waitForTimeout(500);
     expect(await active()).toBe(before);
     expect(Number(await page.evaluate('window.scrollY'))).toBeGreaterThan(scrolled + 20);
 
+    // Back on top, with the carousel in view for the horizontal swipe.
+    await page.evaluate('window.scrollTo(0, 0)');
+    await page.waitForTimeout(200);
     const box2 = (await carousel.boundingBox())!;
-    await drag(box2.x + box2.width / 2 + 60, box2.y + 150, -180, 0);
+    await drag(box2.x + box2.width / 2 + 60, box2.y + 120, -180, 0);
     await page.waitForTimeout(600);
     expect(await active()).not.toBe(before);
     await context.close();

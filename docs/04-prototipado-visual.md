@@ -206,20 +206,20 @@ Cover Flow es un carrusel con **perspectiva 3D**: la tarjeta activa está al fre
 
 ### 5.1 Geometría
 
-Sea `k` la distancia (con signo) entre una tarjeta y la activa (`0` = activa).
+Sea `k` la distancia (con signo) entre una tarjeta y la activa (`0` = activa). La geometría tiene **tres perfiles** según el ancho de pantalla (móvil < 768 px, tablet 768–1023 px, escritorio ≥ 1024 px); la tarjeta es una foto a sangre con la información y las acciones encima (§9.4).
 
-| Parámetro | Valor propuesto | Notas |
-|---|---|---|
-| Perspectiva del contenedor | `1200px`, origen en el centro | |
-| Giro `rotateY` | `0°` si `k = 0`; `-48°·sign(k)` si `|k| ≥ 1` | Las laterales «miran» hacia el centro. |
-| Desplazamiento `translateX` | `k · 52 %` del ancho de la tarjeta (más `±12 %` extra al salir de la activa) | Se solapan parcialmente. |
-| Profundidad `translateZ` | `-120px · min(|k|, 2)` | |
-| Escala | `1 − 0,1 · min(|k|, 2)` | |
-| Opacidad y brillo | `1` activa; `.75` a `|k| = 1`; `.45` a `|k| = 2`; `0` más allá | Las no visibles se desmontan de la interacción (`inert`). |
-| Tarjetas visibles | 5 en escritorio; 3 en tablet; 3 en móvil (con las laterales asomando ~14 %) | |
-| Transición | `600 ms` con curva `cubic-bezier(.22,1,.36,1)` | Se aplica a `transform` y `opacity` (aceleradas por GPU). |
-| Reflejo | Degradado Plum bajo la tarjeta activa (pseudo-elemento), **sin** `-webkit-box-reflect` | Esa propiedad no existe en Firefox; el degradado es equivalente en todos los navegadores. |
-| Escenario | Fondo `plum-900` con un halo radial `plum` detrás de la tarjeta activa | Hace «flotar» las fotos. |
+| Parámetro | Móvil | Tablet | Escritorio | Notas |
+|---|---|---|---|---|
+| Tamaño de la tarjeta activa | ancho completo de la pantalla, sin bordes redondeados; alto = todo el espacio entre barras | `min(28rem, ancho − 7rem)` × alto del escenario | proporción 5:6, alto del escenario | El escenario ocupa el alto libre (flex); en escritorio entre 30 y 52 rem. |
+| Perspectiva del contenedor | — | `1400px` | `1800px` | Origen en el centro. |
+| Giro `rotateY` | `0°` (plano) | `-24°·sign(k)` | `-36°·sign(k)` | Las laterales «miran» hacia el centro. |
+| Desplazamiento `translateX` | `103 %` (no asoman) | `78 %` / `140 %` | `66 %` / `118 %` | Del ancho de la tarjeta, para `\|k\| = 1` / `2`. |
+| Profundidad `translateZ` | `0` | `-100px · \|k\|` | `-140px · \|k\|` | Con `\|k\| ≤ 2`. |
+| Escala | `.94` / `.9` | `.9` / `.8` | `.84` / `.7` | `\|k\| = 1` / `2`. |
+| Opacidad | `.7` / `0` | `.8` / `.4` | `.85` / `.5` | `1` en la activa; `0` más allá. Las no activas son `inert`. |
+| Tarjetas montadas | 5 como máximo | 5 | 5 | |
+| Transición | resorte de `springs.card` | | | Se aplica a `transform` y `opacity`. |
+| Escenario | Fondo `plum-900` con un halo radial `plum` detrás de la tarjeta activa | | | Hace «flotar» las fotos. Sin reflejo: la tarjeta ocupa todo el alto. |
 
 ### 5.2 Interacción
 
@@ -227,11 +227,13 @@ Sea `k` la distancia (con signo) entre una tarjeta y la activa (`0` = activa).
 |---|---|
 | Arrastrar horizontalmente (Pointer Events, AD-07) | Recorre las mascotas; al soltar, se asienta en la más cercana. Umbral 48 px. El gesto solo actúa sobre el carrusel, para no chocar con el de «atrás» del navegador. |
 | Clic en una tarjeta lateral | Pasa a ser la activa. |
-| Clic en la tarjeta activa | Abre el perfil detallado. |
+| Clic o toque en la tarjeta activa | Abre el perfil detallado. |
 | Flechas `←` `→` (con el foco en el carrusel) | Anterior / siguiente. |
 | `P` / `L` / `Enter` | Pasar / Me gusta / Abrir perfil sobre la tarjeta activa. |
-| Botones bajo el carrusel | Siempre visibles: **Pasar**, **Me gusta**, **Quiero adoptar** (RNF-019). |
+| Botones sobre la tarjeta | Siempre visibles, en una fila dentro de la foto: **Pasar**, **Quiero adoptar** (centro) y **Me gusta** (RNF-019). |
+| Flechas ‹ › (escritorio y tablet) | Anterior / siguiente con el ratón; el arrastre y el teclado siguen igual. |
 | Puntos indicadores | Muestran la posición; en móvil se reemplazan por «3 de 12». |
+| Pulsar «Pasar» o «Me gusta» (o `P`/`L`) | Un sello breve («Paso» / «Me gusta») aparece sobre el escenario; es solo realimentación, no un gesto nuevo. |
 
 **Decisión sobre el gesto (VD-06).** En el Cover Flow, arrastrar de lado **recorre**, no descarta (a diferencia de Tinder). «Pasar» y «Me gusta» son **botones siempre visibles**; no hay gestos ocultos (ni deslizar hacia arriba ni doble toque), porque chocan con el desplazamiento vertical de la página y no se descubren sin ayuda. Esto satisface RF-010 («con botones o deslizando») y RNF-019.
 
@@ -459,30 +461,28 @@ Móvil
 
 ### 9.4 Exploración en Cover Flow (RF-010)
 
-Pantalla de escenario Plum que ocupa todo el alto disponible.
+Escenario Plum que ocupa todo el alto libre entre las barras. La **fotografía es la protagonista**: la tarjeta es una foto a sangre (`object-cover`) con un degradado Plum inferior que sostiene el texto; no hay bloque blanco debajo.
 
 ```
-┌─────────────────────────────┐
-│ [Catálogo|◉Exploración|Mapa]│
-│ ░░░░░░░ plum-900 ░░░░░░░░░░ │
-│                             │
-│  ╱▓╲    ┌────────┐    ╱▓╲   │
-│ ╱▓▓▓╲   │ ▓▓▓▓▓▓ │   ╱▓▓▓╲  │
-│ ╲▓▓▓╱   │ ▓▓▓▓▓▓ │   ╲▓▓▓╱  │
-│  ╲▓╱    │ Luna ♡ │    ╲▓╱   │
-│         │Gato·Joven        │
-│         │📍 Sarco │        │
-│         └────────┘         │
-│         ░ reflejo ░         │
-│       ●  ○  ○  ○  ○         │
-│                             │
-│   (✕ Pasar) (♡ Me gusta)    │
-│    [ Quiero adoptar ]       │
-│        Ver perfil →         │
-└─────────────────────────────┘
+┌──────────────────────────┐
+│┌────────────────────────┐│
+││ ▣ 4 fotos              ││  indicador de fotos (si hay más de una)
+││        FOTO            ││
+││ ░░░░░ degradado ░░░░░░ ││
+││ Mía              Ver perfil ›
+││ Gato · Cachorro · Hembra││
+││ 📍 Chalancalle         ││
+││ (✕)[ Quiero adoptar ](♡)││  fila única, 56 px
+│└────────────────────────┘│
+│        ● ○ ○ ○           │  «3 de 12» en móvil
+└──────────────────────────┘
 ```
 
-- Tres botones **siempre visibles**: **Pasar** (secundario, `x`), **Me gusta** (secundario, `heart`) y **Quiero adoptar** (primario Lime, ancho completo en móvil). Tamaño táctil ≥ 56 px.
+- Tres botones **siempre visibles** dentro de la tarjeta activa: **Pasar** (`x`), **Quiero adoptar** (primario Lime, al centro, el más ancho) y **Me gusta** (`heart`). Tamaño táctil ≥ 56 px.
+- Tocar la tarjeta abre el perfil; «Ver perfil ›» es su indicación visible. No hay botón de perfil aparte.
+- Datos sobre la foto, por prioridad: nombre, especie · etapa de vida · sexo, zona. La descripción y el resto van en el perfil. (El modelo no tiene raza ni edad numérica.)
+- **Móvil:** la tarjeta ocupa todo el espacio entre barras y de borde a borde, sin fondo de escenario; los Filtros y el selector de vista flotan sobre la foto como controles compactos y translúcidos. En tablet y escritorio flotan igual sobre la esquina del escenario, y el título y el contador quedan solo para lectores de pantalla; con filtros activos vuelven a su fila. **Tablet:** composición intermedia. **Escritorio:** tarjeta activa 5:6 grande y vecinas con perspectiva (§5.1).
+- **Pantalla completa (solo tablet y escritorio, ≥ 768 px):** un botón «Pantalla completa» en la esquina superior izquierda del escenario lo extiende sobre toda la ventana, tapando cabecera, barra inferior y pie. El escenario conserva la misma composición, con la tarjeta activa a todo el alto; los controles flotantes de Filtros y vista no se muestran. El botón pasa a «Salir de pantalla completa»; `Esc` también sale. Es solo visual: no cambia la cola, las acciones ni la persistencia, y el estado no se guarda. En móvil no existe porque la tarjeta ya ocupa todo el espacio.
 - La cola excluye pasadas, favoritas y con solicitud previa (D-31). Si la mascota activa deja de estar disponible en otra pestaña, se retira con una transición y se anuncia («Luna ya no está disponible»).
 - Fin de cola: el escenario muestra un vacío ilustrado «No hay más mascotas por ahora» con botones «Ir al catálogo» y «Quitar filtros».
 - Ayuda de primer uso (una vez por pestaña): globo «Desliza de lado para ver más». Las acciones no dependen de ella: los botones siempre están a la vista.

@@ -16,17 +16,23 @@ export interface ViewOption {
   enabled: boolean;
 }
 
+/** Translucent group: no white fill, a hairline and a blur over the stage. */
+const GLASS_GROUP = 'gap-0.5! border-white/25! bg-plum-900/35! p-0.5! shadow-none! backdrop-blur-md';
+/** Compact 44 px item for the glass group: light icon, lime when selected. */
+const glassItem = (active: boolean) =>
+  `w-11 px-0! ${active ? 'bg-lime! text-ink!' : 'text-chalk! hover:bg-white/15!'}`;
+
 const ICONS: Record<ViewOption['id'], LucideIcon> = { catalog: LayoutGrid, cards: Layers, map: Map };
 
 /** Icon-only segmented control (the names are for screen readers and tooltips) to change between the three views of Explore (VD-09). Filters are kept (RF-012). */
-export function ViewSwitcher({ views }: { views: readonly ViewOption[] }) {
+export function ViewSwitcher({ views, floating = false }: { views: readonly ViewOption[]; /** Compact and translucent, to float over the exploration stage. */ floating?: boolean }) {
   const navigate = useAnimatedNavigate();
   const location = useLocation();
   const { attachContainer, attachIndicator } = useSlidingIndicator(location.pathname);
   return (
     <nav aria-label={es.explore.views.label}>
-      <ul ref={attachContainer} className={segmentedGroupClass}>
-        <SlidingIndicator as="li" attachIndicator={attachIndicator} tone="plum" />
+      <ul ref={attachContainer} className={`${segmentedGroupClass} ${floating ? GLASS_GROUP : ''}`}>
+        <SlidingIndicator as="li" attachIndicator={attachIndicator} tone={floating ? 'lime' : 'plum'} />
         {views.map(({ id, to, enabled }, index) => {
           const Icon = ICONS[id];
           const label = es.explore.views[id];
@@ -43,7 +49,7 @@ export function ViewSwitcher({ views }: { views: readonly ViewOption[] }) {
                     navigate(to, { direction: index > from ? 'lateral-next' : 'lateral-prev', rootId: LATERAL_ROOT });
                   }}
                   title={label}
-                  className={({ isActive }) => segmentedItemClass(isActive)}
+                  className={({ isActive }) => `${segmentedItemClass(isActive)} ${floating ? glassItem(isActive) : ''}`}
                 >
                   <Icon aria-hidden size={20} />
                   <span className="sr-only">{label}</span>

@@ -54,6 +54,9 @@ export interface SessionStore {
   getPassed(): ReadonlySet<string>;
   /** Hides a pet from the exploration for the rest of the tab's session; survives reloads, not a new tab. */
   pass(petId: string): void;
+  /** Pet whose profile was opened from the exploration; returned once, so the exploration resumes there. In memory only. */
+  takeResumePet(): string | null;
+  setResumePet(petId: string): void;
   getNotice(): SessionNotice;
   setNotice(notice: SessionNotice): void;
   subscribe(listener: () => void): () => void;
@@ -62,6 +65,7 @@ export interface SessionStore {
 export function createSessionStore(storage: KeyValueStore): SessionStore {
   const listeners = new Set<() => void>();
   let notice: SessionNotice = null;
+  let resumePet: string | null = null;
   // Cache keyed by the stored text so `getFilters` returns a stable object (useSyncExternalStore).
   let filtersText: string | null = null;
   let filtersValue: StoredFilters = NO_FILTERS;
@@ -103,6 +107,7 @@ export function createSessionStore(storage: KeyValueStore): SessionStore {
       storage.removeItem(PASSED_KEY);
       storage.removeItem(FILTERS_KEY);
       storage.removeItem(VIEW_KEY);
+      resumePet = null;
       notify();
     },
 
@@ -137,6 +142,16 @@ export function createSessionStore(storage: KeyValueStore): SessionStore {
       const next = [...getPassed(), petId].filter((id, index, all) => all.indexOf(id) === index);
       storage.setItem(PASSED_KEY, JSON.stringify(next));
       notify();
+    },
+
+    takeResumePet() {
+      const petId = resumePet;
+      resumePet = null;
+      return petId;
+    },
+
+    setResumePet(petId) {
+      resumePet = petId;
     },
 
     getNotice: () => notice,

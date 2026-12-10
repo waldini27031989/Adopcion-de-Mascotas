@@ -8,6 +8,7 @@ Demo **solo frontend** de una plataforma web de adopción de mascotas (React + T
 
 - Qué se construyó y en qué orden: [docs/05-plan-de-implementacion.md](docs/05-plan-de-implementacion.md) y `git log`. Dónde vive cada cosa: la estructura de `src/` y [docs/02-arquitectura.md](docs/02-arquitectura.md).
 - Navegación avanzada y táctil: [docs/06-navegacion-avanzada.md](docs/06-navegacion-avanzada.md) y [docs/07-experiencia-tactil-responsive.md](docs/07-experiencia-tactil-responsive.md).
+- Casos de verificación manual (uno exitoso, uno inválido): [docs/08-casos-de-verificacion.md](docs/08-casos-de-verificacion.md).
 - Huecos y preguntas abiertas: sección 6 de [docs/00-indice.md](docs/00-indice.md).
 
 Este apartado no lleva inventario de módulos: cambiar de iteración no debería obligar a editarlo.
@@ -30,6 +31,7 @@ Este apartado no lleva inventario de módulos: cambiar de iteración no debería
 2. **Usa la skill que corresponda** (tabla abajo) en lugar de improvisar el procedimiento.
 3. **Una funcionalidad por vez**, con el método y la definición de terminado de [docs/05-plan-de-implementacion.md](docs/05-plan-de-implementacion.md) (§1).
 4. **Solo haces commit o push cuando el usuario lo pide.**
+5. **Mantén [CHANGELOG.md](CHANGELOG.md) al día** al implementar, modificar, corregir o eliminar algo (regla en `.claude/rules/changelog.md`).
 
 ## Fuente oficial y contradicciones
 

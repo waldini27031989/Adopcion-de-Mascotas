@@ -105,3 +105,25 @@ test('RF-002 / CA-014 (access screen): another tab lists a new user live and kee
   await expect(tabB.getByRole('button', { name: /Rosa Quispe/ })).toBeVisible({ timeout: 1000 });
   await context.close();
 });
+
+test('RF-002: an empty or malformed registration shows marked errors, focuses the first one and creates nothing', async ({ browser }) => {
+  const { context, tabA } = await freshContext(browser);
+  await openTab(tabA);
+  await tabA.getByRole('button', { name: 'Registrarme' }).click();
+  const dialog = tabA.getByRole('region', { name: 'Crea tu usuario' });
+
+  await dialog.getByRole('button', { name: 'Crear usuario y entrar' }).click();
+  await expect(dialog.getByRole('alert')).toHaveText('Revisa los campos marcados.');
+  await expect(dialog.getByText('Escribe tu nombre.')).toBeVisible();
+  await expect(dialog.getByLabel(/Nombre/)).toHaveAttribute('aria-invalid', 'true');
+  await expect(dialog.getByLabel(/Nombre/)).toBeFocused();
+
+  await dialog.getByLabel(/Nombre/).fill('Nuevo Usuario');
+  await dialog.getByLabel('Teléfono').fill('abc');
+  await dialog.getByRole('button', { name: 'Crear usuario y entrar' }).click();
+  await expect(dialog.getByText('Revisa el teléfono: solo números, de 7 a 15 dígitos.')).toBeVisible();
+  await expect(dialog.getByLabel('Teléfono')).toBeFocused();
+  await expect(tabA.getByRole('heading', { name: HEADING_EXPLORE })).toHaveCount(0); // still not signed in
+  await expect(dialog).toBeVisible();
+  await context.close();
+});
