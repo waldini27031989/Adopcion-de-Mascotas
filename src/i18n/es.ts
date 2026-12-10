@@ -10,6 +10,7 @@ import type {
   TriState,
 } from '../domain/types';
 import type { FieldErrorCode } from '../domain/validation/result';
+import { PHOTO_LIMITS, type PhotoRejection } from '../domain/validation/photo';
 import { LIMITS } from '../domain/validation/result';
 
 export const es = {
@@ -106,6 +107,26 @@ export const es = {
     noticeCount: (count: number) => (count === 1 ? '1 aviso nuevo' : `${count} avisos nuevos`),
     petSummary: (species: string, stage: string, sex: string) => `${species} · ${stage} · ${sex}`,
     petPhotoMissing: 'Sin foto',
+  },
+  photos: {
+    label: 'Fotos',
+    add: 'Añadir fotos',
+    hint: `JPG, PNG o WebP, hasta ${PHOTO_LIMITS.maxBytes / (1024 * 1024)} MB cada una. Se reducen para ocupar poco espacio.`,
+    cover: 'Portada',
+    processing: 'Procesando…',
+    thumbnailAlt: (position: number) => `Foto ${position}`,
+    moveEarlier: (position: number) => `Mover la foto ${position} antes`,
+    moveLater: (position: number) => `Mover la foto ${position} después`,
+    remove: (position: number) => `Quitar la foto ${position}`,
+    rejected: {
+      unsupported_format: (name: string) => `«${name}»: formato no admitido. Usa JPG, PNG o WebP.`,
+      too_large: (name: string) => `«${name}»: pesa más de ${PHOTO_LIMITS.maxBytes / (1024 * 1024)} MB.`,
+      unreadable: (name: string) => `«${name}»: no se pudo leer la imagen.`,
+    } satisfies Record<PhotoRejection, (name: string) => string>,
+    dismissErrors: 'Cerrar aviso de fotos',
+    lowSpace: 'Queda poco espacio para fotos.',
+    storageFull:
+      'No hay espacio para guardar estas fotos. Quita algunas fotos o libera espacio del navegador e inténtalo de nuevo.',
   },
   errors: {
     validation: 'Revisa los datos ingresados.',

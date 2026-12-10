@@ -160,6 +160,15 @@ describe('transact: all or nothing (RNF-029)', () => {
     expect(adapter.getItem(DB_KEY)).toBe(before);
     expect(db.users.get()).toHaveLength(1);
   });
+
+  it('reports the space used and the capacity of the adapter (RNF-013)', () => {
+    const before = db.usage().used;
+    db.users.create(userInput('Ana'), 'system');
+    adapter.setCapacity(1000);
+    const usage = db.usage();
+    expect(usage.used).toBeGreaterThan(before);
+    expect(usage.capacity).toBe(1000);
+  });
 });
 
 describe('subscribe', () => {

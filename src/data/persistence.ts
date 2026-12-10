@@ -21,7 +21,7 @@ import {
 import { Store } from './db/store';
 import { listenToStorage, type StorageEventSource } from './db/sync';
 import { LocalStorageAdapter } from './storage/LocalStorageAdapter';
-import type { StorageAdapter } from './storage/StorageAdapter';
+import type { StorageAdapter, StorageUsage } from './storage/StorageAdapter';
 
 /** Collections of `adopt.db` as seen inside one transaction. */
 export interface DbTransaction {
@@ -65,6 +65,8 @@ export interface Persistence {
   transactPhotos<T>(operation: (tx: PhotosTransaction) => T): T;
   /** Replaces everything with `data` in one step per key; on failure restores the previous state. */
   reset(data: InitialData): void;
+  /** Space taken and available in the browser storage (RNF-013). */
+  usage(): StorageUsage;
   /** True when `adopt.db` exists. */
   hasData(): boolean;
   /**
@@ -162,6 +164,8 @@ export function createPersistence(
         throw error;
       }
     },
+
+    usage: () => adapter.usage(),
 
     hasData: () => dbStore.readRaw() !== null,
 
