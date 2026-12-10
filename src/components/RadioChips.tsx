@@ -4,6 +4,8 @@ import { FieldMessages } from './FieldShell';
 export interface ChipOption {
   value: string;
   label: string;
+  /** Softer look for an option that is still valid but leads nowhere, e.g. a filter with no results. */
+  muted?: boolean;
 }
 
 interface RadioChipsProps {
@@ -44,7 +46,7 @@ export function RadioChips({ label, options, value, onChange, hint, error, requi
               onChange={() => onChange(option.value)}
               className="peer sr-only"
             />
-            <span className="inline-flex min-h-11 cursor-pointer items-center rounded-full border-[1.5px] border-plum-300 bg-white px-4 font-medium text-ink peer-checked:border-ink peer-checked:bg-lime peer-checked:font-bold peer-checked:text-ink peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-plum">
+            <span className={`inline-flex min-h-11 cursor-pointer items-center rounded-full border-[1.5px] border-plum-300 bg-white px-4 font-medium transition-colors hover:border-plum-500 ${option.muted ? 'text-ink-soft' : 'text-ink'} peer-checked:border-ink peer-checked:bg-lime peer-checked:font-bold peer-checked:text-ink peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-plum`}>
               {option.label}
             </span>
           </label>

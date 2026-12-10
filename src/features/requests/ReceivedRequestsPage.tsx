@@ -146,10 +146,10 @@ function RequestItem({ item, onAccept, onReject }: { item: ReceivedRequest; onAc
       {request.closeReason && <p className="font-medium">{es.closeReason[request.closeReason]}</p>}
       {request.status === 'pending' && (
         <div className="mt-2 flex flex-wrap gap-2">
-          <Button variant="primary" onClick={onAccept}>
+          <Button variant="primary" className="min-w-40" onClick={onAccept}>
             {es.received.accept}
           </Button>
-          <Button variant="secondary" onClick={onReject}>
+          <Button variant="secondary" className="min-w-40" onClick={onReject}>
             {es.received.reject}
           </Button>
         </div>

@@ -12,7 +12,7 @@ interface EmptyStateProps {
 /** Empty list or no results: says what happened and offers the next step (RNF-017). */
 export function EmptyState({ icon: Icon, title, text, action }: EmptyStateProps) {
   return (
-    <div className="mx-auto flex max-w-md flex-col items-center gap-3 px-4 py-12 text-center">
+    <div className="mx-auto flex max-w-md flex-col items-center gap-3 rounded-card border border-chalk-300 bg-white px-6 py-10 text-center shadow-card">
       <span className="flex size-16 items-center justify-center rounded-full bg-lime text-plum">
         <Icon aria-hidden size={32} />
       </span>

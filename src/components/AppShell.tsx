@@ -28,7 +28,7 @@ export function AppShell({ userName, navLinks = [], onSignOut, footer, children 
       >
         {es.nav.skipToContent}
       </a>
-      <header className="on-dark bg-plum text-chalk">
+      <header className="on-dark border-b border-white/10 bg-plum text-chalk shadow-card">
         <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-4 px-4 py-3 md:px-6">
           <BrandMark tone="inverse" />
           <div className="flex items-center gap-3">
