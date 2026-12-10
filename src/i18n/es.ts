@@ -20,6 +20,25 @@ export const es = {
     tagline: 'Encuentra a quien te está esperando.',
     loading: 'Cargando…',
   },
+  home: {
+    headline: 'Encuentra la mascota que mejor encaja contigo',
+    cta: 'Buscar mi mascota ideal',
+    badgeCaption: 'Encuentra tu mascota ideal',
+    manifestoTitle: 'Adopción de mascotas por afinidad',
+    manifestoBody:
+      'No elegimos a un amigo por su estatura, su color o su nombre. Lo elegimos por la afinidad que tenemos con él. Eso garantiza una relación sincera y duradera. Por eso, a la hora de elegir un animal de compañía deberíamos hacer lo mismo: buscar una mascota con la que compartamos gustos y aficiones. Una mascota con una personalidad afín a la nuestra. Porque, al fin y al cabo, también se trata de elegir un amigo.',
+    slideshowLabel: 'Galería de mascotas en adopción',
+    slideLabel: (current: number, total: number) => `Foto ${current} de ${total}`,
+    goToSlide: (index: number) => `Ver foto ${index}`,
+    pause: 'Pausar presentación',
+    play: 'Reanudar presentación',
+    slideAlts: {
+      luna: 'Perra Luna esperando un hogar',
+      simba: 'Gato Simba mirando a cámara',
+      max: 'Perro Max al aire libre',
+      michi: 'Gata Michi descansando',
+    },
+  },
   nav: {
     skipToContent: 'Saltar al contenido',
     connectedAs: 'Conectado como',
@@ -329,7 +348,9 @@ export const es = {
     copyLabel: (what: string) => `Copiar ${what}`,
   },
   auth: {
+    backHome: '← Volver al inicio',
     heading: 'Entra como…',
+    subtitle: 'Elige un perfil de demostración o crea el tuyo en segundos.',
     petCount: (count: number) => (count === 1 ? '1 mascota' : `${count} mascotas`),
     noPets: 'Sin mascotas publicadas',
     noUsers: 'Todavía no hay usuarios. Regístrate para empezar.',

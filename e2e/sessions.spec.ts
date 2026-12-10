@@ -98,8 +98,10 @@ test('RF-002 / CA-014 (access screen): another tab lists a new user live and kee
   await formA.getByRole('button', { name: 'Crear usuario y entrar' }).click();
   await expect(tabA.getByRole('heading', { name: HEADING_EXPLORE })).toBeVisible();
 
-  // B lists her without a reload, within a second, and its half-filled form is untouched.
-  await expect(tabB.getByRole('button', { name: /Rosa Quispe/ })).toBeVisible({ timeout: 1000 });
+  // B keeps its half-filled form untouched; returning to the list shows Rosa live without a reload.
   await expect(formB.getByLabel(/Nombre/)).toHaveValue('Pedro a medias');
+  await expect(tabB.getByRole('button', { name: /Ana Flores/ })).toHaveCount(0);
+  await formB.getByRole('button', { name: 'Cancelar' }).click();
+  await expect(tabB.getByRole('button', { name: /Rosa Quispe/ })).toBeVisible({ timeout: 1000 });
   await context.close();
 });

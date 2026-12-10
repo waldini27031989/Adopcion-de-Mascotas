@@ -11,7 +11,7 @@ const SIZES = [
   { name: '1440x900', width: 1440, height: 900 },
 ] as const;
 
-const ROUTES = ['/explorar/catalogo', '/explorar/exploracion', '/explorar/mapa', '/mis-solicitudes', '/favoritos', '/mis-mascotas', '/publicar'];
+const ROUTES = ['/', '/explorar/catalogo', '/explorar/exploracion', '/explorar/mapa', '/mis-solicitudes', '/favoritos', '/mis-mascotas', '/publicar'];
 
 async function overflow(page: Page) {
   return page.evaluate(`document.documentElement.scrollWidth - document.documentElement.clientWidth`) as Promise<number>;
@@ -42,6 +42,9 @@ for (const size of SIZES) {
 
     test(`TCH-01/02: no horizontal overflow and 44 px targets on every screen`, async ({ page }) => {
       await page.goto('/#/acceso');
+      await expect(page.getByRole('heading', { name: 'Entra como…' })).toBeVisible();
+      expect(await overflow(page), 'overflow on /acceso').toBeLessThanOrEqual(0);
+      if (size.width < 1024) expect(await smallTargets(page), 'small targets on /acceso').toEqual([]);
       await page.getByRole('button', { name: /Pablo Soliz/ }).click();
       await expect(page.getByRole('heading', { name: 'Explorar' })).toBeVisible();
       for (const route of ROUTES) {
