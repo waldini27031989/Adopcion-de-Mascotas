@@ -104,6 +104,7 @@ describe('catalog (RF-008, RN-005)', () => {
 describe('filters (RF-012, CA-009)', () => {
   it('combines species, life stage and zone with "and"', async () => {
     renderCatalog();
+    await userEvent.click(screen.getByRole('button', { name: /^Filtros/ })); // filters open in a dialog
     await userEvent.click(screen.getByRole('radio', { name: /^Gato/ }));
     expect(cards()).toHaveLength(4); // mia, simba, pelusa, michi
     await userEvent.click(screen.getByRole('radio', { name: /^Senior/ }));
@@ -113,6 +114,7 @@ describe('filters (RF-012, CA-009)', () => {
 
   it('filters by zone and shows the active filter as a removable chip', async () => {
     renderCatalog();
+    await userEvent.click(screen.getByRole('button', { name: /^Filtros/ })); // filters open in a dialog
     await userEvent.type(screen.getByRole('combobox', { name: es.explore.filters.zone }), 'sarco');
     await userEvent.click(screen.getAllByRole('option')[0]!);
     const chips = screen.getByRole('list', { name: es.explore.filters.active });
@@ -124,6 +126,7 @@ describe('filters (RF-012, CA-009)', () => {
 
   it('shows «Sin resultados» with an action that clears the filters', async () => {
     renderCatalog();
+    await userEvent.click(screen.getByRole('button', { name: /^Filtros/ })); // filters open in a dialog
     await userEvent.click(screen.getByRole('radio', { name: /^Gato/ }));
     await userEvent.type(screen.getByRole('combobox', { name: es.explore.filters.zone }), 'albarrancho');
     await userEvent.click(screen.getAllByRole('option')[0]!);
@@ -134,6 +137,7 @@ describe('filters (RF-012, CA-009)', () => {
 
   it('keeps the filters in this tab across a reload', async () => {
     const first = renderCatalog();
+    await userEvent.click(screen.getByRole('button', { name: /^Filtros/ })); // filters open in a dialog
     await userEvent.click(screen.getByRole('radio', { name: /^Gato/ }));
     first.unmount();
     renderCatalog();

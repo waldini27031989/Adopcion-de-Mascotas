@@ -94,6 +94,7 @@ describe('map view (RF-011, RN-005, RN-014, CA-012)', () => {
   it('applies the filters of the tab (RF-012)', async () => {
     renderMap();
     await zoneList().findAllByRole('button');
+    await userEvent.click(screen.getByRole('button', { name: /^Filtros/ })); // filters open in a dialog
     await userEvent.click(screen.getByRole('radio', { name: /^Gato/ }));
     expect(zoneList().getAllByRole('button').length).toBeLessThan(9);
   });
@@ -123,6 +124,7 @@ describe('map view (RF-011, RN-005, RN-014, CA-012)', () => {
   it('says so when no pet matches, with a way to clear the filters', async () => {
     renderMap();
     await zoneList().findAllByRole('button');
+    await userEvent.click(screen.getByRole('button', { name: /^Filtros/ })); // filters open in a dialog
     await userEvent.click(screen.getByRole('radio', { name: /^Gato/ }));
     await userEvent.type(screen.getByRole('combobox', { name: es.explore.filters.zone }), 'albarrancho');
     await userEvent.click(screen.getAllByRole('option')[0]!);

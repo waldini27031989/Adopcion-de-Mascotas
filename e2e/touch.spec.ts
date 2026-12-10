@@ -21,6 +21,7 @@ async function enter(page: Page) {
   await page.goto('/#/acceso');
   await page.getByRole('button', { name: /Marta Rojas/ }).click();
   await expect(page.getByRole('heading', { name: 'Explorar' })).toBeVisible();
+  await page.goto('/#/explorar/catalogo'); // login lands on the last view, exploration by default
 }
 
 test.describe('Bottom sheet gestures', () => {

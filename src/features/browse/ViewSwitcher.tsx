@@ -7,9 +7,10 @@ import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { LATERAL_ROOT } from '../../motion/viewTransition';
 import { segmentedGroupClass, segmentedItemClass } from '../../components/surfaces';
 import { es } from '../../i18n/es';
+import type { ExploreView } from '../../session';
 
 export interface ViewOption {
-  id: 'catalog' | 'cards' | 'map';
+  id: ExploreView;
   to: string;
   /** Views not built yet are shown but cannot be opened. */
   enabled: boolean;
@@ -17,7 +18,7 @@ export interface ViewOption {
 
 const ICONS: Record<ViewOption['id'], LucideIcon> = { catalog: LayoutGrid, cards: Layers, map: Map };
 
-/** Segmented control to change between the three views of Explore (VD-09). Filters are kept (RF-012). */
+/** Icon-only segmented control (the names are for screen readers and tooltips) to change between the three views of Explore (VD-09). Filters are kept (RF-012). */
 export function ViewSwitcher({ views }: { views: readonly ViewOption[] }) {
   const navigate = useAnimatedNavigate();
   const location = useLocation();
@@ -41,15 +42,16 @@ export function ViewSwitcher({ views }: { views: readonly ViewOption[] }) {
                     const from = views.findIndex((view) => view.to === location.pathname);
                     navigate(to, { direction: index > from ? 'lateral-next' : 'lateral-prev', rootId: LATERAL_ROOT });
                   }}
-                  className={({ isActive }) => segmentedItemClass(isActive, true)}
+                  title={label}
+                  className={({ isActive }) => segmentedItemClass(isActive)}
                 >
                   <Icon aria-hidden size={20} />
-                  {label}
+                  <span className="sr-only">{label}</span>
                 </NavLink>
               ) : (
-                <span aria-disabled="true" title={es.explore.views.soon} className={`${segmentedItemClass(false, true)} cursor-not-allowed text-ink-soft hover:bg-transparent`}>
+                <span aria-disabled="true" title={`${label}: ${es.explore.views.soon}`} className={`${segmentedItemClass(false)} cursor-not-allowed text-ink-soft hover:bg-transparent`}>
                   <Icon aria-hidden size={20} />
-                  {label}
+                  <span className="sr-only">{label}</span>
                 </span>
               )}
             </li>

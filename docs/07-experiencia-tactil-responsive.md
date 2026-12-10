@@ -111,7 +111,7 @@ Cambia la estructura solo en `< 768 px` y está ya decidida en **VD-08** (04 §8
 - La barra superior en móvil queda en ~56 px: marca y nombre; sin segunda fila de enlaces. Escritorio y tablet horizontal conservan la barra superior actual.
 - Áreas ≥ 48 × 48 px; el activo usa el mismo indicador deslizante (`useSlidingIndicator`) en lima/ink; `aria-current="page"`; contenedor con `padding-bottom: env(safe-area-inset-bottom)` y el contenido reserva su alto.
 - Con teclado abierto (`visualViewport`) la barra se oculta para no tapar campos.
-- Tablet vertical (768–1023): barra superior de escritorio (hay espacio) y filtros en hoja.
+- Tablet vertical (768–1023): barra superior de escritorio (hay espacio); los filtros abren el mismo popup que en escritorio.
 
 **Pregunta Q1:** ¿se aprueba la barra inferior de VD-08 como está documentada? (alternativa: dejar la barra superior y solo compactarla a una fila con desplazamiento horizontal; menos trabajo pero T1 queda a medias).
 
@@ -207,7 +207,7 @@ Con las recomendaciones, T4 y T7 se omiten.
 | T0 | Hecho | `index.html` (`viewport-fit=cover`), `index.css` (`pad-safe-x`, `pressable`, zoom del mapa de 44 px), `useModalLock` (`overscroll-behavior`) |
 | T1 | Hecho | `src/motion/useSwipe.ts`; `Dialog` (asa, arrastre desde donde el contenido esté arriba, cierre al tocar fuera, `variant="sheet"`) y `CoverFlow` lo usan |
 | T2 | Hecho | `BottomBar`, `AccountSheet`, `AppShell` compacto en menos de 768 px, `useMediaQuery` en `src/lib/` |
-| T3 | Hecho | `FilterBar`: hoja de filtros en menos de 1024 px; el acordeón desaparece |
+| T3 | Hecho | `FilterBar`: hoja de filtros en menos de 768 px; el acordeón desaparece. Revisado: botón junto a «Explorar» y popup anclado desde 768 px (sin columna lateral) |
 | T4 | Omitido (Q2) | — |
 | T5 | Hecho en parte | `Toast` se descarta deslizando. La rejilla de 3 columnas en tablet ya existía. El alto del Cover Flow en horizontal no se cambia: la tarjeta depende de su contenido y recortarla empeora |
 | T6 | Hecho | `e2e/touch.spec.ts`, `e2e/mobile-nav.spec.ts`, `e2e/filter-sheet.spec.ts`, `e2e/responsive-matrix.spec.ts` (7 tamaños × 7 pantallas) y pruebas unitarias de `useSwipe`, `Dialog` y `AppShell` |

@@ -13,6 +13,13 @@ export interface KeyValueStore {
 export const SESSION_KEY = 'adopt.session';
 export const PASSED_KEY = 'adopt.passed';
 export const FILTERS_KEY = 'adopt.filters';
+export const VIEW_KEY = 'adopt.view';
+
+/** The three views of Explore. */
+export const EXPLORE_VIEWS = ['catalog', 'cards', 'map'] as const;
+export type ExploreView = (typeof EXPLORE_VIEWS)[number];
+/** View shown when the tab has not chosen one yet: the Cover Flow exploration. */
+export const DEFAULT_VIEW: ExploreView = 'cards';
 
 /** Filters of this tab (RF-012, 03 §3.3). `null` means no filter. */
 export interface StoredFilters {
@@ -35,11 +42,14 @@ export interface SessionStore {
   /** Active user id of this tab, or null. Unreadable stored data counts as no session (RF-001). */
   getUserId(): string | null;
   setUserId(userId: string): void;
-  /** Ends the session and empties the tab's "passed" list and filters (03 §3.3). */
+  /** Ends the session and empties the tab's "passed" list, filters and last view (03 §3.3). */
   clear(): void;
   /** Filters of this tab; unreadable stored data counts as no filters. Same object until they change. */
   getFilters(): StoredFilters;
   setFilters(filters: StoredFilters): void;
+  /** Explore view the tab was last on; `cards` until it picks one, also when the stored value is unreadable. */
+  getView(): ExploreView;
+  setView(view: ExploreView): void;
   /** Ids of the pets passed in this tab (RN-017). Same object until the list changes. */
   getPassed(): ReadonlySet<string>;
   /** Hides a pet from the exploration for the rest of the tab's session; survives reloads, not a new tab. */
@@ -92,6 +102,7 @@ export function createSessionStore(storage: KeyValueStore): SessionStore {
       storage.removeItem(SESSION_KEY);
       storage.removeItem(PASSED_KEY);
       storage.removeItem(FILTERS_KEY);
+      storage.removeItem(VIEW_KEY);
       notify();
     },
 
@@ -106,6 +117,17 @@ export function createSessionStore(storage: KeyValueStore): SessionStore {
 
     setFilters(filters) {
       storage.setItem(FILTERS_KEY, JSON.stringify(filters));
+      notify();
+    },
+
+    getView() {
+      const text = storage.getItem(VIEW_KEY);
+      return (EXPLORE_VIEWS as readonly (string | null)[]).includes(text) ? (text as ExploreView) : DEFAULT_VIEW;
+    },
+
+    setView(view) {
+      if (storage.getItem(VIEW_KEY) === view) return;
+      storage.setItem(VIEW_KEY, view);
       notify();
     },
 
