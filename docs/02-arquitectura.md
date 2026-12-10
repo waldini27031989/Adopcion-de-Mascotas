@@ -134,6 +134,7 @@ La forma exacta de cada clave está en [03-modelo-de-datos](03-modelo-de-datos.m
 | SessionStorage | `adopt.session` | `{ userId }`: usuario activo de esta pestaña | No |
 | SessionStorage | `adopt.passed` | Arreglo de `id` de mascotas «pasadas» en esta pestaña (RN-017) | No |
 | SessionStorage | `adopt.filters` | `{ species, lifeStage, zoneId }` de esta pestaña (RF-012) | No |
+| SessionStorage | `adopt.view` | Última vista de Explorar de esta pestaña (`catalog`, `cards` o `map`); por defecto `cards` (Exploración) | No |
 
 Las zonas no se guardan: son un catálogo de referencia empaquetado con la aplicación (ENT-04, D-41).
 

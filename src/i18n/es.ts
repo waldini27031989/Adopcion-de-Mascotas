@@ -198,10 +198,10 @@ export const es = {
     },
   },
   petDetail: {
-    back: 'Volver al catálogo',
+    back: 'Volver a explorar',
     notFoundTitle: 'No encontramos esta mascota',
     notFoundText: 'Puede que el enlace sea antiguo. Mira las mascotas disponibles.',
-    notFoundAction: 'Ir al catálogo',
+    notFoundAction: 'Ir a explorar',
     unavailable: 'Esta mascota ya no está disponible.',
     about: (name: string) => `Sobre ${name}`,
     details: 'Detalles',

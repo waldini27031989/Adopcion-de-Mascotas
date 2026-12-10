@@ -74,6 +74,7 @@ describe('exploration queue (RF-010, D-31)', () => {
   it('applies the filters of the tab', async () => {
     renderExploration();
     const before = total();
+    await userEvent.click(screen.getByRole('button', { name: /^Filtros/ })); // filters open in a dialog
     await userEvent.click(screen.getByRole('radio', { name: /^Gato/ }));
     expect(total()).toBeLessThan(before);
   });
@@ -212,6 +213,7 @@ describe('end of the queue', () => {
 
   it('offers to remove the filters when they are what emptied the queue', async () => {
     renderExploration();
+    await userEvent.click(screen.getByRole('button', { name: /^Filtros/ })); // filters open in a dialog
     await userEvent.click(screen.getByRole('radio', { name: /^Gato/ }));
     await userEvent.type(screen.getByRole('combobox', { name: es.explore.filters.zone }), 'albarrancho');
     await userEvent.click(screen.getAllByRole('option')[0]!);

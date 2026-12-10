@@ -6,6 +6,7 @@ async function enterCatalog(page: Page) {
   await page.goto('/#/acceso');
   await page.getByRole('button', { name: /Marta Rojas/ }).click();
   await expect(page.getByRole('heading', { name: 'Explorar' })).toBeVisible();
+  await page.goto('/#/explorar/catalogo'); // login lands on the last view, exploration by default
   await expect(page.locator('ul > li article').first()).toBeVisible();
 }
 

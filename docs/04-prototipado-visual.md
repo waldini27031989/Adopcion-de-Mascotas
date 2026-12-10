@@ -272,9 +272,9 @@ Mobile-first. RNF-021: funciona desde **360 px** sin desplazamiento horizontal.
 | Punto de corte | Dispositivo | Contenedor | Catálogo | Navegación |
 |---|---|---|---|---|
 | < 640 px | Móvil | Ancho completo, margen 16 px | 2 columnas de tarjeta vertical corta; 1 columna con texto muy grande (VD-07) | Barra inferior de 5 elementos |
-| 640–1023 px | Tablet | Margen 24 px | 2 columnas | Barra inferior; filtros en panel plegable |
-| 1024–1279 px | Escritorio | Máx. 1120 px centrado | 3 columnas | Barra superior; filtros en una fila horizontal sobre la rejilla (chips y desplegables) |
-| ≥ 1280 px | Escritorio amplio | Máx. 1280 px centrado | 4 columnas | Barra superior; filtros en columna lateral fija |
+| 640–1023 px | Tablet | Margen 24 px | 2 columnas | Barra inferior; botón «Filtros» junto a «Explorar» (popup anclado al botón desde 768 px, hoja inferior en menos) |
+| 1024–1279 px | Escritorio | Máx. 1120 px centrado | 3 columnas | Barra superior; botón «Filtros» a la derecha de «Explorar» que abre un popup anclado al botón; la rejilla usa todo el ancho |
+| ≥ 1280 px | Escritorio amplio | Máx. 1280 px centrado | 4 columnas | Barra superior; igual que de 1024 px |
 
 Reglas de distribución:
 
@@ -345,7 +345,7 @@ La solicitud es el objetivo del producto: **«Solicitudes» es un elemento de pr
 
 ### 8.3 Selector de vista (VD-09)
 
-Debajo de la cabecera de **Explorar**, un control segmentado con tres opciones y etiqueta + icono: `layout-grid` Catálogo · `layers` Exploración · `map` Mapa. Los **filtros se conservan** al cambiar de vista (RF-012) y se guardan por pestaña (`adopt.filters`).
+En la fila de la cabecera de **Explorar**, a la derecha y después del botón «Filtros», un control segmentado de solo iconos (el nombre va en `title` y para lectores de pantalla): `layout-grid` Catálogo · `layers` Exploración · `map` Mapa. En pantallas muy estrechas la fila se parte y el grupo baja alineado a la derecha. Los **filtros se conservan** al cambiar de vista (RF-012) y se guardan por pestaña (`adopt.filters`). **La vista elegida también se recuerda por pestaña** (`adopt.view`): al volver a «Explorar» (o recargar) se abre la última vista; la primera vez se abre **Exploración**.
 
 ## 9. Wireframes por pantalla
 
@@ -388,19 +388,16 @@ Pantalla dividida: a la izquierda (escritorio) un héroe Plum con un mosaico de 
 ### 9.2 Barra de filtros (común a las tres vistas, RF-012)
 
 ```
-Escritorio ≥ 1280 px (columna lateral)       Móvil (chips + panel)
-┌───────────────────┐                        ┌─────────────────────────┐
-│ Filtros   [Limpiar]│                        │ [Perro][Gato] [Etapa ▼] │
-│ Especie            │                        │ [Zona ▼]   Filtros (2)  │
-│ ( ) Todas          │                        └─────────────────────────┘
-│ (◉) Perro          │                        Al tocar «Filtros» se abre
-│ ( ) Gato           │                        una hoja inferior con las
-│ Etapa de vida      │                        tres secciones y el botón
-│ [Cachorro][Joven]  │                        [ Ver 7 mascotas ]
-│ [Adulto][Senior]   │
-│ Zona ▼ Todas       │
-│ 7 resultados       │
-└───────────────────┘
+Cabecera de Explorar (todos los anchos)      Al pulsar «Filtros»
+┌──────────────────────────────────────┐     ┌───────────────────┐
+│ Explorar     [Filtros (2)] [▦][◫][⌖] │     │ Filtros        [x]│
+│ [Perro x][Adulto x] [Limpiar]        │     │ Especie           │
+│ 7 resultados                         │     │ (◉) Perro ( ) Gato│
+│                                      │     │ Etapa de vida     │
+└──────────────────────────────────────┘     │ Zona ▼ Todas      │
+                                             │[Limpiar][Ver 7 …] │
+Popup anclado al botón desde 768 px; hoja    └───────────────────┘
+inferior por debajo de 768 px.
 ```
 
 - **Especie:** perro/gato. **Etapa:** cachorro, joven, adulto, senior (un solo valor a la vez, en chips; pulsar de nuevo lo quita). **Zona:** lista de zonas de Cochabamba con escritura para filtrar la lista (el catálogo de zonas sale de D-41). Cada opción muestra barrio y municipio: 15 nombres se repiten entre Cochabamba y Tiquipaya.
@@ -846,7 +843,7 @@ Checklist de aceptación visual (RNF-018, RNF-019, RNF-020, RNF-021).
 | VD-20 | Tokens de superficie (`surface`, `plum-50`), escala de sombras teñidas con un nivel por contexto, radio `sheet` para diálogos y tokens de movimiento (3 duraciones y 1 curva). Tarjetas con sombra y aro tenue, sin borde sólido. | Valores sueltos por componente (6 duraciones, 3 curvas y `rounded-3xl`). |
 | VD-21 | Fase de movimiento: dos duraciones (`enter` 360 ms, `exit` 200 ms) y tres curvas (`ease-in`, `ease-in-out`, `ease-spring`) se suman a los tokens de VD-20. Un único módulo `src/motion/` con los resortes de JS (librería `motion`, solo para el Cover Flow, los diálogos y los avisos); el resto, CSS y View Transitions como mejora progresiva. Solo `transform` y `opacity`. Con movimiento reducido no hay resorte ni seguimiento del arrastre. No cambia colores, formas ni distribución. | Varias librerías de animación; animar propiedades que recalculan el layout. |
 | VD-22 | Fase de navegación avanzada (detalle y criterios en [06](06-navegacion-avanzada.md)): atrás y adelante del navegador usan la misma transición que los enlaces, con dirección (avanzar entra por el lado, volver sale por el otro, cambio de sección sube, cambio de vista de Explorar se desliza dentro de un marco quieto); el elemento compartido viaja también de vuelta a su tarjeta; el scroll se guarda y restaura por entrada de historial; la píldora de la barra, el selector de vista y las pestañas de solicitudes se desplazan hasta la opción real (recorte animado, sin librería); un diálogo bloquea el scroll y deja `inert` el resto de la página. Sin dependencias nuevas; sin soporte de View Transitions o con movimiento reducido, todo ocurre al instante. No cambia colores, formas ni rutas. | `layoutId` de `motion` (más código y dos pantallas montadas); View Transitions para los indicadores (el grupo nombrado se pinta sobre el texto del resto de la barra); cerrar la hoja con «atrás» (obliga a meter el diálogo en el historial). |
-| VD-23 | Fase táctil y responsive (detalle y criterios en [07](07-experiencia-tactil-responsive.md)): por debajo de 768 px la navegación es la barra inferior de VD-08 (Explorar, Solicitudes, Publicar elevado, Mascotas, Yo) con una cabecera compacta y una hoja «Yo» para Favoritos, sesión y restaurar; los filtros se abren como hoja inferior por debajo de 1024 px; las hojas se cierran arrastrando, tocando fuera, con la X o con Esc; los avisos se descartan deslizando; hay respuesta visual al pulsar, objetivos de 44 px, `100dvh`, `safe-area` y `overscroll` contenido. Todo gesto conserva su botón o tecla (RNF-019) y respeta el movimiento reducido. Sin dependencias nuevas; escritorio sin cambios. No se decide deslizando en Exploración, no hay vibración ni PWA. | Decidir deslizando en el Cover Flow (cambia un gesto que ya funciona y roza las «coincidencias» excluidas); barra lateral en teléfono horizontal; PWA (evaluada, sin implementar). |
+| VD-23 | Fase táctil y responsive (detalle y criterios en [07](07-experiencia-tactil-responsive.md)): por debajo de 768 px la navegación es la barra inferior de VD-08 (Explorar, Solicitudes, Publicar elevado, Mascotas, Yo) con una cabecera compacta y una hoja «Yo» para Favoritos, sesión y restaurar; los filtros son un botón «Filtros» a la derecha de «Explorar» en todos los anchos: abre un popup anclado al botón desde 768 px (sin fondo atenuado; se cierra al pulsar fuera o con Esc) y una hoja inferior por debajo; las hojas se cierran arrastrando, tocando fuera, con la X o con Esc; los avisos se descartan deslizando; hay respuesta visual al pulsar, objetivos de 44 px, `100dvh`, `safe-area` y `overscroll` contenido. Todo gesto conserva su botón o tecla (RNF-019) y respeta el movimiento reducido. Sin dependencias nuevas; escritorio sin cambios. No se decide deslizando en Exploración, no hay vibración ni PWA. | Decidir deslizando en el Cover Flow (cambia un gesto que ya funciona y roza las «coincidencias» excluidas); barra lateral en teléfono horizontal; PWA (evaluada, sin implementar). |
 
 ### 13.3 Siguientes pasos
 

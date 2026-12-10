@@ -43,9 +43,55 @@ test.describe('Filter sheet on narrow screens (VD-23)', () => {
 test.describe('Filters on wide screens', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('stay in the side column, with no sheet', async ({ page }) => {
+  test('open from a button beside the title, in a popover anchored to it', async ({ page }) => {
     await enter(page);
-    await expect(page.getByRole('radio', { name: /^Perro/ })).toBeVisible();
-    await expect(page.getByRole('button', { name: /^Filtros/ })).toBeHidden();
+    const title = page.getByRole('heading', { name: 'Explorar' });
+    const trigger = page.getByRole('button', { name: /^Filtros/ });
+    const [titleBox, triggerBox] = [await title.boundingBox(), await trigger.boundingBox()];
+    expect(triggerBox!.x).toBeGreaterThan(titleBox!.x + titleBox!.width);
+    expect(Math.abs(triggerBox!.y + triggerBox!.height / 2 - (titleBox!.y + titleBox!.height / 2))).toBeLessThan(24);
+
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: 'Filtros' });
+    await dialog.getByText(/^Perro \(/).click();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(page.getByRole('list', { name: 'Filtros activos' })).toContainText('Perro');
+    await expect(trigger).toBeFocused();
+
+    // The popover hangs under the button, right-aligned, and the page behind stays usable.
+    await trigger.click();
+    const box = (await dialog.boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(triggerBox!.y + triggerBox!.height);
+    expect(Math.abs(box.x + box.width - (triggerBox!.x + triggerBox!.width))).toBeLessThan(2);
+    await page.mouse.click(300, 600);
+    await expect(dialog).toBeHidden();
+  });
+});
+
+test.describe('Last Explore view', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('opens exploration by default and remembers the view per tab', async ({ page }) => {
+    await page.goto('/#/acceso');
+    await page.getByRole('button', { name: /Pablo Soliz/ }).click();
+    await page.goto('/#/explorar');
+    await expect(page).toHaveURL(/#\/explorar\/exploracion/);
+
+    await page.getByRole('link', { name: 'Mapa' }).click();
+    await expect(page).toHaveURL(/#\/explorar\/mapa/);
+    await page.goto('/#/favoritos');
+    await page.goto('/#/explorar');
+    await expect(page).toHaveURL(/#\/explorar\/mapa/);
+
+    await page.reload();
+    await expect(page).toHaveURL(/#\/explorar\/mapa/);
+  });
+
+  test('puts the view switcher after the filters button', async ({ page }) => {
+    await enter(page);
+    const filters = (await page.getByRole('button', { name: /^Filtros/ }).boundingBox())!;
+    const switcher = (await page.getByRole('navigation', { name: 'Vista' }).boundingBox())!;
+    expect(switcher.x).toBeGreaterThan(filters.x + filters.width);
   });
 });

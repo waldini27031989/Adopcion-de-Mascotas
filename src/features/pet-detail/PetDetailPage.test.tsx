@@ -23,7 +23,7 @@ function renderProfile(petId: string, userId: string, service: AdoptionService =
       <SessionProvider value={session}>
         <MemoryRouter initialEntries={[`/mascotas/${petId}`]}>
           <Routes>
-            <Route path="/mascotas/:id" element={<PetDetailPage catalogPath="/explorar/catalogo" service={service} favorites={createFavoriteService(db)} />} />
+            <Route path="/mascotas/:id" element={<PetDetailPage explorePath="/explorar/catalogo" service={service} favorites={createFavoriteService(db)} />} />
             <Route path="/explorar/catalogo" element={<p>Catálogo</p>} />
           </Routes>
         </MemoryRouter>
