@@ -279,7 +279,7 @@ Como los datos están en el navegador, esto es una protección de interfaz y no 
 | `favoriteService` | Marcar y desmarcar (RN-016); impide favoritar lo propio. | 013 |
 | `noticeService` | Calcula los contadores de solicitudes nuevas para el responsable y de resueltas no vistas para el interesado, y las marca como vistas. | 015, 019 |
 | `demoService` | Restaurar datos de demostración con confirmación previa (RN-019). | 022 |
-| `browseService` | Solo lectura (no escribe). Arma las candidatas por usuario y aplica el motor de búsqueda; lo invoca `useSearch`. | 008, 010, 011, 012 |
+| `browseService` | Solo lectura (no escribe). Arma las candidatas por usuario y aplica el motor de búsqueda; lo invoca `useBrowse`. | 008, 010, 011, 012 |
 
 Los avisos **no** tienen almacén propio: se derivan de las solicitudes (`seenByOwner`, `seenByRequester`, ENT-05). Así se sincronizan solos entre pestañas.
 
@@ -311,7 +311,7 @@ Los avisos **no** tienen almacén propio: se derivan de las solicitudes (`seenBy
 
 ### 10.4 Hooks (`hooks/`)
 
-Son la única forma en que una pantalla lee datos: suscripciones a la fachada mediante `useSyncExternalStore`. `useSession` expone el usuario activo; `usePets`, `useRequests`, `useFavorites` y `useNotices` exponen datos ya derivados; `useSearch` combina filtros y candidatas; `useStorageUsage` alimenta el aviso de espacio.
+Son la única forma en que una pantalla lee datos: suscripciones a la fachada mediante `useSyncExternalStore`. `useSession` expone el usuario activo; `usePets`, `useRequests`, `useFavorites` y `useNotices` exponen datos ya derivados; `useBrowse` (en `features/browse/`, porque los hooks no pueden importar servicios) combina filtros y candidatas; `useStorageUsage` alimenta el aviso de espacio.
 
 ## 11. Flujos clave
 
