@@ -63,6 +63,11 @@ export interface Persistence {
   transact<T>(operation: (tx: DbTransaction) => T): T;
   /** Same for `adopt.photos`. */
   transactPhotos<T>(operation: (tx: PhotosTransaction) => T): T;
+  /**
+   * One operation over both keys (a pet and its photos). Either both are written or, when the
+   * second write fails, the first is put back, so the pair never ends half done (RNF-029, RNF-033).
+   */
+  transactAll<T>(operation: (tx: DbTransaction & PhotosTransaction) => T): T;
   /** Replaces everything with `data` in one step per key; on failure restores the previous state. */
   reset(data: InitialData): void;
   /** Space taken and available in the browser storage (RNF-013). */
@@ -135,6 +140,30 @@ export function createPersistence(
 
     transactPhotos: (operation) =>
       photosStore.transact((draft) => operation({ photos: collectionOver(draft.photos, clock) })),
+
+    transactAll(operation) {
+      const previousDb = dbStore.readRaw();
+      let dbWritten = false;
+      try {
+        return photosStore.transact((photosDraft) => {
+          const result = dbStore.transact((dbDraft) =>
+            operation({
+              users: collectionOver(dbDraft.users, clock),
+              pets: collectionOver(dbDraft.pets, clock),
+              requests: collectionOver(dbDraft.requests, clock),
+              favorites: collectionOver(dbDraft.favorites, clock),
+              photos: collectionOver(photosDraft.photos, clock),
+            }),
+          );
+          dbWritten = true; // the db key is on disk; the photos key is written when this callback returns
+          return result;
+        });
+      } catch (error) {
+        // Only the second write (photos) can fail after the first succeeded: put the db key back.
+        if (dbWritten) dbStore.restoreRaw(previousDb);
+        throw error;
+      }
+    },
 
     reset(data) {
       const previousPhotos = photosStore.readRaw();

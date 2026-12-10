@@ -26,7 +26,7 @@ export function PublishPetPage({ myPetsPath, service = petService }: PublishPetP
         onSubmit={(input, photos) => {
           const result = service.publish(user.id, input, photos);
           if (!result.ok) return result;
-          navigate(myPetsPath, { state: { published: result.pet.name } });
+          navigate(myPetsPath, { state: { notice: es.petForm.published(result.pet.name) } });
           return { ok: true };
         }}
       />

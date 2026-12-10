@@ -38,7 +38,11 @@ export interface PetFormValues {
 interface PetFormProps {
   /** Starting values; the contact is proposed from the user's profile (D-26). */
   initial: Partial<PetFormValues>;
+  /** Photos the form starts with (editing). */
+  initialPhotos?: DraftPhoto[];
   submitLabel: string;
+  /** Called when saving fails because the record changed elsewhere (RN-018); the page decides what to offer. */
+  onConflict?: () => void;
   /** Runs once the form passes its own checks; may throw DomainError (e.g. storage_full). */
   onSubmit(input: PetFormInput, photos: readonly DraftPhoto[]): PetFormOutcome;
 }
@@ -69,9 +73,9 @@ function messageFor(field: string, code: FieldErrorCode | undefined): string | u
 }
 
 /** Single-screen publish/edit form (RF-004, RNF-015). The first photo is the cover. */
-export function PetForm({ initial, submitLabel, onSubmit }: PetFormProps) {
+export function PetForm({ initial, initialPhotos = [], submitLabel, onConflict, onSubmit }: PetFormProps) {
   const [values, setValues] = useState<PetFormValues>({ ...EMPTY, ...initial });
-  const [photos, setPhotos] = useState<DraftPhoto[]>([]);
+  const [photos, setPhotos] = useState<DraftPhoto[]>(initialPhotos);
   const [touched, setTouched] = useState<ReadonlySet<string>>(new Set());
   const [submitted, setSubmitted] = useState(false);
   const [serverErrors, setServerErrors] = useState<FieldErrors<PublishField>>({});
@@ -130,7 +134,9 @@ export function PetForm({ initial, submitLabel, onSubmit }: PetFormProps) {
       }
     } catch (error) {
       // The form keeps everything that was typed (RNF-033).
-      if (error instanceof DomainError) {
+      if (error instanceof DomainError && error.code === 'version_conflict' && onConflict) {
+        onConflict();
+      } else if (error instanceof DomainError) {
         setFormError(error.code === 'storage_full' ? es.photos.storageFull : es.errors[error.code]);
       } else {
         setFormError(es.startup.unexpectedText);
