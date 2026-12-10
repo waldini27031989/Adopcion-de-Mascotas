@@ -25,7 +25,8 @@ test('CA-010: «Pasar» with the keyboard survives a reload, but a new tab start
 
   await tab.getByRole('region', { name: 'Exploración de mascotas' }).focus();
   await tab.keyboard.press('p');
-  expect(await frontName(tab)).not.toBe(first);
+  // The passed pet stays in place while its stamp plays, then leaves.
+  await expect.poll(() => frontName(tab)).not.toBe(first);
   expect(await queueSize(tab)).toBe(total - 1);
 
   await tab.reload();
@@ -49,7 +50,7 @@ test('CA-010: «Me gusta» with the keyboard lands in «Mis favoritos» and leav
   await tab.getByRole('region', { name: 'Exploración de mascotas' }).focus();
   await tab.keyboard.press('l');
   await expect(tab.getByText('Guardada en favoritos')).toBeVisible();
-  expect(await frontName(tab)).not.toBe(first);
+  await expect.poll(() => frontName(tab)).not.toBe(first);
 
   await tab.goto('/#/favoritos');
   await expect(tab.getByRole('article').getByText(first, { exact: true })).toBeVisible();

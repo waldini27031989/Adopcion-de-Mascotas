@@ -48,8 +48,14 @@ export function ExplorationView({ favorites = favoriteService, adoption = adopti
   const allPets = useAllPets();
   const users = usePersistenceValue((db) => db.users.get());
 
-  const queue = explorationQueue(result.hits, { passed, favorites: liked, requested });
+  const baseQueue = explorationQueue(result.hits, { passed, favorites: liked, requested });
   const [index, setIndex] = useState(0);
+  // The pet just liked/passed stays in its slot while its stamp plays, so the stamp and the toast
+  // are shown over that pet instead of over the next one.
+  const [leaving, setLeaving] = useState<{ pet: (typeof baseQueue)[number]; at: number } | null>(null);
+  const queue = leaving && !baseQueue.some((pet) => pet.id === leaving.pet.id)
+    ? [...baseQueue.slice(0, leaving.at), leaving.pet, ...baseQueue.slice(leaving.at)]
+    : baseQueue;
   const [asking, setAsking] = useState(false);
   const [toast, setToast] = useState<{ message: string; viewRequests?: boolean } | null>(null);
   const [refusal, setRefusal] = useState<string | null>(null);
@@ -69,7 +75,10 @@ export function ExplorationView({ favorites = favoriteService, adoption = adopti
   const [stamp, setStamp] = useState<{ kind: 'like' | 'pass'; n: number } | null>(null);
   useEffect(() => {
     if (!stamp) return;
-    const timer = setTimeout(() => setStamp(null), 750);
+    const timer = setTimeout(() => {
+      setStamp(null);
+      setLeaving(null);
+    }, 750);
     return () => clearTimeout(timer);
   }, [stamp]);
   // Last pet shown at the front: if it disappears because it became unavailable, it is announced (04 §9.4).
@@ -94,16 +103,18 @@ export function ExplorationView({ favorites = favoriteService, adoption = adopti
   }
 
   function handlePass() {
-    if (!active) return;
+    if (!active || leaving) return;
+    setLeaving({ pet: active, at: current });
     pass(active.id);
     setToast(null);
     setStamp((previous) => ({ kind: 'pass', n: (previous?.n ?? 0) + 1 }));
   }
 
   function handleLike() {
-    if (!active) return;
+    if (!active || leaving) return;
     const outcome = favorites.like(userId, active.id);
     if (outcome.ok) {
+      setLeaving({ pet: active, at: current });
       setToast({ message: es.explore.cards.saved });
       setStamp((previous) => ({ kind: 'like', n: (previous?.n ?? 0) + 1 }));
     } else setRefusal(es.favorites.refusal[outcome.reason]);
