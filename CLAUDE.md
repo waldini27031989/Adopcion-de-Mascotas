@@ -4,7 +4,7 @@ Guía para Claude Code en este repositorio. Es solo el punto de entrada: el deta
 
 ## Estado actual
 
-Demo **solo frontend** de una plataforma web de adopción de mascotas (React + TypeScript + Vite + Tailwind, Leaflet/OpenStreetMap, Lucide). IMP-01 hecho: proyecto base con TypeScript estricto, Tailwind 4, ESLint con reglas de capas y de almacenamiento, y Vitest. `src/data/barrios_cochabamba.json` se mueve a `data/source/` en IMP-03.
+Demo **solo frontend** de una plataforma web de adopción de mascotas (React + TypeScript + Vite + Tailwind, Leaflet/OpenStreetMap, Lucide). IMP-01 a IMP-06 hechos: proyecto base con TypeScript estricto, Tailwind 4, ESLint con reglas de capas y de almacenamiento, y Vitest; `domain/` con tipos, errores y validadores (RN-001, RN-015) e `i18n/es.ts` inicial. Persistencia en `src/data/persistence.ts` (`createPersistence`, `transact`, control de versión; semilla en `src/data/seed/`, arranque `bootstrap` en `src/data/boot.ts`, sincronización entre pestañas con `persistence.startSync()` (oyente único de `storage`; falta llamarlo al arrancar la app, IMP-07) y hooks base en `src/hooks/`). Zonas: origen en `data/source/`, catálogo en `src/data/zones/` (generado con `npm run build:zones`).
 
 ## Comandos
 
@@ -15,6 +15,7 @@ Demo **solo frontend** de una plataforma web de adopción de mascotas (React + T
 | `npm run typecheck` | Solo tipos |
 | `npm run lint` | ESLint (falla si se usa `localStorage` fuera de `src/data/storage/`, `sessionStorage` fuera de `src/session/` o se rompe una dependencia entre capas) |
 | `npm test` | Vitest (una ejecución) |
+| `npm run build:zones` | Regenera `src/data/seed/zones.json` desde `data/source/` (se versiona; falla ante ids repetidos o nombres dañados) |
 
 ## Cómo trabajar
 
