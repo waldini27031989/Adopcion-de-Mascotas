@@ -8,6 +8,7 @@ import { useSession } from '../../hooks/sessionContext';
 import { es } from '../../i18n/es';
 import { assetUrl } from '../../lib/assetUrl';
 import type { AuthService } from '../../services';
+import { RestoreDemoButton } from '../demo/RestoreDemoDialog';
 import { RegisterForm } from './RegisterForm';
 import { UserPicker } from './UserPicker';
 
@@ -97,6 +98,7 @@ export function LoginPage({ auth, homePath }: LoginPageProps) {
           </>
         )}
         <p className="text-sm font-medium text-ink-soft">{es.auth.noPassword}</p>
+        <RestoreDemoButton className="self-start" />
       </main>
     </div>
   );

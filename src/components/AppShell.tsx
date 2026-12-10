@@ -10,6 +10,8 @@ interface AppShellProps {
   userName: string;
   navLinks?: ReadonlyArray<{ to: string; label: string; /** Unseen items shown next to the label. */ badge?: number }>;
   onSignOut: () => void;
+  /** Optional footer content (secondary actions). */
+  footer?: ReactNode;
   children: ReactNode;
 }
 
@@ -17,7 +19,7 @@ interface AppShellProps {
  * Frame of every screen after access: plum top bar with the brand, the user of this tab and sign-out.
  * The navigation links join the bar as their screens are built (04 §8.2).
  */
-export function AppShell({ userName, navLinks = [], onSignOut, children }: AppShellProps) {
+export function AppShell({ userName, navLinks = [], onSignOut, footer, children }: AppShellProps) {
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -56,6 +58,7 @@ export function AppShell({ userName, navLinks = [], onSignOut, children }: AppSh
       <main id="contenido" className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 md:px-6">
         {children}
       </main>
+      {footer && <footer className="mx-auto w-full max-w-[1280px] px-4 pb-6 md:px-6">{footer}</footer>}
     </div>
   );
 }
