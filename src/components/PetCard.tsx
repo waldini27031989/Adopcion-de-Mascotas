@@ -1,8 +1,9 @@
 import { ImageOff, MapPin } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import type { Photo } from '../domain/types';
 import type { PublicPet } from '../domain/views';
 import { es } from '../i18n/es';
+import { markSharedElements } from '../motion/viewTransition';
 import { StatusBadge, type StatusKind } from './StatusBadge';
 import { cardClass, cardLiftClass } from './surfaces';
 
@@ -52,6 +53,8 @@ const PHOTO: Record<PetCardVariant, string> = {
  */
 export function PetCard({ pet, photo, zoneLabel, variant = 'catalogo', status, onOpen, actions, flush = false }: PetCardProps) {
   const overlay = variant === 'coverflow';
+  const photoRef = useRef<HTMLSpanElement>(null);
+  const titleRef = useRef<HTMLSpanElement>(null);
   // Availability is shown when it is bad news (04 §10.2) or in list rows; a request state overrides it.
   const availability: StatusKind = pet.available ? 'available' : 'unavailable';
   const shownStatus = status ?? (!pet.available || variant === 'fila' ? availability : null);
@@ -61,8 +64,15 @@ export function PetCard({ pet, photo, zoneLabel, variant = 'catalogo', status, o
     <article
       className={`group/card relative flex overflow-hidden bg-surface ${flush ? '' : `${cardClass} ${cardLiftClass}`} ${FRAME[variant]}`}
     >
-      <button type="button" onClick={onOpen} className={`flex min-w-0 flex-1 text-left ${BODY[variant]}`}>
-        <span className={`relative block overflow-hidden bg-chalk-200 ${PHOTO[variant]}`}>
+      <button
+        type="button"
+        onClick={() => {
+          // The profile continues from this card's photo and name (VD-21).
+          markSharedElements(photoRef.current, titleRef.current);
+          onOpen();
+        }}
+        className={`flex min-w-0 flex-1 text-left ${BODY[variant]}`}>
+        <span ref={photoRef} className={`relative block overflow-hidden bg-chalk-200 ${PHOTO[variant]}`}>
           {photo ? (
             <img src={photo.src} alt={photo.alt} loading="lazy" className="size-full object-cover transition-transform duration-(--duration-slow) ease-out group-hover/card:scale-[1.03]" />
           ) : (
@@ -79,7 +89,7 @@ export function PetCard({ pet, photo, zoneLabel, variant = 'catalogo', status, o
           )}
         </span>
         <span className={`flex min-w-0 flex-col gap-1 ${variant === 'catalogo' || overlay ? 'p-4' : ''}`}>
-          {!overlay && <span className="truncate font-display text-xl font-semibold tracking-tight text-plum">{pet.name}</span>}
+          {!overlay && <span ref={titleRef} className="block truncate font-display text-xl font-semibold tracking-tight text-plum">{pet.name}</span>}
           {!overlay && <span className="text-hint font-medium text-ink-soft">{summary}</span>}
           <span className="flex items-center gap-1 text-sm text-ink-soft">
             <MapPin aria-hidden size={16} className="shrink-0" />

@@ -1,6 +1,8 @@
 import { PawPrint } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
 import { useState, type KeyboardEvent } from 'react';
-import { useNavigate, useOutletContext } from 'react-router-dom';
+import { useOutletContext } from 'react-router-dom';
+import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
 import { CoverFlow } from '../../components/CoverFlow';
@@ -36,7 +38,7 @@ let helpShown = false;
 /** Exploration: the queue of pets in a Cover Flow, decided one by one (RF-010, RN-017, D-31). */
 export function ExplorationView({ favorites = favoriteService, adoption = adoptionService }: ExplorationViewProps) {
   const { result, filters, clear, petPath, catalogPath, requestsPath } = useOutletContext<BrowseOutletContext>();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const userId = useSession().userId ?? '';
   const { passed, pass } = usePassedPets();
   const liked = useFavoritePetIds(userId);
@@ -129,7 +131,7 @@ export function ExplorationView({ favorites = favoriteService, adoption = adopti
 
   return (
     <div className="on-dark flex flex-col items-center gap-4 rounded-card bg-plum-900 px-4 py-6 text-chalk" style={{ backgroundImage: 'radial-gradient(circle at 50% 35%, var(--color-plum) 0%, transparent 60%)' }}>
-      {toast && (
+      <AnimatePresence>{toast && (
         <div className="w-full max-w-md">
           <Toast
             tone="exito"
@@ -138,7 +140,7 @@ export function ExplorationView({ favorites = favoriteService, adoption = adopti
             onDismiss={() => setToast(null)}
           />
         </div>
-      )}
+      )}</AnimatePresence>
       {refusal && (
         <div className="w-full max-w-md">
           <Banner tone="error" onDismiss={() => setRefusal(null)} dismissLabel={es.adopt.dismissError}>
@@ -146,11 +148,11 @@ export function ExplorationView({ favorites = favoriteService, adoption = adopti
           </Banner>
         </div>
       )}
-      {announcement && (
+      <AnimatePresence>{announcement && (
         <div className="w-full max-w-md">
           <Toast tone="info" message={announcement} onDismiss={() => setAnnouncement(null)} />
         </div>
-      )}
+      )}</AnimatePresence>
 
       <div className="relative w-full">
         <CoverFlow
@@ -204,14 +206,14 @@ export function ExplorationView({ favorites = favoriteService, adoption = adopti
           </Button>
         </>
       )}
-      {asking && active && (
+      <AnimatePresence>{asking && active && (
         <RequestDialog
           petName={active.name}
           ownerName={users.find((u) => u.id === active.ownerId)?.name ?? ''}
           onConfirm={confirmRequest}
           onCancel={() => setAsking(false)}
         />
-      )}
+      )}</AnimatePresence>
     </div>
   );
 }

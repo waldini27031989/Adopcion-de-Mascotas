@@ -60,7 +60,7 @@ export function FieldMessages({ hint, hintId, error, errorId }: FieldMessagesPro
         </p>
       )}
       {error && (
-        <p id={errorId} className="flex items-start gap-1 text-hint font-medium text-danger">
+        <p id={errorId} className="animate-message-in flex items-start gap-1 text-hint font-medium text-danger">
           <CircleAlert aria-hidden size={16} className="mt-0.5 shrink-0" />
           {error}
         </p>

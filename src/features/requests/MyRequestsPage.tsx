@@ -1,6 +1,6 @@
 import { Send } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { Button } from '../../components/Button';
 import { ContactCard } from '../../components/ContactCard';
 import { EmptyState } from '../../components/EmptyState';
@@ -30,7 +30,7 @@ const FILTERS: Filter[] = ['all', 'pending', 'accepted'];
 /** «Mis solicitudes»: state of each request and, only when accepted, the owner's contact (RF-019, RN-006). */
 export function MyRequestsPage({ explorePath, petPath, notices = noticeService }: MyRequestsPageProps) {
   const { userId } = useSession();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const items = useMyRequests(userId ?? '');
   const unseen = useRequesterNoticeIds(userId ?? '');
   const [filter, setFilter] = useState<Filter>('all');

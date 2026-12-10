@@ -51,11 +51,17 @@
   --shadow-overlay: 0 4px 8px rgb(26 20 44 / 0.08), 0 32px 64px -24px rgb(26 20 44 / 0.6);
   --shadow-press: 0 1px 0 rgb(26 20 44 / 0.25);
 
-  /* Motion: three durations and one curve (VD-20). */
+  /* Motion: durations and curves (VD-20, extended by VD-21). */
   --duration-fast: 120ms;
   --duration-base: 180ms;
   --duration-slow: 280ms;
+  --duration-enter: 360ms;
+  --duration-exit: 200ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* A pre-sampled spring that settles with a slight overshoot (same feel as the JS springs in src/motion). */
+  --ease-spring: linear(0, 0.42 9%, 0.9 20%, 1.06 30%, 1.02 42%, 0.99 58%, 1);
 
   --container-page: 1280px;
 }
@@ -132,6 +138,69 @@
 
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(12px); }
+}
+
+/* Screen changes (VD-21): only <main> crossfades with a short rise; the bar stays still. */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes page-out {
+  to { opacity: 0; }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(page) {
+  animation: page-out var(--duration-exit) var(--ease-in) both;
+}
+::view-transition-new(page) {
+  animation: page-in var(--duration-enter) var(--ease-out) both;
+}
+
+/* The card photo and name travel to the profile; the group animates size and position. */
+::view-transition-group(pet-photo),
+::view-transition-group(pet-title) {
+  animation-duration: var(--duration-enter);
+  animation-timing-function: var(--ease-out);
+}
+/* The two photos have different proportions: crop both instead of stretching. */
+::view-transition-old(pet-photo),
+::view-transition-new(pet-photo) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+/* Dialogs (VD-21): a sheet rises on mobile; the centered panel settles with a slight spring. */
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.94); }
+}
+
+@utility animate-sheet-in {
+  animation: sheet-in var(--duration-enter) var(--ease-out);
+}
+@utility animate-dialog-in {
+  animation: dialog-in var(--duration-enter) var(--ease-spring);
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+}
+@utility animate-toast-in {
+  animation: toast-in var(--duration-enter) var(--ease-spring);
+}
+
+@keyframes message-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+@utility animate-message-in {
+  animation: message-in var(--duration-base) var(--ease-out);
 }
 
 @utility animate-fade-in {

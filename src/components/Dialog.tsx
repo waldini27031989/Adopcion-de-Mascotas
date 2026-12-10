@@ -1,6 +1,9 @@
 import { X, type LucideIcon } from 'lucide-react';
-import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import { animate, useIsPresent, useMotionValue } from 'motion/react';
+import * as m from 'motion/react-m';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { releaseVelocity, springs, useReducedMotionPreference } from '../motion';
 
 interface DialogProps {
   title: string;
@@ -14,15 +17,28 @@ interface DialogProps {
   children: ReactNode;
 }
 
+/** Pixels, or flick speed in px/s, past which a pulled-down sheet closes instead of springing back. */
+const SHEET_CLOSE_DISTANCE = 120;
+const SHEET_CLOSE_VELOCITY = 600;
+const EXIT = { duration: 0.2, ease: [0.4, 0, 1, 1] as const };
+
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
 /**
  * Modal dialog: a bottom sheet on mobile and a centered panel on larger screens (04 §9.1).
  * Moves focus inside, traps Tab, closes with Esc and returns focus to what opened it.
+ * It enters with CSS; to leave with an animation the caller wraps it in `AnimatePresence`. On mobile
+ * the sheet can also be pulled down by its header to close it (VD-21).
  */
 export function Dialog({ title, closeLabel, onClose, icon: Icon, tone = 'default', children }: DialogProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
+  const present = useIsPresent();
+  const reduced = useReducedMotionPreference();
+  const y = useMotionValue(0);
+  const pull = useRef<{ startY: number; samples: Array<[number, number]> } | null>(null);
+  // Read once: a sheet on narrow screens, a centered panel on wide ones.
+  const [wide] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 768px)').matches);
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
@@ -53,19 +69,52 @@ export function Dialog({ title, closeLabel, onClose, icon: Icon, tone = 'default
     }
   }
 
+  function pullStart(event: PointerEvent<HTMLElement>) {
+    if (wide || reduced || (event.target as HTMLElement).closest('button')) return;
+    pull.current = { startY: event.clientY, samples: [[event.timeStamp, event.clientY]] };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  }
+
+  function pullMove(event: PointerEvent<HTMLElement>) {
+    const gesture = pull.current;
+    if (!gesture) return;
+    gesture.samples.push([event.timeStamp, event.clientY]);
+    if (gesture.samples.length > 5) gesture.samples.shift();
+    // Pulling up resists; pulling down follows the finger.
+    const delta = event.clientY - gesture.startY;
+    y.set(delta > 0 ? delta : delta * 0.2);
+  }
+
+  function pullEnd(event: PointerEvent<HTMLElement>) {
+    const gesture = pull.current;
+    pull.current = null;
+    if (!gesture) return;
+    const velocity = releaseVelocity(gesture.samples, event.timeStamp);
+    if (y.get() > SHEET_CLOSE_DISTANCE || velocity > SHEET_CLOSE_VELOCITY) onClose();
+    else animate(y, 0, { ...springs.sheet, velocity });
+  }
+
   return createPortal(
-    <div
-      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-plum-900/60 backdrop-blur-sm md:items-center md:p-6"
+    <m.div
+      className={`animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-plum-900/60 backdrop-blur-sm md:items-center md:p-6 ${present ? '' : 'pointer-events-none'}`}
       onKeyDown={onKeyDown}
+      exit={{ opacity: 0, transition: reduced ? { duration: 0.01 } : EXIT }}
     >
-      <div
+      <m.div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="animate-rise-in max-h-full w-full overflow-y-auto rounded-t-sheet bg-surface p-6 shadow-overlay md:max-w-md md:rounded-sheet"
+        style={{ y }}
+        exit={reduced ? { opacity: 0, transition: { duration: 0.01 } } : wide ? { opacity: 0, y: 12, scale: 0.97, transition: EXIT } : { y: '100%', transition: EXIT }}
+        className="animate-sheet-in md:animate-dialog-in max-h-full w-full overflow-y-auto rounded-t-sheet bg-surface p-6 shadow-overlay md:max-w-md md:rounded-sheet"
       >
-        <div className="mb-4 flex items-start justify-between gap-4 border-b border-chalk-200 pb-3">
+        <div
+          onPointerDown={pullStart}
+          onPointerMove={pullMove}
+          onPointerUp={pullEnd}
+          onPointerCancel={pullEnd}
+          className="mb-4 flex touch-none items-start justify-between gap-4 border-b border-chalk-200 pb-3 md:touch-auto">
           <div className="flex items-start gap-3">
             {Icon && (
               <span
@@ -89,8 +138,8 @@ export function Dialog({ title, closeLabel, onClose, icon: Icon, tone = 'default
           </button>
         </div>
         {children}
-      </div>
-    </div>,
+      </m.div>
+    </m.div>,
     document.body,
   );
 }

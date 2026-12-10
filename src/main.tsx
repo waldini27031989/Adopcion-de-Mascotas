@@ -1,3 +1,4 @@
+import { LazyMotion } from 'motion/react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter } from 'react-router-dom';
@@ -26,9 +27,13 @@ if (bootstrap(persistence) === 'corrupt') {
   persistence.startSync(); // one `storage` listener for the whole tab (RF-020)
   root.render(
     <StrictMode>
-      <HashRouter>
-        <App db={persistence} session={session} auth={authService} />
-      </HashRouter>
+      {/* Motion features load once here; components use the lightweight `m` elements (VD-21). */}
+      <LazyMotion features={() => import('./motionFeatures').then((module) => module.default)} strict>
+        {/* Router updates are applied at once so a view transition can capture the new screen. */}
+        <HashRouter useTransitions={false}>
+          <App db={persistence} session={session} auth={authService} />
+        </HashRouter>
+      </LazyMotion>
     </StrictMode>,
   );
 }

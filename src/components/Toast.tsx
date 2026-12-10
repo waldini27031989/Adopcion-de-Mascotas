@@ -1,4 +1,5 @@
 import { CircleAlert, CircleCheck, Info, X } from 'lucide-react';
+import * as m from 'motion/react-m';
 import { es } from '../i18n/es';
 
 type Tone = 'exito' | 'info' | 'error';
@@ -16,13 +17,17 @@ interface ToastProps {
   onDismiss?: () => void;
 }
 
-/** Brief confirmation. Only the look: how it appears and disappears belongs to the first screen that uses it. */
+/**
+ * Brief confirmation. It enters with CSS and leaves with a short slide and fade when the caller wraps
+ * it in `AnimatePresence` (VD-21).
+ */
 export function Toast({ tone = 'info', message, action, onDismiss }: ToastProps) {
   const { icon: Icon, color } = TONES[tone];
   return (
-    <div
+    <m.div
       role={tone === 'error' ? 'alert' : 'status'}
-      className="on-dark animate-rise-in flex items-center gap-3 rounded-control bg-ink p-3 text-chalk shadow-overlay"
+      exit={{ opacity: 0, y: 8, transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } }}
+      className="on-dark animate-toast-in flex items-center gap-3 rounded-control bg-ink p-3 text-chalk shadow-overlay"
     >
       <Icon aria-hidden size={20} className={`shrink-0 ${color}`} />
       <p className="flex-1 font-medium">{message}</p>
@@ -45,6 +50,6 @@ export function Toast({ tone = 'info', message, action, onDismiss }: ToastProps)
           <X aria-hidden size={20} />
         </button>
       )}
-    </div>
+    </m.div>
   );
 }

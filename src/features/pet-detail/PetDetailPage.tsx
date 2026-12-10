@@ -1,6 +1,8 @@
 import { MapPin, PawPrint } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
 import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
 import { ContactCard } from '../../components/ContactCard';
@@ -20,6 +22,7 @@ import { useFavoritePetIds } from '../../hooks/useFavorites';
 import { usePetDetail } from '../../hooks/usePets';
 import { es } from '../../i18n/es';
 import { photoUrl } from '../../lib/assetUrl';
+import { SHARED_TITLE } from '../../motion/viewTransition';
 import { adoptionService, favoriteService, type AdoptionService, type FavoriteService } from '../../services';
 import { RequestDialog } from '../requests/RequestDialog';
 
@@ -48,7 +51,7 @@ function traits(pet: PublicPet): Array<{ key: TraitKey; value: string }> {
 /** Full profile of one pet with its photos, data, request state and the contact when allowed (RF-009). */
 export function PetDetailPage({ catalogPath, service = adoptionService, favorites = favoriteService }: PetDetailPageProps) {
   const { id } = useParams();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const { userId } = useSession();
   const detail = usePetDetail(id, userId ?? '');
   const liked = useFavoritePetIds(userId ?? '');
@@ -91,7 +94,7 @@ export function PetDetailPage({ catalogPath, service = adoptionService, favorite
     <article className="flex flex-col gap-6">
       <TextLink to={catalogPath}>← {es.petDetail.back}</TextLink>
       {!pet.available && <Banner tone="warning">{es.petDetail.unavailable}</Banner>}
-      {sent && <Toast tone="exito" message={sent} onDismiss={() => setSent(null)} />}
+      <AnimatePresence>{sent && <Toast tone="exito" message={sent} onDismiss={() => setSent(null)} />}</AnimatePresence>
       {refusal && (
         <Banner tone="error" onDismiss={() => setRefusal(null)} dismissLabel={es.adopt.dismissError}>
           {refusal}
@@ -122,7 +125,9 @@ export function PetDetailPage({ catalogPath, service = adoptionService, favorite
 
         <aside className="flex flex-col gap-4">
           <header className="flex flex-col gap-2">
-            <h1 className={pageTitleClass}>{pet.name}</h1>
+            <h1 className={pageTitleClass} style={{ viewTransitionName: SHARED_TITLE }}>
+              {pet.name}
+            </h1>
             <p className="font-medium">{summary}</p>
             <p className="flex items-center gap-1 text-ink-soft">
               <MapPin aria-hidden size={18} />
@@ -162,9 +167,9 @@ export function PetDetailPage({ catalogPath, service = adoptionService, favorite
           </section>
         </aside>
       </div>
-      {asking && (
+      <AnimatePresence>{asking && (
         <RequestDialog petName={pet.name} ownerName={ownerName} onConfirm={confirmRequest} onCancel={() => setAsking(false)} />
-      )}
+      )}</AnimatePresence>
     </article>
   );
 }

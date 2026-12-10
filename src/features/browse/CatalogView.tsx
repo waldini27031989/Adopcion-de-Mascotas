@@ -1,4 +1,5 @@
-import { useNavigate, useOutletContext } from 'react-router-dom';
+import { useOutletContext } from 'react-router-dom';
+import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { PetActions } from '../../components/PetActions';
 import { PetCard } from '../../components/PetCard';
 import { stagger } from '../../components/surfaces';
@@ -23,7 +24,7 @@ export type BrowseOutletContext = BrowseState & {
 /** Catalog of available pets as cards (RF-008). */
 export function CatalogView({ favorites = favoriteService }: { /** Replaceable in tests. */ favorites?: FavoriteService }) {
   const { result, filters, clear, petPath } = useOutletContext<BrowseOutletContext>();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const covers = useCoverPhotos();
   const { userId } = useSession();
   const liked = useFavoritePetIds(userId ?? '');

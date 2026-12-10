@@ -1,6 +1,8 @@
 import { ImageOff } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
 import { useState } from 'react';
 import { es } from '../i18n/es';
+import { SHARED_PHOTO } from '../motion/viewTransition';
 import { Dialog } from './Dialog';
 
 export interface GalleryPhoto {
@@ -34,6 +36,7 @@ export function PhotoGallery({ photos }: { photos: readonly GalleryPhoto[] }) {
           aria-label={es.gallery.enlarge}
           onClick={() => setEnlarged(true)}
           className="block w-full overflow-hidden rounded-card bg-chalk-200 shadow-card"
+          style={{ viewTransitionName: SHARED_PHOTO }}
         >
           <img src={current.src} alt={current.alt} className="aspect-[4/3] w-full object-cover" />
         </button>
@@ -62,11 +65,11 @@ export function PhotoGallery({ photos }: { photos: readonly GalleryPhoto[] }) {
           ))}
         </ul>
       )}
-      {enlarged && (
+      <AnimatePresence>{enlarged && (
         <Dialog title={current.alt} closeLabel={es.gallery.close} onClose={() => setEnlarged(false)}>
           <img src={current.src} alt={current.alt} className="max-h-[75vh] w-full object-contain" />
         </Dialog>
-      )}
+      )}</AnimatePresence>
     </div>
   );
 }

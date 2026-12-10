@@ -1,6 +1,8 @@
 import { Clock, PawPrint, Pencil, Plus, TriangleAlert } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
 import { NoticeBadge } from '../../components/NoticeBadge';
@@ -33,7 +35,7 @@ interface MyPetsPageProps {
 /** «Mis mascotas»: every pet of the user with its state, and the availability switch (RF-006, RF-007). */
 export function MyPetsPage({ publishPath, editPath, requestsPath, service = petService }: MyPetsPageProps) {
   const { user } = useSession();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const location = useLocation();
   const [notice, setNotice] = useState<string | null>(
     (location.state as { notice?: string } | null)?.notice ?? null,
@@ -71,7 +73,7 @@ export function MyPetsPage({ publishPath, editPath, requestsPath, service = petS
         </Button>
       </div>
 
-      {notice && <Toast tone="exito" message={notice} onDismiss={() => setNotice(null)} />}
+      <AnimatePresence>{notice && <Toast tone="exito" message={notice} onDismiss={() => setNotice(null)} />}</AnimatePresence>
       {error && (
         <Banner tone="error" onDismiss={() => setError(null)} dismissLabel={es.myPets.dismissError}>
           {error}
@@ -131,7 +133,7 @@ export function MyPetsPage({ publishPath, editPath, requestsPath, service = petS
         </ul>
       )}
 
-      {confirming && (
+      <AnimatePresence>{confirming && (
         <Dialog title={es.myPets.confirmTitle(confirming.pet.name)} closeLabel={es.myPets.closeDialog} onClose={() => setConfirming(null)} icon={TriangleAlert} tone="danger">
           <p className="mb-6">{es.myPets.confirmBody(confirming.pendingCount)}</p>
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
@@ -143,7 +145,7 @@ export function MyPetsPage({ publishPath, editPath, requestsPath, service = petS
             </Button>
           </div>
         </Dialog>
-      )}
+      )}</AnimatePresence>
     </section>
   );
 }

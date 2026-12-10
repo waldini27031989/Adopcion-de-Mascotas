@@ -1,4 +1,5 @@
 import { RotateCcw } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
@@ -75,7 +76,7 @@ export function RestoreDemoButton({ onRestored, className = '' }: { onRestored?:
         <RotateCcw aria-hidden size={16} />
         {es.restore.open}
       </button>
-      {open && <RestoreDemoDialog onClose={() => setOpen(false)} onRestored={onRestored} />}
+      <AnimatePresence>{open && <RestoreDemoDialog onClose={() => setOpen(false)} onRestored={onRestored} />}</AnimatePresence>
     </>
   );
 }

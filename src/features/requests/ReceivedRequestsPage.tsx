@@ -1,6 +1,8 @@
 import { CircleX, PartyPopper, PawPrint } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
 import { Dialog } from '../../components/Dialog';
@@ -28,7 +30,7 @@ type Pending = { kind: 'accept' | 'reject'; item: ReceivedRequest };
 /** Requests received on one pet, with accept and reject (RF-015 to RF-018). Only the owner gets here (RN-012). */
 export function ReceivedRequestsPage({ myPetsPath, adoption = adoptionService, notices = noticeService }: ReceivedRequestsPageProps) {
   const { id } = useParams();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const { userId } = useSession();
   const data = useReceivedRequests(id, userId ?? '');
   const [tab, setTab] = useState<Tab>('pending');
@@ -77,7 +79,7 @@ export function ReceivedRequestsPage({ myPetsPath, adoption = adoptionService, n
       <TextLink to={myPetsPath}>← {es.received.back}</TextLink>
       <h1 className={pageTitleClass}>{es.received.title(pet.name)}</h1>
 
-      {done && <Toast tone="exito" message={done} onDismiss={() => setDone(null)} />}
+      <AnimatePresence>{done && <Toast tone="exito" message={done} onDismiss={() => setDone(null)} />}</AnimatePresence>
       {problem && (
         <Banner tone="warning" onDismiss={() => setProblem(null)} dismissLabel={es.received.dismiss}>
           {problem}
@@ -117,6 +119,7 @@ export function ReceivedRequestsPage({ myPetsPath, adoption = adoptionService, n
         </ul>
       )}
 
+      <AnimatePresence>
       {confirming && (
         <ConfirmResolve
           pending={confirming}
@@ -126,6 +129,7 @@ export function ReceivedRequestsPage({ myPetsPath, adoption = adoptionService, n
           onConfirm={() => resolve(confirming)}
         />
       )}
+      </AnimatePresence>
     </section>
   );
 }
