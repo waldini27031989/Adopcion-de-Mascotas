@@ -57,6 +57,17 @@
     outline-color: var(--color-lime);
   }
 
+  /* Browser surfaces themed from the palette. */
+  ::selection {
+    background-color: var(--color-lime);
+    color: var(--color-plum);
+  }
+
+  /* Soften the OpenStreetMap tiles so the map sits inside the palette. */
+  .leaflet-tile-pane {
+    filter: saturate(0.6) contrast(0.95);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -76,6 +87,22 @@
 
 @keyframes shimmer {
   to { background-position: -200% 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@utility animate-fade-in {
+  animation: fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility animate-rise-in {
+  animation: rise-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @utility animate-heart-pop {

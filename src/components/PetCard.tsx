@@ -19,6 +19,8 @@ interface PetCardProps {
   onOpen: () => void;
   /** Controls that sit over the card, such as the like heart. Kept outside the open button. */
   actions?: ReactNode;
+  /** Drops border, shadow and radius when a parent container already frames the card. */
+  flush?: boolean;
 }
 
 const FRAME: Record<PetCardVariant, string> = {
@@ -47,7 +49,7 @@ const PHOTO: Record<PetCardVariant, string> = {
  * The one pet card of every view (RNF-024): only the size changes, not the behavior.
  * It receives `PublicPet`, so the owner's contact can never be rendered here (02 §3).
  */
-export function PetCard({ pet, photo, zoneLabel, variant = 'catalogo', status, onOpen, actions }: PetCardProps) {
+export function PetCard({ pet, photo, zoneLabel, variant = 'catalogo', status, onOpen, actions, flush = false }: PetCardProps) {
   const overlay = variant === 'coverflow';
   // Availability is shown when it is bad news (04 §10.2) or in list rows; a request state overrides it.
   const availability: StatusKind = pet.available ? 'available' : 'unavailable';
@@ -56,7 +58,11 @@ export function PetCard({ pet, photo, zoneLabel, variant = 'catalogo', status, o
 
   return (
     <article
-      className={`relative flex overflow-hidden rounded-card border border-chalk-300 bg-white shadow-card transition-shadow hover:shadow-lift ${FRAME[variant]}`}
+      className={`relative flex overflow-hidden bg-white ${
+        flush
+          ? ''
+          : 'rounded-card border border-chalk-300 shadow-card transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-lift'
+      } ${FRAME[variant]}`}
     >
       <button type="button" onClick={onOpen} className={`flex min-w-0 flex-1 text-left ${BODY[variant]}`}>
         <span className={`relative block overflow-hidden bg-chalk-200 ${PHOTO[variant]}`}>
@@ -76,8 +82,8 @@ export function PetCard({ pet, photo, zoneLabel, variant = 'catalogo', status, o
           )}
         </span>
         <span className={`flex min-w-0 flex-col gap-1 ${variant === 'catalogo' || overlay ? 'p-3' : ''}`}>
-          {!overlay && <span className="truncate font-display text-xl font-semibold text-plum">{pet.name}</span>}
-          {!overlay && <span className="text-sm font-medium">{summary}</span>}
+          {!overlay && <span className="truncate font-display text-xl font-semibold tracking-tight text-plum">{pet.name}</span>}
+          {!overlay && <span className="text-base font-medium">{summary}</span>}
           <span className="flex items-center gap-1 text-sm text-ink-soft">
             <MapPin aria-hidden size={16} className="shrink-0" />
             <span className="truncate">{zoneLabel}</span>

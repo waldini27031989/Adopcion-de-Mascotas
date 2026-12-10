@@ -51,7 +51,7 @@ export function Dialog({ title, closeLabel, onClose, children }: DialogProps) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-plum-900/70 md:items-center md:p-6"
+      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-plum-900/70 md:items-center md:p-6"
       onKeyDown={onKeyDown}
     >
       <div
@@ -59,17 +59,17 @@ export function Dialog({ title, closeLabel, onClose, children }: DialogProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="max-h-full w-full overflow-y-auto rounded-t-card bg-chalk p-6 shadow-lift md:max-w-md md:rounded-card"
+        className="animate-rise-in max-h-full w-full overflow-y-auto rounded-t-card bg-chalk p-6 shadow-lift md:max-w-md md:rounded-card"
       >
-        <div className="mb-4 flex items-start justify-between gap-4">
-          <h2 id={titleId} className="font-display text-2xl font-semibold text-plum">
+        <div className="mb-4 flex items-start justify-between gap-4 border-b border-chalk-300 pb-3">
+          <h2 id={titleId} className="font-display text-2xl font-semibold tracking-tight text-plum">
             {title}
           </h2>
           <button
             type="button"
             aria-label={closeLabel}
             onClick={onClose}
-            className="-mr-2 -mt-2 flex size-11 shrink-0 items-center justify-center rounded-full text-plum hover:bg-plum-100"
+            className="-mr-2 -mt-2 flex size-11 shrink-0 items-center justify-center rounded-full text-plum transition-colors hover:bg-plum-100"
           >
             <X aria-hidden size={20} />
           </button>

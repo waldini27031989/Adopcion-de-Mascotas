@@ -167,7 +167,7 @@ export function PetForm({ initial, initialPhotos = [], submitLabel, onConflict, 
 
       <div className="grid gap-6 md:grid-cols-2 md:items-start">
         <section className="grid gap-3 md:col-start-2 md:row-span-4 md:row-start-1">
-          <h2 className="font-display text-xl font-bold text-plum">1 · {es.petForm.sections.photos}</h2>
+          <h2 className="font-display text-xl font-bold text-plum">{es.petForm.sections.photos}</h2>
           <PhotoUploader
             photos={photos}
             onChange={(next) => {
@@ -179,7 +179,7 @@ export function PetForm({ initial, initialPhotos = [], submitLabel, onConflict, 
         </section>
 
         <section className="grid gap-4 md:col-start-1">
-          <h2 className="font-display text-xl font-bold text-plum">2 · {es.petForm.sections.about}</h2>
+          <h2 className="font-display text-xl font-bold text-plum">{es.petForm.sections.about}</h2>
           <Field
             label={es.petForm.fields.name}
             required
@@ -230,7 +230,7 @@ export function PetForm({ initial, initialPhotos = [], submitLabel, onConflict, 
         </section>
 
         <section className="grid gap-4 md:col-start-1">
-          <h2 className="font-display text-xl font-bold text-plum">3 · {es.petForm.sections.where}</h2>
+          <h2 className="font-display text-xl font-bold text-plum">{es.petForm.sections.where}</h2>
           <ZoneCombobox
             label={es.petForm.fields.zone}
             required
@@ -245,7 +245,7 @@ export function PetForm({ initial, initialPhotos = [], submitLabel, onConflict, 
         </section>
 
         <section className="grid gap-4 md:col-start-1">
-          <h2 className="font-display text-xl font-bold text-plum">4 · {es.petForm.sections.contact}</h2>
+          <h2 className="font-display text-xl font-bold text-plum">{es.petForm.sections.contact}</h2>
           <p className="text-sm font-medium text-ink-soft">{es.petForm.contactHint}</p>
           <Field
             label={es.petForm.fields.contactName}
@@ -272,7 +272,7 @@ export function PetForm({ initial, initialPhotos = [], submitLabel, onConflict, 
 
         <details className="grid gap-4 md:col-start-1">
           <summary className="min-h-11 cursor-pointer font-display text-xl font-bold text-plum">
-            5 · {es.petForm.sections.details}
+            {es.petForm.sections.details}
           </summary>
           <div className="mt-3 grid gap-4">
             <Select

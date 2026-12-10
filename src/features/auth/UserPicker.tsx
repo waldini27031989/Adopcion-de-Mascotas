@@ -1,3 +1,4 @@
+import { ChevronRight } from 'lucide-react';
 import type { User } from '../../domain/types';
 import { es } from '../../i18n/es';
 
@@ -20,11 +21,11 @@ export function UserPicker({ users, petCounts, onPick }: UserPickerProps) {
             <button
               type="button"
               onClick={() => onPick(user)}
-              className="flex min-h-14 w-full items-center gap-3 rounded-control border border-chalk-300 bg-white p-3 text-left shadow-card transition-shadow hover:shadow-lift"
+              className="group flex min-h-14 w-full items-center gap-3 rounded-control border border-chalk-300 bg-white p-3 text-left shadow-card transition-[box-shadow,transform] duration-200 hover:-translate-y-px hover:shadow-lift"
             >
               <span
                 aria-hidden
-                className="flex size-10 shrink-0 items-center justify-center rounded-full bg-plum font-display text-lg font-extrabold text-lime"
+                className="flex size-10 shrink-0 items-center justify-center rounded-full bg-plum font-display text-lg font-extrabold text-lime ring-lime transition-shadow group-hover:ring-2 group-hover:ring-offset-2"
               >
                 {user.name.charAt(0).toUpperCase()}
               </span>
@@ -34,6 +35,7 @@ export function UserPicker({ users, petCounts, onPick }: UserPickerProps) {
                   {count === 0 ? es.auth.noPets : es.auth.petCount(count)}
                 </span>
               </span>
+              <ChevronRight aria-hidden size={20} className="ml-auto text-plum-300" />
             </button>
           </li>
         );

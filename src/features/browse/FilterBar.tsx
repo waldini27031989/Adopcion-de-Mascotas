@@ -39,7 +39,7 @@ export function FilterBar({ value, onChange, aggregations, resultCount }: Filter
   const chips = activeChips(value);
   const options = <T extends string>(values: readonly T[], labels: Record<T, string>, counts: Record<string, number>) => [
     { value: ALL, label: es.explore.filters.all },
-    ...values.map((item) => ({ value: item, label: es.explore.filters.option(labels[item], counts[item] ?? 0) })),
+    ...values.map((item) => ({ value: item, label: es.explore.filters.option(labels[item], counts[item] ?? 0), muted: (counts[item] ?? 0) === 0 })),
   ];
 
   return (

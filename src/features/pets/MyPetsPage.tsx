@@ -1,4 +1,4 @@
-import { PawPrint, Plus } from 'lucide-react';
+import { PawPrint, Pencil, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Banner } from '../../components/Banner';
@@ -91,20 +91,21 @@ export function MyPetsPage({ publishPath, editPath, requestsPath, service = petS
             const zone = getZoneById(pet.zoneId);
             const state = pet.available ? es.petStatus.available : es.petStatus.unavailable;
             return (
-              <li key={pet.id} className="flex flex-col gap-2">
+              <li key={pet.id} className="flex flex-col overflow-hidden rounded-card border border-chalk-300 bg-white shadow-card">
                 <PetCard
                   variant="fila"
+                  flush
                   pet={toPublicPet(pet)}
                   photo={cover ? { src: photoUrl(cover), alt: cover.alt } : null}
                   zoneLabel={zone ? toTitleCase(zone.name) : ''}
                   onOpen={() => navigate(editPath(pet.id))}
                 />
-                <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-chalk-200 bg-chalk/60 px-3 py-2">
                   <p className={`flex items-center gap-2 ${pendingCount > 0 ? 'font-bold text-plum' : 'text-ink-soft'}`}>
                     {es.myPets.pending(pendingCount)}
                     <NoticeBadge count={unseen.get(pet.id) ?? 0} />
                   </p>
-                  <TextLink to={requestsPath(pet.id)} aria-label={es.myPets.viewRequestsFor(pet.name)}>
+                  <TextLink to={requestsPath(pet.id)} variant="action" aria-label={es.myPets.viewRequestsFor(pet.name)}>
                     {es.myPets.viewRequests}
                   </TextLink>
                   <Switch
@@ -113,7 +114,10 @@ export function MyPetsPage({ publishPath, editPath, requestsPath, service = petS
                     checked={pet.available}
                     onChange={(checked) => toggle(item, checked)}
                   />
-                  <TextLink to={editPath(pet.id)}>{es.myPets.edit}</TextLink>
+                  <TextLink to={editPath(pet.id)} variant="ghost">
+                    <Pencil aria-hidden size={18} />
+                    {es.myPets.edit}
+                  </TextLink>
                 </div>
               </li>
             );

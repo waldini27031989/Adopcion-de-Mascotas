@@ -10,8 +10,8 @@ export interface ControlProps {
 
 /** Shared control look: 44 px high, plum border, danger border when invalid (04 §6). */
 export const controlClass = (error?: string) =>
-  `min-h-11 rounded-control bg-white px-3 text-base text-ink placeholder:text-ink-soft ${
-    error ? 'border-2 border-danger' : 'border-[1.5px] border-plum-300'
+  `min-h-11 rounded-control bg-white px-3 text-base text-ink transition-colors placeholder:text-ink-soft ${
+    error ? 'border-2 border-danger' : 'border-[1.5px] border-plum-300 hover:border-plum-500 focus-visible:border-plum'
   }`;
 
 interface FieldShellProps {
@@ -32,7 +32,7 @@ export function FieldShell({ label, hint, error, required, children }: FieldShel
 
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="font-bold">
+      <label htmlFor={id} className="font-semibold text-plum">
         {label}
         {required && <span aria-hidden> *</span>}
       </label>
