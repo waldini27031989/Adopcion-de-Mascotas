@@ -1,6 +1,6 @@
-import { PawPrint } from 'lucide-react';
+import { Heart, Maximize2, Minimize2, PawPrint, X } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
-import { useState, type KeyboardEvent } from 'react';
+import { useEffect, useState, type KeyboardEvent } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { Banner } from '../../components/Banner';
@@ -16,7 +16,7 @@ import { useSession } from '../../hooks/sessionContext';
 import { usePassedPets } from '../../hooks/useBrowseFilters';
 import { useFavoritePetIds } from '../../hooks/useFavorites';
 import { useRequestedPetIds } from '../../hooks/useNotices';
-import { useAllPets, useCoverPhotos } from '../../hooks/usePets';
+import { useAllPets, useCoverPhotos, usePhotoCounts } from '../../hooks/usePets';
 import { usePersistenceValue } from '../../hooks/persistenceContext';
 import { es } from '../../i18n/es';
 import { photoUrl } from '../../lib/assetUrl';
@@ -44,6 +44,7 @@ export function ExplorationView({ favorites = favoriteService, adoption = adopti
   const liked = useFavoritePetIds(userId);
   const requested = useRequestedPetIds(userId);
   const covers = useCoverPhotos();
+  const photoCounts = usePhotoCounts();
   const allPets = useAllPets();
   const users = usePersistenceValue((db) => db.users.get());
 
@@ -53,11 +54,29 @@ export function ExplorationView({ favorites = favoriteService, adoption = adopti
   const [toast, setToast] = useState<{ message: string; viewRequests?: boolean } | null>(null);
   const [refusal, setRefusal] = useState<string | null>(null);
   const [help, setHelp] = useState(!helpShown);
+  // Tablet/desktop only: the stage covers the whole window (04 §9.4). Visual only, never persisted.
+  const [immersive, setImmersive] = useState(false);
+  useEffect(() => {
+    if (!immersive) return;
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      // A dialog opened over the stage takes Escape first.
+      if (event.key === 'Escape' && !document.querySelector('[role="dialog"]')) setImmersive(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [immersive]);
+  // Brief «Me gusta» / «Paso» stamp over the stage; `n` restarts the animation on a repeat (04 §5.2).
+  const [stamp, setStamp] = useState<{ kind: 'like' | 'pass'; n: number } | null>(null);
+  useEffect(() => {
+    if (!stamp) return;
+    const timer = setTimeout(() => setStamp(null), 750);
+    return () => clearTimeout(timer);
+  }, [stamp]);
   // Last pet shown at the front: if it disappears because it became unavailable, it is announced (04 §9.4).
   const [front, setFront] = useState<{ id: string; name: string } | null>(null);
   const [announcement, setAnnouncement] = useState<string | null>(null);
 
-  const current = Math.min(index, Math.max(queue.length - 1, 0));
+  const current = Math.min(Number.isFinite(index) ? index : 0, Math.max(queue.length - 1, 0));
   const active = queue[current];
 
   if (active && front?.id !== active.id) setFront({ id: active.id, name: active.name });
@@ -78,13 +97,16 @@ export function ExplorationView({ favorites = favoriteService, adoption = adopti
     if (!active) return;
     pass(active.id);
     setToast(null);
+    setStamp((previous) => ({ kind: 'pass', n: (previous?.n ?? 0) + 1 }));
   }
 
   function handleLike() {
     if (!active) return;
     const outcome = favorites.like(userId, active.id);
-    if (outcome.ok) setToast({ message: es.explore.cards.saved });
-    else setRefusal(es.favorites.refusal[outcome.reason]);
+    if (outcome.ok) {
+      setToast({ message: es.explore.cards.saved });
+      setStamp((previous) => ({ kind: 'like', n: (previous?.n ?? 0) + 1 }));
+    } else setRefusal(es.favorites.refusal[outcome.reason]);
   }
 
   function confirmRequest(message: string) {
@@ -130,82 +152,110 @@ export function ExplorationView({ favorites = favoriteService, adoption = adopti
   }
 
   return (
-    <div className="on-dark flex flex-col items-center gap-4 rounded-card bg-plum-900 px-4 py-6 text-chalk" style={{ backgroundImage: 'radial-gradient(circle at 50% 35%, var(--color-plum) 0%, transparent 60%)' }}>
-      <AnimatePresence>{toast && (
-        <div className="w-full max-w-md">
-          <Toast
-            tone="exito"
-            message={toast.message}
-            action={toast.viewRequests ? { label: es.explore.cards.viewRequests, onClick: () => navigate(requestsPath) } : undefined}
-            onDismiss={() => setToast(null)}
-          />
-        </div>
-      )}</AnimatePresence>
-      {refusal && (
-        <div className="w-full max-w-md">
-          <Banner tone="error" onDismiss={() => setRefusal(null)} dismissLabel={es.adopt.dismissError}>
-            {refusal}
-          </Banner>
-        </div>
-      )}
-      <AnimatePresence>{announcement && (
-        <div className="w-full max-w-md">
-          <Toast tone="info" message={announcement} onDismiss={() => setAnnouncement(null)} />
-        </div>
-      )}</AnimatePresence>
-
-      <div className="relative w-full">
-        <CoverFlow
-          items={queue}
-          getKey={(pet) => pet.id}
-          label={es.explore.cards.label}
-          getLabel={(pet, i, total) => es.explore.cards.slideLabel(i + 1, total, pet.name)}
-          getSelectLabel={(pet) => es.explore.cards.select(pet.name)}
-          activeIndex={current}
-          onActiveChange={move}
-          onKeyDown={handleKeyDown}
-          renderItem={(pet) => {
-            const cover = covers.get(pet.id);
-            const zone = getZoneById(pet.zoneId);
-            return (
-              <PetCard
-                variant="coverflow"
-                pet={pet}
-                photo={cover ? { src: photoUrl(cover), alt: cover.alt } : null}
-                zoneLabel={zone ? toTitleCase(zone.name) : ''}
-                onOpen={() => navigate(petPath(pet.id))}
-              />
-            );
-          }}
-        />
+    <div
+      className={`${immersive ? 'md:fixed md:inset-0 md:z-40 md:max-h-none md:rounded-none md:bg-plum-900 ' : ''}on-dark relative flex min-h-[18rem] flex-1 flex-col gap-1 bg-transparent p-0 text-chalk max-md:-mx-4 max-md:-mb-[2.75rem] md:max-h-[52rem] md:min-h-[max(28rem,min(46rem,calc(100dvh-11rem)))] md:gap-3 md:rounded-card md:bg-plum-900 md:p-4 md:[background-image:radial-gradient(circle_at_50%_40%,var(--color-plum)_0%,transparent_65%)]`}
+    >
+      <button
+        type="button"
+        onClick={() => setImmersive((on) => !on)}
+        aria-pressed={immersive}
+        aria-label={immersive ? es.explore.cards.exitFullscreen : es.explore.cards.enterFullscreen}
+        title={immersive ? es.explore.cards.exitFullscreen : es.explore.cards.enterFullscreen}
+        className="absolute left-4 top-4 z-30 hidden size-12 items-center justify-center rounded-full border border-white/25 bg-plum-900/35 text-chalk backdrop-blur-md hover:bg-plum-900/55 md:inline-flex"
+      >
+        {immersive ? <Minimize2 size={20} aria-hidden /> : <Maximize2 size={20} aria-hidden />}
+      </button>
+      {/* Messages float over the photo so they never change the height of the card. */}
+      <div className="pointer-events-none absolute inset-x-0 top-28 z-30 flex flex-col items-center gap-2 px-4 md:top-20">
+        <AnimatePresence>{toast && (
+          <div className="pointer-events-auto w-full max-w-md">
+            <Toast
+              tone="exito"
+              message={toast.message}
+              action={toast.viewRequests ? { label: es.explore.cards.viewRequests, onClick: () => navigate(requestsPath) } : undefined}
+              onDismiss={() => setToast(null)}
+            />
+          </div>
+        )}</AnimatePresence>
+        {refusal && (
+          <div className="pointer-events-auto w-full max-w-md">
+            <Banner tone="error" onDismiss={() => setRefusal(null)} dismissLabel={es.adopt.dismissError}>
+              {refusal}
+            </Banner>
+          </div>
+        )}
+        <AnimatePresence>{announcement && (
+          <div className="pointer-events-auto w-full max-w-md">
+            <Toast tone="info" message={announcement} onDismiss={() => setAnnouncement(null)} />
+          </div>
+        )}</AnimatePresence>
+        {help && queue.length > 1 && (
+          <p className="rounded-full bg-chalk px-3 py-1 text-sm font-medium text-ink shadow-card">{es.explore.cards.help}</p>
+        )}
       </div>
-      {help && queue.length > 1 && (
-        <p className="rounded-full bg-chalk px-3 py-1 text-sm font-medium text-ink">{es.explore.cards.help}</p>
+
+      {stamp && (
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-30 grid place-items-center">
+          <span
+            key={stamp.n}
+            className={`animate-stamp inline-flex items-center gap-2 rounded-full border-4 px-6 py-3 font-display text-3xl font-extrabold uppercase shadow-overlay ${
+              stamp.kind === 'like' ? 'border-ink bg-lime text-ink' : 'border-chalk bg-plum-900/85 text-chalk'
+            }`}
+          >
+            {stamp.kind === 'like' ? <Heart size={32} className="fill-ink" /> : <X size={32} />}
+            {stamp.kind === 'like' ? es.explore.cards.stampLike : es.explore.cards.stampPass}
+          </span>
+        </div>
       )}
 
-      <p aria-live="polite" className="font-medium sm:hidden">
+      <CoverFlow
+        className="min-h-0 flex-1"
+        items={queue}
+        getKey={(pet) => pet.id}
+        label={es.explore.cards.label}
+        getLabel={(pet, i, total) => es.explore.cards.slideLabel(i + 1, total, pet.name)}
+        getSelectLabel={(pet) => es.explore.cards.select(pet.name)}
+        arrowLabels={{ previous: es.explore.cards.previous, next: es.explore.cards.next }}
+        activeIndex={current}
+        onActiveChange={move}
+        onKeyDown={handleKeyDown}
+        renderItem={(pet, isActive) => {
+          const cover = covers.get(pet.id);
+          const zone = getZoneById(pet.zoneId);
+          return (
+            <PetCard
+              variant="coverflow"
+              pet={pet}
+              photo={cover ? { src: photoUrl(cover), alt: cover.alt } : null}
+              zoneLabel={zone ? toTitleCase(zone.name) : ''}
+              photoCount={photoCounts.get(pet.id)}
+              onOpen={() => navigate(petPath(pet.id))}
+              actions={
+                isActive ? (
+                  <PetActions
+                    layout="row"
+                    petName={pet.name}
+                    liked={false}
+                    onLike={handleLike}
+                    onPass={handlePass}
+                    onAdopt={() => setAsking(true)}
+                  />
+                ) : undefined
+              }
+            />
+          );
+        }}
+      />
+
+      {/* Phones: a pill over the photo, so it takes no height. */}
+      <p aria-live="polite" className="absolute right-3 top-[4.25rem] z-20 rounded-full bg-plum-900/70 px-3 py-1 text-sm font-medium backdrop-blur-sm md:hidden">
         {es.explore.cards.position(current + 1, queue.length)}
       </p>
-      <ol aria-hidden className="hidden gap-2 sm:flex">
+      <ol aria-hidden className="hidden justify-center gap-2 md:flex">
         {queue.map((pet, i) => (
           <li key={pet.id} className={`size-2.5 rounded-full ${i === current ? 'bg-lime' : 'bg-chalk/40'}`} />
         ))}
       </ol>
-
-      {active && (
-        <>
-          <PetActions
-            petName={active.name}
-            liked={false}
-            onLike={handleLike}
-            onPass={handlePass}
-            onAdopt={() => setAsking(true)}
-          />
-          <Button variant="inverse" onClick={() => navigate(petPath(active.id))}>
-            {es.explore.cards.viewProfile} →
-          </Button>
-        </>
-      )}
       <AnimatePresence>{asking && active && (
         <RequestDialog
           petName={active.name}

@@ -195,7 +195,8 @@ describe('live changes and keyboard', () => {
 
   it('opens the profile from «Ver perfil»', async () => {
     renderExploration();
-    await userEvent.click(screen.getByRole('button', { name: new RegExp(es.explore.cards.viewProfile) }));
+    // Every mounted card has its open button; the first one is the card in front.
+    await userEvent.click(screen.getAllByRole('button', { name: new RegExp(es.explore.cards.viewProfile) })[0]!);
     expect(screen.getByText('Perfil')).toBeInTheDocument();
   });
 });

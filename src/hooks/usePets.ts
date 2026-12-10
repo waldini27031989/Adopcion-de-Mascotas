@@ -64,6 +64,16 @@ export function useCoverPhotos(): ReadonlyMap<string, Photo> {
   }, [photos]);
 }
 
+/** Number of photos per pet id, live across tabs. Pets without photos are absent. */
+export function usePhotoCounts(): ReadonlyMap<string, number> {
+  const photos = usePersistenceValue((db) => db.photos.get());
+  return useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const photo of photos) counts.set(photo.petId, (counts.get(photo.petId) ?? 0) + 1);
+    return counts;
+  }, [photos]);
+}
+
 export interface PetDetail {
   /** The pet as this viewer may see it: the contact is only present when they may see it (RN-006). */
   view: PetView;

@@ -325,3 +325,14 @@
     animation: none;
   }
 }
+
+/* Feedback stamp of the exploration («Me gusta» / «Paso»): pops in, holds, fades out (04 §5.2). */
+@keyframes stamp {
+  0% { opacity: 0; transform: scale(0.6) rotate(-10deg); }
+  25% { opacity: 1; transform: scale(1.06) rotate(-6deg); }
+  70% { opacity: 1; transform: scale(1) rotate(-6deg); }
+  100% { opacity: 0; transform: scale(1.04) rotate(-6deg); }
+}
+.animate-stamp {
+  animation: stamp 700ms var(--ease-out) both;
+}
