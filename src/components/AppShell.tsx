@@ -95,7 +95,7 @@ export function AppShell({ userName, navLinks = [], onSignOut, footer, menuFoote
           </div>
         )}
       </header>
-      <main id="contenido" className="mx-auto w-full max-w-page flex-1 pad-safe-x py-6">
+      <main id="contenido" className="mx-auto flex w-full max-w-page flex-1 flex-col pad-safe-x py-6">
         {children}
       </main>
       {footer && !showBar && <footer className="mx-auto w-full max-w-page pad-safe-x pb-6">{footer}</footer>}

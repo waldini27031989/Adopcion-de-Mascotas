@@ -21,7 +21,13 @@ interface FilterProps {
 interface FilterTriggerProps extends FilterProps {
   aggregations: SearchAggregations;
   resultCount: number;
+  /** Icon-only button on a translucent background, for when it floats over the exploration stage. */
+  floating?: boolean;
 }
+
+/** Translucent, icon-only «Filtros» over the exploration stage; the label stays for screen readers. */
+const FLOATING_BUTTON =
+  'size-12 gap-0! border! border-white/25! bg-plum-900/35! px-0! text-chalk! backdrop-blur-md hover:bg-plum-900/55!';
 
 const ALL = '';
 const NO_FILTERS: StoredFilters = { species: null, lifeStage: null, zoneId: null };
@@ -41,7 +47,7 @@ function activeChips(value: StoredFilters): Array<{ key: keyof StoredFilters; la
  * «Filtros» button for the Explore header (RF-012, 04 §9.2). It opens the filters in a popover under the button
  * (a bottom sheet on phones); the choices apply as they are made and the result count is on the apply button.
  */
-export function FilterTrigger({ value, onChange, aggregations, resultCount }: FilterTriggerProps) {
+export function FilterTrigger({ value, onChange, aggregations, resultCount, floating = false }: FilterTriggerProps) {
   const [open, setOpen] = useState(false);
   const wide = useMediaQuery('(min-width: 768px)');
   const anchorRef = useRef<HTMLDivElement>(null);
@@ -103,9 +109,10 @@ export function FilterTrigger({ value, onChange, aggregations, resultCount }: Fi
       iconLeft={<SlidersHorizontal aria-hidden size={20} />}
       aria-haspopup="dialog"
       aria-expanded={open}
+      className={floating ? FLOATING_BUTTON : undefined}
       onClick={() => setOpen((current) => !current)}
     >
-      {es.explore.filters.open(activeCount)}
+      <span className={floating ? 'sr-only' : undefined}>{es.explore.filters.open(activeCount)}</span>
     </Button>
   );
 
@@ -151,10 +158,12 @@ export function FilterTrigger({ value, onChange, aggregations, resultCount }: Fi
 
 interface ActiveFiltersProps extends FilterProps {
   resultCount: number;
+  /** Keep the count for screen readers only, to give the height to the page below: on phones, or at every size. */
+  quietCount?: 'phone' | 'always';
 }
 
 /** Removable chips for the active filters and the result count, announced politely. */
-export function ActiveFilters({ value, onChange, resultCount }: ActiveFiltersProps) {
+export function ActiveFilters({ value, onChange, resultCount, quietCount }: ActiveFiltersProps) {
   const chips = activeChips(value);
   return (
     <div className="flex flex-col gap-2">
@@ -180,7 +189,7 @@ export function ActiveFilters({ value, onChange, resultCount }: ActiveFiltersPro
           </Button>
         </div>
       )}
-      <p role="status" aria-live="polite" className="font-medium text-ink-soft">
+      <p role="status" aria-live="polite" className={`font-medium text-ink-soft ${quietCount === 'always' ? 'sr-only' : quietCount === 'phone' ? 'max-md:sr-only' : ''}`}>
         {es.explore.count(resultCount)}
       </p>
     </div>

@@ -230,3 +230,7 @@ Límites conocidos:
 - **Teclado en pantalla:** que oculte la barra inferior (`visualViewport`) no se puede emular en Chrome de escritorio.
 - **Teléfono horizontal (667×375):** la barra inferior ocupa unos 70 px; no se implementó ocultarla al hacer scroll ni pasarla a lateral.
 - **Hoja con scroll:** un arrastre desde el cuerpo de una hoja cuyo contenido desplaza lo toma el navegador; se cierra desde el asa o la cabecera, con la X, con Esc o tocando fuera.
+
+## Rediseño de la vista Exploración (tarjeta a sangre)
+
+La vista Exploración pasó a una tarjeta-foto con información y acciones superpuestas, con tres perfiles de geometría (móvil, tablet, escritorio); ver doc 04 §5.1, §5.2 y §9.4. Esto **reemplaza** lo anotado en T5 sobre el alto del Cover Flow: el alto ahora es fluido (rellena el espacio libre entre barras). Q2 se mantiene: arrastrar recorre y no decide; «Me gusta» y «Paso» siguen siendo botones, y el sello que aparece al pulsarlos es solo realimentación. En móvil, el título «Explorar» de esta vista queda solo para lectores de pantalla para dar altura a la tarjeta.
