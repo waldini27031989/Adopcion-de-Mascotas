@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El
 
 ## [Sin publicar]
 
+### Modificado
+
+- Al volver del perfil de una mascota abierto desde la exploración Cover Flow (escritorio y móvil), la vista se queda en esa mascota en lugar de volver a la primera.
+
 ## [2026-12-10]
 
 ### Añadido
