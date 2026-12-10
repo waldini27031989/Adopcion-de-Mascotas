@@ -2,6 +2,7 @@ import { Compass, Heart, Inbox, PawPrint, Plus } from 'lucide-react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { RequireSession } from './app/RequireSession';
 import { LoginPage } from './features/auth/LoginPage';
+import { HomePage } from './features/home/HomePage';
 import { BrowseLayout } from './features/browse/BrowseLayout';
 import { CatalogView } from './features/browse/CatalogView';
 import { ExplorationView } from './features/browse/ExplorationView';
@@ -22,6 +23,7 @@ import type { AuthService } from './services';
 
 // Hash routes (AD-03); see 04 §8.1 for the full map. Screens join as their iterations arrive.
 export const PATHS = {
+  home: '/',
   login: '/acceso',
   explore: '/explorar',
   catalog: '/explorar/catalogo',
@@ -76,7 +78,8 @@ export function AppRoutes({ auth }: { auth: AuthService }) {
   ];
   return (
     <Routes>
-      <Route path={PATHS.login} element={<LoginPage auth={auth} homePath={PATHS.explore} />} />
+      <Route path={PATHS.home} element={<HomePage loginPath={PATHS.login} explorePath={PATHS.explore} />} />
+      <Route path={PATHS.login} element={<LoginPage auth={auth} homePath={PATHS.explore} landingPath={PATHS.home} />} />
       <Route element={<RequireSession auth={auth} loginPath={PATHS.login} navLinks={navLinks} />}>
         <Route path={PATHS.explore} element={<BrowseLayout views={VIEWS} petPath={petPath} catalogPath={PATHS.catalog} requestsPath={PATHS.myRequests} />}>
           <Route index element={<ExploreIndex />} />
@@ -92,7 +95,7 @@ export function AppRoutes({ auth }: { auth: AuthService }) {
         <Route path={PATHS.petRequests} element={<ReceivedRequestsPage myPetsPath={PATHS.myPets} />} />
         <Route path={PATHS.editPet} element={<EditPetPage myPetsPath={PATHS.myPets} />} />
       </Route>
-      <Route path="*" element={<Navigate to={PATHS.explore} replace />} />
+      <Route path="*" element={<Navigate to={userId ? PATHS.explore : PATHS.home} replace />} />
     </Routes>
   );
 }
