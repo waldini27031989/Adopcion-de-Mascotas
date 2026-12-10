@@ -4,6 +4,7 @@ import { HashRouter } from 'react-router-dom';
 import './index.css';
 import { App } from './App';
 import { ErrorState } from './components/ErrorState';
+import { RestoreDemoButton } from './features/demo/RestoreDemoDialog';
 import { bootstrap } from './data/boot';
 import { persistence } from './data/persistence';
 import { es } from './i18n/es';
@@ -14,7 +15,13 @@ const root = createRoot(document.getElementById('root')!);
 
 // Startup (RF-021): seed only if nothing is saved; damaged data is reported, never overwritten.
 if (bootstrap(persistence) === 'corrupt') {
-  root.render(<ErrorState title={es.startup.corruptTitle} text={es.startup.corruptText} />);
+  root.render(
+    <ErrorState
+      title={es.startup.corruptTitle}
+      text={es.startup.corruptText}
+      action={<RestoreDemoButton onRestored={() => window.location.reload()} />}
+    />,
+  );
 } else {
   persistence.startSync(); // one `storage` listener for the whole tab (RF-020)
   root.render(
