@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import type { SelectHTMLAttributes } from 'react';
 import { controlClass, FieldShell } from './FieldShell';
 
@@ -20,14 +21,22 @@ export function Select({ label, options, placeholder, hint, error, required, cla
   return (
     <FieldShell label={label} hint={hint} error={error} required={required}>
       {(control) => (
-        <select {...rest} {...control} required={required} className={`${controlClass(error)} ${className}`}>
-          {placeholder !== undefined && <option value="">{placeholder}</option>}
-          {options.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+        <div className="relative">
+          <select
+            {...rest}
+            {...control}
+            required={required}
+            className={`${controlClass(error)} w-full appearance-none pr-10 ${className}`}
+          >
+            {placeholder !== undefined && <option value="">{placeholder}</option>}
+            {options.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+          <ChevronDown aria-hidden size={20} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-plum" />
+        </div>
       )}
     </FieldShell>
   );

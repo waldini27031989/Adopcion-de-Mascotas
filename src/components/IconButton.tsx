@@ -4,8 +4,8 @@ import type { ButtonHTMLAttributes } from 'react';
 type Variant = 'like' | 'pass' | 'plain';
 
 const VARIANTS: Record<Variant, { box: string; icon?: LucideIcon }> = {
-  like: { box: 'size-14 border-2 border-plum bg-white text-plum hover:bg-plum-100', icon: Heart },
-  pass: { box: 'size-14 border-2 border-ink bg-white text-ink hover:bg-chalk-200', icon: X },
+  like: { box: 'size-14 border-2 border-plum bg-surface text-plum shadow-xs hover:border-ink hover:bg-lime active:scale-95', icon: Heart },
+  pass: { box: 'size-14 border-2 border-plum bg-surface text-plum shadow-xs hover:bg-plum hover:text-chalk active:scale-95', icon: X },
   plain: { box: 'size-11 border-2 border-transparent text-plum hover:bg-plum-100' },
 };
 
@@ -29,7 +29,7 @@ export function IconButton({ label, variant = 'plain', icon, pressed, className 
       aria-label={label}
       aria-pressed={pressed}
       {...rest}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full transition-transform active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 ${box} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full transition-[transform,background-color,border-color,color] duration-(--duration-fast) ease-out disabled:cursor-not-allowed disabled:opacity-50 ${box} ${className}`}
     >
       {Icon && (
         <Icon

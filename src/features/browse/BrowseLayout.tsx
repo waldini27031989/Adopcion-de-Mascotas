@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import { es } from '../../i18n/es';
 import { FilterBar } from './FilterBar';
+import { pageTitleClass } from '../../components/surfaces';
 import { useBrowse } from './useBrowse';
 import { ViewSwitcher, type ViewOption } from './ViewSwitcher';
 
@@ -16,7 +17,7 @@ export function BrowseLayout({ views, petPath, catalogPath, requestsPath }: Brow
   const browse = useBrowse();
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="font-display text-3xl font-extrabold text-plum">{es.explore.title}</h1>
+      <h1 className={pageTitleClass}>{es.explore.title}</h1>
       <div>
         <ViewSwitcher views={views} />
       </div>

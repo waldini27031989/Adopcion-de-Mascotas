@@ -1,11 +1,13 @@
 import { Heart } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { Button } from '../../components/Button';
 import { EmptyState } from '../../components/EmptyState';
 import { PetActions } from '../../components/PetActions';
 import { PetCard } from '../../components/PetCard';
 import { Toast } from '../../components/Toast';
+import { pageTitleClass, stagger } from '../../components/surfaces';
 import { getZoneById } from '../../data/zones';
 import { toTitleCase } from '../../domain/text';
 import { toPublicPet } from '../../domain/views';
@@ -25,7 +27,7 @@ interface FavoritesPageProps {
 /** «Mis favoritos»: the user's marked pets; those no longer available stay, marked (RF-013, RN-016, D-13). */
 export function FavoritesPage({ explorePath, petPath, service = favoriteService }: FavoritesPageProps) {
   const { userId } = useSession();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const items = useFavorites(userId ?? '');
   const [removed, setRemoved] = useState<string | null>(null);
 
@@ -41,15 +43,15 @@ export function FavoritesPage({ explorePath, petPath, service = favoriteService 
 
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="font-display text-3xl font-extrabold text-plum">{es.favorites.title}</h1>
-      {removed && (
+      <h1 className={pageTitleClass}>{es.favorites.title}</h1>
+      <AnimatePresence>{removed && (
         <Toast
           tone="info"
           message={es.favorites.removed}
           action={{ label: es.favorites.undo, onClick: undo }}
           onDismiss={() => setRemoved(null)}
         />
-      )}
+      )}</AnimatePresence>
       {items.length === 0 ? (
         <EmptyState
           icon={Heart}
@@ -59,10 +61,10 @@ export function FavoritesPage({ explorePath, petPath, service = favoriteService 
         />
       ) : (
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-          {items.map(({ pet, cover }) => {
+          {items.map(({ pet, cover }, index) => {
             const zone = getZoneById(pet.zoneId);
             return (
-              <li key={pet.id} className={pet.available ? '' : 'opacity-70'}>
+              <li key={pet.id} style={stagger(index)} className={`animate-rise-in ${pet.available ? '' : 'opacity-70'}`}>
                 <PetCard
                   pet={toPublicPet(pet)}
                   photo={cover ? { src: photoUrl(cover), alt: cover.alt } : null}

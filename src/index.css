@@ -1,25 +1,29 @@
 @import 'tailwindcss';
 @import '@fontsource/bricolage-grotesque/latin-600.css';
+@import '@fontsource/bricolage-grotesque/latin-700.css';
 @import '@fontsource/bricolage-grotesque/latin-800.css';
 @import '@fontsource/dm-sans/latin-400.css';
 @import '@fontsource/dm-sans/latin-500.css';
 @import '@fontsource/dm-sans/latin-700.css';
 
-/* Design tokens (04 §3.6). Components use these names, never raw values. */
-@theme {
-  --color-lime: #d7ff3f;
-  --color-lime-600: #c2eb1f;
-  --color-plum: #54265f;
-  --color-plum-900: #3d1b46;
-  --color-plum-500: #7a3f89;
-  --color-plum-300: #9a6ba5;
-  --color-plum-100: #efe4f2;
-  --color-chalk: #f8f5eb;
-  --color-chalk-200: #eee9da;
-  --color-chalk-300: #ddd6c2;
+/* Design tokens (04 §3.6). Components use these names, never raw values. `static` keeps every token available as a CSS variable. */
+@theme static {
+  --color-lime: #d9ef45;
+  --color-lime-600: #c6dd2e;
+  --color-plum: #292044;
+  --color-plum-900: #1a142c;
+  --color-plum-500: #5b4a8a;
+  --color-plum-300: #8374b0;
+  --color-plum-100: #e6e3f0;
+  --color-chalk: #eff0e8;
+  --color-chalk-200: #e3e5da;
+  --color-chalk-300: #cdd0c0;
   --color-ink: #222126;
   --color-ink-soft: #5a5760;
   --color-danger: #b3261e;
+  --color-surface: #ffffff;
+  --color-plum-50: #f3f1f8;
+  --color-ok: #1b5e34;
 
   --color-ok-bg: #ddf3e3;
   --color-ok-fg: #1b5e34;
@@ -33,10 +37,33 @@
   --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 1.25rem;
+  --text-hint: 0.9375rem;
+  --text-hint--line-height: 1.4;
+
   --radius-control: 0.75rem;
-  --shadow-card: 0 1px 0 rgb(34 33 38 / 0.06), 0 8px 24px -12px rgb(61 27 70 / 0.35);
-  --shadow-lift: 0 2px 0 rgb(34 33 38 / 0.08), 0 24px 40px -16px rgb(61 27 70 / 0.5);
+  --radius-card: 1.25rem;
+  --radius-sheet: 1.75rem;
+
+  /* Shadows are tinted with plum-900, one level per context (04 §6, VD-20). */
+  --shadow-xs: 0 1px 2px rgb(26 20 44 / 0.08);
+  --shadow-card: 0 1px 3px rgb(26 20 44 / 0.06), 0 10px 24px -14px rgb(26 20 44 / 0.3);
+  --shadow-lift: 0 2px 4px rgb(26 20 44 / 0.06), 0 22px 40px -18px rgb(26 20 44 / 0.45);
+  --shadow-overlay: 0 4px 8px rgb(26 20 44 / 0.08), 0 32px 64px -24px rgb(26 20 44 / 0.6);
+  --shadow-press: 0 1px 0 rgb(26 20 44 / 0.25);
+
+  /* Motion: durations and curves (VD-20, extended by VD-21). */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 280ms;
+  --duration-enter: 360ms;
+  --duration-exit: 200ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* A pre-sampled spring that settles with a slight overshoot (same feel as the JS springs in src/motion). */
+  --ease-spring: linear(0, 0.42 9%, 0.9 20%, 1.06 30%, 1.02 42%, 0.99 58%, 1);
+
+  --container-page: 1280px;
 }
 
 @layer base {
@@ -46,6 +73,20 @@
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    caret-color: var(--color-plum);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* Scrollbars take the palette instead of the browser default. */
+  * {
+    scrollbar-color: var(--color-plum-300) transparent;
   }
 
   /* Focus ring (04 §6): plum on light surfaces, lime on dark ones. Never removed. */
@@ -57,11 +98,24 @@
     outline-color: var(--color-lime);
   }
 
+  /* Browser surfaces themed from the palette. */
+  ::selection {
+    background-color: var(--color-lime);
+    color: var(--color-plum);
+  }
+
+  /* Soften the OpenStreetMap tiles so the map sits inside the palette. */
+  .leaflet-tile-pane {
+    filter: saturate(0.6) contrast(0.95);
+  }
+
+  /* Reduced motion: transitions and animations end at once, and nothing loops. */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
@@ -78,12 +132,116 @@
   to { background-position: -200% 0; }
 }
 
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* Screen changes (VD-21): only <main> crossfades with a short rise; the bar stays still. */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes page-out {
+  to { opacity: 0; }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(page) {
+  animation: page-out var(--duration-exit) var(--ease-in) both;
+}
+::view-transition-new(page) {
+  animation: page-in var(--duration-enter) var(--ease-out) both;
+}
+
+/* The card photo and name travel to the profile; the group animates size and position. */
+::view-transition-group(pet-photo),
+::view-transition-group(pet-title) {
+  animation-duration: var(--duration-enter);
+  animation-timing-function: var(--ease-out);
+}
+/* The two photos have different proportions: crop both instead of stretching. */
+::view-transition-old(pet-photo),
+::view-transition-new(pet-photo) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+/* Dialogs (VD-21): a sheet rises on mobile; the centered panel settles with a slight spring. */
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.94); }
+}
+
+@utility animate-sheet-in {
+  animation: sheet-in var(--duration-enter) var(--ease-out);
+}
+@utility animate-dialog-in {
+  animation: dialog-in var(--duration-enter) var(--ease-spring);
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+}
+@utility animate-toast-in {
+  animation: toast-in var(--duration-enter) var(--ease-spring);
+}
+
+@keyframes message-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+@utility animate-message-in {
+  animation: message-in var(--duration-base) var(--ease-out);
+}
+
+@utility animate-fade-in {
+  animation: fade-in var(--duration-base) var(--ease-out);
+}
+
+@utility animate-rise-in {
+  animation: rise-in var(--duration-slow) var(--ease-out) backwards;
+  /* Cards of a list enter one after another when `--i` is set on them. */
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
 @utility animate-heart-pop {
-  animation: heart-pop 300ms ease-out;
+  animation: heart-pop var(--duration-slow) var(--ease-out);
 }
 
 @utility skeleton {
   background: linear-gradient(90deg, var(--color-chalk-200) 25%, var(--color-chalk) 50%, var(--color-chalk-200) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s linear infinite;
+}
+
+/* Leaflet's own controls follow the control look of the app (unlayered, with higher specificity than Leaflet's CSS). */
+.leaflet-container .leaflet-bar {
+  border: 0;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.leaflet-container .leaflet-bar a {
+  background-color: var(--color-surface);
+  color: var(--color-plum);
+  border-bottom: 1px solid var(--color-chalk-300);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.leaflet-container .leaflet-bar a:hover {
+  background-color: var(--color-plum-100);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
 }

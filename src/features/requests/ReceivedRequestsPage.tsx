@@ -1,6 +1,8 @@
-import { PawPrint } from 'lucide-react';
+import { CircleX, PartyPopper, PawPrint } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
 import { Dialog } from '../../components/Dialog';
@@ -8,6 +10,7 @@ import { EmptyState } from '../../components/EmptyState';
 import { StatusBadge } from '../../components/StatusBadge';
 import { TextLink } from '../../components/TextLink';
 import { Toast } from '../../components/Toast';
+import { cardClass, pageTitleClass, segmentedGroupClass, segmentedItemClass, stagger } from '../../components/surfaces';
 import { useSession } from '../../hooks/sessionContext';
 import { useReceivedRequests, type ReceivedRequest } from '../../hooks/useNotices';
 import { es } from '../../i18n/es';
@@ -27,7 +30,7 @@ type Pending = { kind: 'accept' | 'reject'; item: ReceivedRequest };
 /** Requests received on one pet, with accept and reject (RF-015 to RF-018). Only the owner gets here (RN-012). */
 export function ReceivedRequestsPage({ myPetsPath, adoption = adoptionService, notices = noticeService }: ReceivedRequestsPageProps) {
   const { id } = useParams();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const { userId } = useSession();
   const data = useReceivedRequests(id, userId ?? '');
   const [tab, setTab] = useState<Tab>('pending');
@@ -74,16 +77,16 @@ export function ReceivedRequestsPage({ myPetsPath, adoption = adoptionService, n
   return (
     <section className="flex flex-col gap-4">
       <TextLink to={myPetsPath}>← {es.received.back}</TextLink>
-      <h1 className="font-display text-3xl font-extrabold text-plum">{es.received.title(pet.name)}</h1>
+      <h1 className={pageTitleClass}>{es.received.title(pet.name)}</h1>
 
-      {done && <Toast tone="exito" message={done} onDismiss={() => setDone(null)} />}
+      <AnimatePresence>{done && <Toast tone="exito" message={done} onDismiss={() => setDone(null)} />}</AnimatePresence>
       {problem && (
         <Banner tone="warning" onDismiss={() => setProblem(null)} dismissLabel={es.received.dismiss}>
           {problem}
         </Banner>
       )}
 
-      <div role="tablist" aria-label={es.received.tabs} className="inline-flex gap-1 self-start rounded-full border border-plum-300 bg-white p-1">
+      <div role="tablist" aria-label={es.received.tabs} className={`self-start ${segmentedGroupClass}`}>
         {(['pending', 'resolved'] as const).map((key) => (
           <button
             key={key}
@@ -91,7 +94,7 @@ export function ReceivedRequestsPage({ myPetsPath, adoption = adoptionService, n
             role="tab"
             aria-selected={tab === key}
             onClick={() => setTab(key)}
-            className={`min-h-11 rounded-full px-4 font-medium ${tab === key ? 'bg-lime font-bold text-ink' : 'text-ink hover:bg-plum-100'}`}
+            className={segmentedItemClass(tab === key)}
           >
             {key === 'pending' ? es.received.pendingTab(pending.length) : es.received.resolvedTab(resolved.length)}
           </button>
@@ -104,10 +107,11 @@ export function ReceivedRequestsPage({ myPetsPath, adoption = adoptionService, n
         </p>
       ) : (
         <ul role="tabpanel" className="grid gap-4 md:grid-cols-2">
-          {shown.map((item) => (
+          {shown.map((item, index) => (
             <RequestItem
               key={item.request.id}
               item={item}
+              index={index}
               onAccept={() => setConfirming({ kind: 'accept', item })}
               onReject={() => setConfirming({ kind: 'reject', item })}
             />
@@ -115,6 +119,7 @@ export function ReceivedRequestsPage({ myPetsPath, adoption = adoptionService, n
         </ul>
       )}
 
+      <AnimatePresence>
       {confirming && (
         <ConfirmResolve
           pending={confirming}
@@ -124,15 +129,16 @@ export function ReceivedRequestsPage({ myPetsPath, adoption = adoptionService, n
           onConfirm={() => resolve(confirming)}
         />
       )}
+      </AnimatePresence>
     </section>
   );
 }
 
-function RequestItem({ item, onAccept, onReject }: { item: ReceivedRequest; onAccept: () => void; onReject: () => void }) {
+function RequestItem({ item, index, onAccept, onReject }: { item: ReceivedRequest; index: number; onAccept: () => void; onReject: () => void }) {
   const { request, requester } = item;
   const name = requester?.name ?? es.received.unknownRequester;
   return (
-    <li className="flex flex-col gap-2 rounded-card border border-chalk-300 bg-white p-4 shadow-card">
+    <li style={stagger(index)} className={`animate-rise-in flex flex-col gap-2 p-4 ${cardClass}`}>
       <div className="flex items-start justify-between gap-2">
         <h2 className="font-display text-xl font-semibold text-plum">{name}</h2>
         <StatusBadge status={request.status} size="sm" />
@@ -146,10 +152,10 @@ function RequestItem({ item, onAccept, onReject }: { item: ReceivedRequest; onAc
       {request.closeReason && <p className="font-medium">{es.closeReason[request.closeReason]}</p>}
       {request.status === 'pending' && (
         <div className="mt-2 flex flex-wrap gap-2">
-          <Button variant="primary" onClick={onAccept}>
+          <Button variant="primary" className="min-w-40" onClick={onAccept}>
             {es.received.accept}
           </Button>
-          <Button variant="secondary" onClick={onReject}>
+          <Button variant="secondary" className="min-w-40" onClick={onReject}>
             {es.received.reject}
           </Button>
         </div>
@@ -178,6 +184,8 @@ function ConfirmResolve({
       title={accept ? es.received.acceptTitle(requester, petName) : es.received.rejectTitle(requester)}
       closeLabel={es.received.close}
       onClose={onCancel}
+      icon={accept ? PartyPopper : CircleX}
+      tone={accept ? 'default' : 'danger'}
     >
       <p className="mb-6">{accept ? es.received.acceptBody(petName, requester, others) : es.received.rejectBody(requester, petName)}</p>
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">

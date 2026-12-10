@@ -1,6 +1,8 @@
-import { useNavigate, useOutletContext } from 'react-router-dom';
+import { useOutletContext } from 'react-router-dom';
+import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { PetActions } from '../../components/PetActions';
 import { PetCard } from '../../components/PetCard';
+import { stagger } from '../../components/surfaces';
 import { getZoneById } from '../../data/zones';
 import { toTitleCase } from '../../domain/text';
 import { useSession } from '../../hooks/sessionContext';
@@ -22,7 +24,7 @@ export type BrowseOutletContext = BrowseState & {
 /** Catalog of available pets as cards (RF-008). */
 export function CatalogView({ favorites = favoriteService }: { /** Replaceable in tests. */ favorites?: FavoriteService }) {
   const { result, filters, clear, petPath } = useOutletContext<BrowseOutletContext>();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const covers = useCoverPhotos();
   const { userId } = useSession();
   const liked = useFavoritePetIds(userId ?? '');
@@ -31,11 +33,11 @@ export function CatalogView({ favorites = favoriteService }: { /** Replaceable i
 
   return (
     <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-      {result.hits.map((pet) => {
+      {result.hits.map((pet, index) => {
         const cover = covers.get(pet.id);
         const zone = getZoneById(pet.zoneId);
         return (
-          <li key={pet.id}>
+          <li key={pet.id} style={stagger(index)} className="animate-rise-in">
             <PetCard
               pet={pet}
               photo={cover ? { src: photoUrl(cover), alt: cover.alt } : null}

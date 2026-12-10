@@ -1,10 +1,11 @@
 import { Send } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { Button } from '../../components/Button';
 import { ContactCard } from '../../components/ContactCard';
 import { EmptyState } from '../../components/EmptyState';
 import { PetCard } from '../../components/PetCard';
+import { pageTitleClass, segmentedGroupClass, segmentedItemClass, stagger } from '../../components/surfaces';
 import { getZoneById } from '../../data/zones';
 import { toTitleCase } from '../../domain/text';
 import type { RequestStatus } from '../../domain/types';
@@ -29,7 +30,7 @@ const FILTERS: Filter[] = ['all', 'pending', 'accepted'];
 /** «Mis solicitudes»: state of each request and, only when accepted, the owner's contact (RF-019, RN-006). */
 export function MyRequestsPage({ explorePath, petPath, notices = noticeService }: MyRequestsPageProps) {
   const { userId } = useSession();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const items = useMyRequests(userId ?? '');
   const unseen = useRequesterNoticeIds(userId ?? '');
   const [filter, setFilter] = useState<Filter>('all');
@@ -46,7 +47,7 @@ export function MyRequestsPage({ explorePath, petPath, notices = noticeService }
   if (items.length === 0) {
     return (
       <section className="flex flex-col gap-4">
-        <h1 className="font-display text-3xl font-extrabold text-plum">{es.myRequests.title}</h1>
+        <h1 className={pageTitleClass}>{es.myRequests.title}</h1>
         <EmptyState
           icon={Send}
           title={es.myRequests.emptyTitle}
@@ -61,16 +62,16 @@ export function MyRequestsPage({ explorePath, petPath, notices = noticeService }
 
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="font-display text-3xl font-extrabold text-plum">{es.myRequests.title}</h1>
+      <h1 className={pageTitleClass}>{es.myRequests.title}</h1>
 
-      <div role="group" aria-label={es.myRequests.filters} className="inline-flex gap-1 self-start rounded-full border border-plum-300 bg-white p-1">
+      <div role="group" aria-label={es.myRequests.filters} className={`self-start ${segmentedGroupClass}`}>
         {FILTERS.map((key) => (
           <button
             key={key}
             type="button"
             aria-pressed={filter === key}
             onClick={() => setFilter(key)}
-            className={`min-h-11 rounded-full px-4 font-medium ${filter === key ? 'bg-lime font-bold text-ink' : 'text-ink hover:bg-plum-100'}`}
+            className={segmentedItemClass(filter === key)}
           >
             {es.myRequests[key]}
           </button>
@@ -83,11 +84,11 @@ export function MyRequestsPage({ explorePath, petPath, notices = noticeService }
         </p>
       ) : (
         <ul className="grid gap-4 md:grid-cols-2">
-          {shown.map(({ request, view, cover, ownerName }) => {
+          {shown.map(({ request, view, cover, ownerName }, index) => {
             const pet = view.pet;
             const zone = getZoneById(pet.zoneId);
             return (
-              <li key={request.id} className="flex flex-col gap-2">
+              <li key={request.id} style={stagger(index)} className="animate-rise-in flex flex-col gap-2">
                 <PetCard
                   variant="fila"
                   pet={toPublicPet(pet)}

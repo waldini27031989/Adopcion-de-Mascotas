@@ -1,6 +1,8 @@
 import { ImageOff } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
 import { useState } from 'react';
 import { es } from '../i18n/es';
+import { SHARED_PHOTO } from '../motion/viewTransition';
 import { Dialog } from './Dialog';
 
 export interface GalleryPhoto {
@@ -33,7 +35,8 @@ export function PhotoGallery({ photos }: { photos: readonly GalleryPhoto[] }) {
           type="button"
           aria-label={es.gallery.enlarge}
           onClick={() => setEnlarged(true)}
-          className="block w-full overflow-hidden rounded-card bg-chalk-200"
+          className="block w-full overflow-hidden rounded-card bg-chalk-200 shadow-card"
+          style={{ viewTransitionName: SHARED_PHOTO }}
         >
           <img src={current.src} alt={current.alt} className="aspect-[4/3] w-full object-cover" />
         </button>
@@ -44,7 +47,7 @@ export function PhotoGallery({ photos }: { photos: readonly GalleryPhoto[] }) {
         )}
       </div>
       {photos.length > 1 && (
-        <ul aria-label={es.gallery.label} className="flex gap-2 overflow-x-auto">
+        <ul aria-label={es.gallery.label} className="flex gap-2 overflow-x-auto p-1">
           {photos.map((photo, index) => (
             <li key={`${photo.src}-${index}`}>
               <button
@@ -52,7 +55,9 @@ export function PhotoGallery({ photos }: { photos: readonly GalleryPhoto[] }) {
                 aria-label={es.gallery.show(index + 1)}
                 aria-current={index === active}
                 onClick={() => setActive(index)}
-                className={`block size-16 overflow-hidden rounded-control border-2 ${index === active ? 'border-ink' : 'border-transparent'}`}
+                className={`block size-16 overflow-hidden rounded-control border-2 transition-opacity ${
+                  index === active ? 'border-plum ring-2 ring-plum ring-offset-2' : 'border-transparent opacity-75 hover:opacity-100'
+                }`}
               >
                 <img src={photo.src} alt="" className="size-full object-cover" />
               </button>
@@ -60,11 +65,11 @@ export function PhotoGallery({ photos }: { photos: readonly GalleryPhoto[] }) {
           ))}
         </ul>
       )}
-      {enlarged && (
+      <AnimatePresence>{enlarged && (
         <Dialog title={current.alt} closeLabel={es.gallery.close} onClose={() => setEnlarged(false)}>
           <img src={current.src} alt={current.alt} className="max-h-[75vh] w-full object-contain" />
         </Dialog>
-      )}
+      )}</AnimatePresence>
     </div>
   );
 }

@@ -39,7 +39,7 @@ export function FilterBar({ value, onChange, aggregations, resultCount }: Filter
   const chips = activeChips(value);
   const options = <T extends string>(values: readonly T[], labels: Record<T, string>, counts: Record<string, number>) => [
     { value: ALL, label: es.explore.filters.all },
-    ...values.map((item) => ({ value: item, label: es.explore.filters.option(labels[item], counts[item] ?? 0) })),
+    ...values.map((item) => ({ value: item, label: es.explore.filters.option(labels[item], counts[item] ?? 0), muted: (counts[item] ?? 0) === 0 })),
   ];
 
   return (
@@ -55,7 +55,7 @@ export function FilterBar({ value, onChange, aggregations, resultCount }: Filter
         >
           {es.explore.filters.open(chips.length)}
         </Button>
-        <h2 className="hidden font-display text-xl font-bold text-plum lg:block">{es.explore.filters.title}</h2>
+        <h2 className="hidden font-display text-xl font-semibold tracking-tight text-plum lg:block">{es.explore.filters.title}</h2>
         {chips.length > 0 && (
           <Button variant="ghost" onClick={() => onChange({ species: null, lifeStage: null, zoneId: null })}>
             {es.explore.filters.clear}
@@ -72,7 +72,7 @@ export function FilterBar({ value, onChange, aggregations, resultCount }: Filter
                 type="button"
                 aria-label={es.explore.filters.remove(label)}
                 onClick={() => onChange({ ...value, [key]: null })}
-                className="flex size-9 items-center justify-center rounded-full hover:bg-white/60"
+                className="flex size-9 items-center justify-center rounded-full hover:bg-surface/70 transition-colors duration-(--duration-fast)"
               >
                 <X aria-hidden size={16} />
               </button>

@@ -3,6 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { Banner } from '../../components/Banner';
 import { BrandMark } from '../../components/BrandMark';
 import { Button } from '../../components/Button';
+import { cardClass } from '../../components/surfaces';
 import { usePersistenceValue } from '../../hooks/persistenceContext';
 import { useSession } from '../../hooks/sessionContext';
 import { es } from '../../i18n/es';
@@ -57,10 +58,10 @@ export function LoginPage({ auth, homePath }: LoginPageProps) {
     <div className="grid min-h-screen md:grid-cols-2">
       <section className="on-dark flex flex-col gap-6 bg-plum p-6 text-chalk md:justify-center md:p-12">
         <BrandMark tone="inverse" />
-        <h1 className="font-display text-4xl font-extrabold leading-tight text-lime md:text-5xl">{es.app.tagline}</h1>
+        <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight text-lime md:text-5xl">{es.app.tagline}</h1>
         <div className="hidden grid-cols-2 gap-3 md:grid" aria-hidden>
           {HERO_PHOTOS.map((photo) => (
-            <img key={photo} src={assetUrl(photo)} alt="" className="aspect-[4/3] w-full rounded-card object-cover" />
+            <img key={photo} src={assetUrl(photo)} alt="" className="aspect-[4/3] w-full rounded-card object-cover shadow-overlay" />
           ))}
         </div>
       </section>
@@ -78,7 +79,7 @@ export function LoginPage({ auth, homePath }: LoginPageProps) {
             ref={formRef}
             aria-labelledby={headingId}
             onKeyDown={(event) => event.key === 'Escape' && setRegistering(false)}
-            className="flex flex-col gap-4 rounded-card border border-chalk-300 bg-white p-4 shadow-card"
+            className={`animate-rise-in flex flex-col gap-4 p-5 ${cardClass}`}
           >
             <h2 id={headingId} className="font-display text-2xl font-semibold text-plum">
               {es.auth.registerTitle}
@@ -97,7 +98,7 @@ export function LoginPage({ auth, homePath }: LoginPageProps) {
             </Button>
           </>
         )}
-        <p className="text-sm font-medium text-ink-soft">{es.auth.noPassword}</p>
+        <p className="text-hint font-medium text-ink-soft">{es.auth.noPassword}</p>
         <RestoreDemoButton className="self-start" />
       </main>
     </div>

@@ -75,7 +75,7 @@ export function PhotoUploader({ photos, onChange, error, service = photoService 
       )}
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {photos.map((photo, index) => (
-          <li key={photo.key} className="grid gap-1 rounded-control border-2 border-chalk-300 bg-white p-2">
+          <li key={photo.key} className="grid gap-1 rounded-control bg-surface p-2 shadow-xs ring-1 ring-plum-900/10">
             <div className="relative">
               <img
                 src={photo.src}

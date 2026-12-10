@@ -1,8 +1,9 @@
-import { useNavigate } from 'react-router-dom';
+import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { useSession } from '../../hooks/sessionContext';
 import { es } from '../../i18n/es';
 import { petService, type PetService } from '../../services';
 import { PetForm } from './PetForm';
+import { pageTitleClass } from '../../components/surfaces';
 
 interface PublishPetPageProps {
   /** Where to go after publishing: «Mis mascotas». */
@@ -14,12 +15,12 @@ interface PublishPetPageProps {
 /** Publish a pet (RF-004): one screen, available and visible as soon as it is saved (RN-021). */
 export function PublishPetPage({ myPetsPath, service = petService }: PublishPetPageProps) {
   const { user } = useSession();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   if (!user) return null;
 
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="font-display text-3xl font-extrabold text-plum">{es.petForm.publishTitle}</h1>
+      <h1 className={pageTitleClass}>{es.petForm.publishTitle}</h1>
       <PetForm
         initial={{ contactName: user.name, contactPhone: user.phone ?? '', contactEmail: user.email ?? '' }}
         submitLabel={es.petForm.submit}

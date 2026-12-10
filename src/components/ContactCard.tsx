@@ -37,10 +37,17 @@ function CopyButton({ value, what }: { value: string; what: string }) {
  */
 export function ContactCard(props: ContactCardProps) {
   return (
-    <section aria-label={es.contact.title} className="flex flex-col gap-2 rounded-card border border-chalk-300 bg-chalk-200 p-4">
+    <section
+      aria-label={es.contact.title}
+      className={`flex flex-col gap-2 rounded-card p-4 ring-1 ring-inset ${
+        props.state === 'locked' ? 'bg-plum-100 ring-plum-300/50' : 'bg-chalk-200 ring-chalk-300'
+      }`}
+    >
       {props.state === 'locked' ? (
-        <p className="flex items-start gap-2 text-ink-soft">
-          <Lock aria-hidden size={20} className="mt-0.5 shrink-0" />
+        <p className="flex items-center gap-3 font-medium text-plum">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-plum text-lime">
+            <Lock aria-hidden size={18} />
+          </span>
           {es.contact.locked(props.ownerName)}
         </p>
       ) : (
