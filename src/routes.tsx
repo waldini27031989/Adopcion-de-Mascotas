@@ -1,3 +1,4 @@
+import { Compass, Heart, Inbox, PawPrint, Plus } from 'lucide-react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { RequireSession } from './app/RequireSession';
 import { LoginPage } from './features/auth/LoginPage';
@@ -53,11 +54,11 @@ export function AppRoutes({ auth }: { auth: AuthService }) {
   const resolved = useRequesterNoticeIds(userId ?? '').length;
   // «Mis mascotas» shows the unseen pending requests, live (RF-015, 04 §8.2).
   const navLinks = [
-    { to: PATHS.explore, label: es.nav.explore },
-    { to: PATHS.myRequests, label: es.myRequests.nav, badge: resolved },
-    { to: PATHS.favorites, label: es.nav.favorites },
-    { to: PATHS.publish, label: es.nav.publish },
-    { to: PATHS.myPets, label: es.nav.myPets, badge: newRequests },
+    { to: PATHS.explore, label: es.nav.explore, icon: Compass },
+    { to: PATHS.myRequests, label: es.myRequests.nav, badge: resolved, icon: Inbox },
+    { to: PATHS.favorites, label: es.nav.favorites, icon: Heart, placement: 'menu' as const },
+    { to: PATHS.publish, label: es.nav.publish, shortLabel: es.nav.publishShort, icon: Plus, placement: 'primary' as const },
+    { to: PATHS.myPets, label: es.nav.myPets, shortLabel: es.nav.myPetsShort, badge: newRequests, icon: PawPrint },
   ];
   return (
     <Routes>

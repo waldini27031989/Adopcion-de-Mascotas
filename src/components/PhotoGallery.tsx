@@ -66,7 +66,7 @@ export function PhotoGallery({ photos }: { photos: readonly GalleryPhoto[] }) {
         </ul>
       )}
       <AnimatePresence>{enlarged && (
-        <Dialog title={current.alt} closeLabel={es.gallery.close} onClose={() => setEnlarged(false)}>
+        <Dialog title={current.alt} closeLabel={es.gallery.close} onClose={() => setEnlarged(false)} dismissOnOutside>
           <img src={current.src} alt={current.alt} className="max-h-[75vh] w-full object-contain" />
         </Dialog>
       )}</AnimatePresence>

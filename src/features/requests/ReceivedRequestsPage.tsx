@@ -79,7 +79,7 @@ export function ReceivedRequestsPage({ myPetsPath, adoption = adoptionService, n
 
   return (
     <section className="flex flex-col gap-4">
-      <TextLink to={myPetsPath}>← {es.received.back}</TextLink>
+      <TextLink to={myPetsPath} variant="back">← {es.received.back}</TextLink>
       <h1 className={pageTitleClass}>{es.received.title(pet.name)}</h1>
 
       <AnimatePresence>{done && <Toast tone="exito" message={done} onDismiss={() => setDone(null)} />}</AnimatePresence>

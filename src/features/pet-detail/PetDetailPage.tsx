@@ -92,7 +92,7 @@ export function PetDetailPage({ catalogPath, service = adoptionService, favorite
 
   return (
     <article className="flex flex-col gap-6">
-      <TextLink to={catalogPath}>← {es.petDetail.back}</TextLink>
+      <TextLink to={catalogPath} variant="back">← {es.petDetail.back}</TextLink>
       {!pet.available && <Banner tone="warning">{es.petDetail.unavailable}</Banner>}
       <AnimatePresence>{sent && <Toast tone="exito" message={sent} onDismiss={() => setSent(null)} />}</AnimatePresence>
       {refusal && (

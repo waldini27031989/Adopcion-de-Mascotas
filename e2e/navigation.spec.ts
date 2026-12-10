@@ -52,8 +52,9 @@ test.describe('Back and forward (NAV-01, NAV-04)', () => {
 
   test('rapid back presses do not leave the page in a half state', async ({ page }) => {
     await enterCatalog(page);
-    await page.getByRole('link', { name: 'Favoritos' }).click();
-    await expect(page.getByRole('heading', { name: 'Favoritos' })).toBeVisible();
+    // On a phone Favoritos lives in «Yo», so the first stop is a bottom-bar tab.
+    await page.getByRole('link', { name: 'Mascotas', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Mis mascotas' })).toBeVisible();
     await page.getByRole('link', { name: /Solicitudes/ }).click();
     await page.goBack();
     await page.goBack();

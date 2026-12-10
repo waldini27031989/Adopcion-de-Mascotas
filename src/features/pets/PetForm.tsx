@@ -291,7 +291,7 @@ export function PetForm({ initial, initialPhotos = [], submitLabel, onConflict, 
         </details>
       </div>
 
-      <div className="sticky bottom-0 -mx-4 bg-chalk px-4 py-3 md:static md:mx-0 md:px-0">
+      <div className="sticky bottom-(--bottom-bar,0px) -mx-4 bg-chalk px-4 py-3 md:static md:mx-0 md:px-0">
         <Button type="submit" className="w-full md:w-auto">
           {submitLabel}
         </Button>
