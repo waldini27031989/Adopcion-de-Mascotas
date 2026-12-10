@@ -1,9 +1,10 @@
 import { X, type LucideIcon } from 'lucide-react';
 import { animate, useIsPresent, useMotionValue } from 'motion/react';
 import * as m from 'motion/react-m';
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { releaseVelocity, springs, useReducedMotionPreference } from '../motion';
+import { useModalLock } from '../motion/useModalLock';
 
 interface DialogProps {
   title: string;
@@ -22,6 +23,15 @@ const SHEET_CLOSE_DISTANCE = 120;
 const SHEET_CLOSE_VELOCITY = 600;
 const EXIT = { duration: 0.2, ease: [0.4, 0, 1, 1] as const };
 
+const WIDE = '(min-width: 768px)';
+const readWide = () => typeof window.matchMedia === 'function' && window.matchMedia(WIDE).matches;
+function subscribeWide(notify: () => void) {
+  if (typeof window.matchMedia !== 'function') return () => {};
+  const query = window.matchMedia(WIDE);
+  query.addEventListener('change', notify);
+  return () => query.removeEventListener('change', notify);
+}
+
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
 /**
@@ -37,8 +47,9 @@ export function Dialog({ title, closeLabel, onClose, icon: Icon, tone = 'default
   const reduced = useReducedMotionPreference();
   const y = useMotionValue(0);
   const pull = useRef<{ startY: number; samples: Array<[number, number]> } | null>(null);
-  // Read once: a sheet on narrow screens, a centered panel on wide ones.
-  const [wide] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 768px)').matches);
+  // A sheet on narrow screens, a centered panel on wide ones; follows a rotation or a resize.
+  const wide = useSyncExternalStore(subscribeWide, readWide, () => false);
+  useModalLock();
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;

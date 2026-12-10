@@ -11,11 +11,11 @@ export const cardLiftClass =
   'transition-[box-shadow,transform] duration-(--duration-base) ease-out hover:-translate-y-0.5 hover:shadow-lift active:translate-y-0 active:scale-[0.985]';
 
 /** Pill container of a segmented control (view switcher, request filters, request tabs). */
-export const segmentedGroupClass = 'inline-flex gap-1 rounded-full border border-plum-300 bg-surface p-1 shadow-xs';
+export const segmentedGroupClass = 'relative inline-flex gap-1 rounded-full border border-plum-300 bg-surface p-1 shadow-xs';
 
 /** One option of a segmented control: the selected one is solid plum with bold text, never lime (VD-19). */
 export const segmentedItemClass = (active: boolean) =>
-  `inline-flex min-h-11 items-center gap-2 rounded-full px-4 transition-[color,background-color,transform] duration-(--duration-fast) ease-out active:scale-95 ${
+  `relative inline-flex min-h-11 items-center gap-2 rounded-full px-4 transition-[color,background-color,transform] duration-(--duration-fast) ease-out active:scale-95 ${
     active ? 'bg-plum font-bold text-chalk' : 'font-medium text-ink hover:bg-plum-100'
   }`;
 

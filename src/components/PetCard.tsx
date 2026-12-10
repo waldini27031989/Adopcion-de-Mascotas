@@ -62,6 +62,7 @@ export function PetCard({ pet, photo, zoneLabel, variant = 'catalogo', status, o
 
   return (
     <article
+      data-pet-id={pet.id}
       className={`group/card relative flex overflow-hidden bg-surface ${flush ? '' : `${cardClass} ${cardLiftClass}`} ${FRAME[variant]}`}
     >
       <button
@@ -72,7 +73,7 @@ export function PetCard({ pet, photo, zoneLabel, variant = 'catalogo', status, o
           onOpen();
         }}
         className={`flex min-w-0 flex-1 text-left ${BODY[variant]}`}>
-        <span ref={photoRef} className={`relative block overflow-hidden bg-chalk-200 ${PHOTO[variant]}`}>
+        <span ref={photoRef} data-card-photo className={`relative block overflow-hidden bg-chalk-200 ${PHOTO[variant]}`}>
           {photo ? (
             <img src={photo.src} alt={photo.alt} loading="lazy" className="size-full object-cover transition-transform duration-(--duration-slow) ease-out group-hover/card:scale-[1.03]" />
           ) : (
@@ -83,13 +84,13 @@ export function PetCard({ pet, photo, zoneLabel, variant = 'catalogo', status, o
           )}
           {overlay && (
             <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum-900/90 to-transparent p-4 pt-12 text-chalk">
-              <span className="block font-display text-2xl font-semibold">{pet.name}</span>
+              <span ref={titleRef} data-card-title className="block font-display text-2xl font-semibold">{pet.name}</span>
               <span className="block text-sm">{summary}</span>
             </span>
           )}
         </span>
         <span className={`flex min-w-0 flex-col gap-1 ${variant === 'catalogo' || overlay ? 'p-4' : ''}`}>
-          {!overlay && <span ref={titleRef} className="block truncate font-display text-xl font-semibold tracking-tight text-plum">{pet.name}</span>}
+          {!overlay && <span ref={titleRef} data-card-title className="block truncate font-display text-xl font-semibold tracking-tight text-plum">{pet.name}</span>}
           {!overlay && <span className="text-hint font-medium text-ink-soft">{summary}</span>}
           <span className="flex items-center gap-1 text-sm text-ink-soft">
             <MapPin aria-hidden size={16} className="shrink-0" />

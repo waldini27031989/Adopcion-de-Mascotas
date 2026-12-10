@@ -10,6 +10,8 @@ import { EmptyState } from '../../components/EmptyState';
 import { StatusBadge } from '../../components/StatusBadge';
 import { TextLink } from '../../components/TextLink';
 import { Toast } from '../../components/Toast';
+import { SlidingIndicator } from '../../components/SlidingIndicator';
+import { useSlidingIndicator } from '../../motion/useSlidingIndicator';
 import { cardClass, pageTitleClass, segmentedGroupClass, segmentedItemClass, stagger } from '../../components/surfaces';
 import { useSession } from '../../hooks/sessionContext';
 import { useReceivedRequests, type ReceivedRequest } from '../../hooks/useNotices';
@@ -34,6 +36,7 @@ export function ReceivedRequestsPage({ myPetsPath, adoption = adoptionService, n
   const { userId } = useSession();
   const data = useReceivedRequests(id, userId ?? '');
   const [tab, setTab] = useState<Tab>('pending');
+  const { attachContainer, attachIndicator } = useSlidingIndicator(tab);
   const [confirming, setConfirming] = useState<Pending | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
@@ -86,7 +89,8 @@ export function ReceivedRequestsPage({ myPetsPath, adoption = adoptionService, n
         </Banner>
       )}
 
-      <div role="tablist" aria-label={es.received.tabs} className={`self-start ${segmentedGroupClass}`}>
+      <div role="tablist" aria-label={es.received.tabs} ref={attachContainer} className={`self-start ${segmentedGroupClass}`}>
+        <SlidingIndicator attachIndicator={attachIndicator} tone="plum" />
         {(['pending', 'resolved'] as const).map((key) => (
           <button
             key={key}
