@@ -97,7 +97,7 @@ export function ZoneCombobox({ label, value, onChange, search, getZone, hint, er
             role="listbox"
             aria-label={label}
             hidden={!open}
-            className="absolute z-20 mt-1 max-h-64 w-full overflow-auto rounded-control border-[1.5px] border-plum-300 bg-white shadow-lift"
+            className="absolute z-20 mt-1 max-h-64 w-full overflow-auto rounded-control border border-plum-300 bg-surface shadow-overlay"
           >
             {options.map((zone, index) => (
               <li

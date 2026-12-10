@@ -6,6 +6,7 @@ import { EmptyState } from '../../components/EmptyState';
 import { PetActions } from '../../components/PetActions';
 import { PetCard } from '../../components/PetCard';
 import { Toast } from '../../components/Toast';
+import { pageTitleClass, stagger } from '../../components/surfaces';
 import { getZoneById } from '../../data/zones';
 import { toTitleCase } from '../../domain/text';
 import { toPublicPet } from '../../domain/views';
@@ -41,7 +42,7 @@ export function FavoritesPage({ explorePath, petPath, service = favoriteService 
 
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="font-display text-3xl font-extrabold text-plum">{es.favorites.title}</h1>
+      <h1 className={pageTitleClass}>{es.favorites.title}</h1>
       {removed && (
         <Toast
           tone="info"
@@ -59,10 +60,10 @@ export function FavoritesPage({ explorePath, petPath, service = favoriteService 
         />
       ) : (
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-          {items.map(({ pet, cover }) => {
+          {items.map(({ pet, cover }, index) => {
             const zone = getZoneById(pet.zoneId);
             return (
-              <li key={pet.id} className={pet.available ? '' : 'opacity-70'}>
+              <li key={pet.id} style={stagger(index)} className={`animate-rise-in ${pet.available ? '' : 'opacity-70'}`}>
                 <PetCard
                   pet={toPublicPet(pet)}
                   photo={cover ? { src: photoUrl(cover), alt: cover.alt } : null}

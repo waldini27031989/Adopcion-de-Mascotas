@@ -129,7 +129,7 @@ export function CoverFlow<T>({
               transform,
               opacity,
               zIndex: 10 - Math.abs(k),
-              transition: `transform ${flat ? 150 : 600}ms cubic-bezier(.22,1,.36,1), opacity ${flat ? 150 : 600}ms`,
+              transition: `transform ${flat ? 150 : 600}ms var(--ease-out), opacity ${flat ? 150 : 600}ms var(--ease-out)`,
             }}
           >
             {/* Side cards are inert: only the active one can be focused or pressed (04 §5.4). */}
@@ -145,7 +145,7 @@ export function CoverFlow<T>({
                 tabIndex={-1}
                 aria-label={getSelectLabel(item)}
                 onClick={() => !dragged && go(index)}
-                className="absolute inset-0 cursor-pointer rounded-card"
+                className="absolute inset-0 cursor-pointer rounded-sheet bg-plum-900/45 transition-colors duration-(--duration-base) hover:bg-plum-900/25"
               />
             )}
           </div>

@@ -42,6 +42,9 @@ const PAIRS: [string, string, number][] = [
   ['off-fg', 'off-bg', 4.5],
   ['wait-fg', 'wait-bg', 4.5],
   ['no-fg', 'no-bg', 4.5],
+  ['surface', 'ok', 4.5],
+  ['ink', 'plum-50', 4.5],
+  ['ink-soft', 'plum-50', 4.5],
   ['plum-300', 'chalk', 3],
   ['ink', 'chalk', 3],
 ];

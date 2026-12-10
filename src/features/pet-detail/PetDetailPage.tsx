@@ -10,6 +10,7 @@ import { PhotoGallery } from '../../components/PhotoGallery';
 import { Toast } from '../../components/Toast';
 import { StatusBadge } from '../../components/StatusBadge';
 import { TextLink } from '../../components/TextLink';
+import { pageTitleClass } from '../../components/surfaces';
 import { getZoneById } from '../../data/zones';
 import { toTitleCase } from '../../domain/text';
 import type { TriState } from '../../domain/types';
@@ -121,7 +122,7 @@ export function PetDetailPage({ catalogPath, service = adoptionService, favorite
 
         <aside className="flex flex-col gap-4">
           <header className="flex flex-col gap-2">
-            <h1 className="font-display text-3xl font-extrabold text-plum">{pet.name}</h1>
+            <h1 className={pageTitleClass}>{pet.name}</h1>
             <p className="font-medium">{summary}</p>
             <p className="flex items-center gap-1 text-ink-soft">
               <MapPin aria-hidden size={18} />

@@ -4,6 +4,7 @@ import type { Photo } from '../domain/types';
 import type { PublicPet } from '../domain/views';
 import { es } from '../i18n/es';
 import { StatusBadge, type StatusKind } from './StatusBadge';
+import { cardClass, cardLiftClass } from './surfaces';
 
 export type PetCardVariant = 'catalogo' | 'coverflow' | 'resumen' | 'fila';
 
@@ -40,7 +41,7 @@ const BODY: Record<PetCardVariant, string> = {
 
 const PHOTO: Record<PetCardVariant, string> = {
   catalogo: 'aspect-[4/5] w-full',
-  coverflow: 'aspect-[3/4] w-full rounded-3xl',
+  coverflow: 'aspect-[3/4] w-full rounded-sheet',
   resumen: 'size-20 shrink-0 rounded-control',
   fila: 'size-20 shrink-0 rounded-control',
 };
@@ -58,16 +59,12 @@ export function PetCard({ pet, photo, zoneLabel, variant = 'catalogo', status, o
 
   return (
     <article
-      className={`relative flex overflow-hidden bg-white ${
-        flush
-          ? ''
-          : 'rounded-card border border-chalk-300 shadow-card transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-lift'
-      } ${FRAME[variant]}`}
+      className={`group/card relative flex overflow-hidden bg-surface ${flush ? '' : `${cardClass} ${cardLiftClass}`} ${FRAME[variant]}`}
     >
       <button type="button" onClick={onOpen} className={`flex min-w-0 flex-1 text-left ${BODY[variant]}`}>
         <span className={`relative block overflow-hidden bg-chalk-200 ${PHOTO[variant]}`}>
           {photo ? (
-            <img src={photo.src} alt={photo.alt} loading="lazy" className="size-full object-cover" />
+            <img src={photo.src} alt={photo.alt} loading="lazy" className="size-full object-cover transition-transform duration-(--duration-slow) ease-out group-hover/card:scale-[1.03]" />
           ) : (
             <span className="flex size-full flex-col items-center justify-center gap-1 text-ink-soft">
               <ImageOff aria-hidden size={24} />
@@ -81,9 +78,9 @@ export function PetCard({ pet, photo, zoneLabel, variant = 'catalogo', status, o
             </span>
           )}
         </span>
-        <span className={`flex min-w-0 flex-col gap-1 ${variant === 'catalogo' || overlay ? 'p-3' : ''}`}>
+        <span className={`flex min-w-0 flex-col gap-1 ${variant === 'catalogo' || overlay ? 'p-4' : ''}`}>
           {!overlay && <span className="truncate font-display text-xl font-semibold tracking-tight text-plum">{pet.name}</span>}
-          {!overlay && <span className="text-base font-medium">{summary}</span>}
+          {!overlay && <span className="text-hint font-medium text-ink-soft">{summary}</span>}
           <span className="flex items-center gap-1 text-sm text-ink-soft">
             <MapPin aria-hidden size={16} className="shrink-0" />
             <span className="truncate">{zoneLabel}</span>

@@ -8,7 +8,7 @@ const STATUSES = {
   available: { box: 'bg-ok-bg text-ok-fg', icon: CircleCheck, label: es.petStatus.available },
   unavailable: { box: 'bg-off-bg text-off-fg', icon: CircleSlash, label: es.petStatus.unavailable },
   pending: { box: 'bg-wait-bg text-wait-fg', icon: Clock, label: es.requestStatus.pending },
-  accepted: { box: 'bg-lime text-ink', icon: PartyPopper, label: es.requestStatus.accepted },
+  accepted: { box: 'bg-ok text-white', icon: PartyPopper, label: es.requestStatus.accepted },
   rejected: { box: 'bg-no-bg text-no-fg', icon: CircleX, label: es.requestStatus.rejected },
 } as const;
 
