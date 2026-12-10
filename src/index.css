@@ -121,6 +121,26 @@
   }
 }
 
+/* Horizontal page padding that also clears a notch in landscape (04 §7). */
+@utility pad-safe-x {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+  @media (min-width: 48rem) {
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+  }
+}
+
+/* Pressed feedback for controls without their own (VD-23): a quick shrink, only transform and color. */
+@utility pressable {
+  transition-property: color, background-color, border-color, transform;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
 /* Motion (04 §6): the like heart bounces and skeletons sweep a soft shine instead of blinking. */
 @keyframes heart-pop {
   0% { transform: scale(1); }
@@ -140,14 +160,41 @@
   from { opacity: 0; transform: translateY(12px); }
 }
 
-/* Screen changes (VD-21): only <main> crossfades with a short rise; the bar stays still. */
+/*
+ * Screen changes (VD-21, VD-22): only the content area takes part, so the bar stays still. The direction
+ * set by the router glue in `html[data-nav]` decides the motion: deeper slides in from the side, back goes
+ * the other way, a section switch rises and a replace is a plain fade. Only transform and opacity move.
+ */
+:root {
+  --nav-shift: 24px;
+}
 @keyframes page-in {
   from { opacity: 0; transform: translateY(8px); }
 }
 @keyframes page-out {
   to { opacity: 0; }
 }
+@keyframes slide-from-end {
+  from { opacity: 0; transform: translateX(var(--nav-shift)); }
+}
+@keyframes slide-from-start {
+  from { opacity: 0; transform: translateX(calc(var(--nav-shift) * -1)); }
+}
+@keyframes slide-to-start {
+  to { opacity: 0; transform: translateX(calc(var(--nav-shift) * -0.4)); }
+}
+@keyframes slide-to-end {
+  to { opacity: 0; transform: translateX(calc(var(--nav-shift) * 0.4)); }
+}
 
+/* The live page sits under the animation: let pointer events through so a transition never blocks input. */
+::view-transition,
+::view-transition-group(*),
+::view-transition-image-pair(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  pointer-events: none;
+}
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -157,6 +204,29 @@
 }
 ::view-transition-new(page) {
   animation: page-in var(--duration-enter) var(--ease-out) both;
+}
+:root[data-nav='forward'],
+:root[data-nav='lateral-next'] {
+  &::view-transition-old(page) { animation-name: slide-to-start; }
+  &::view-transition-new(page) { animation-name: slide-from-end; }
+}
+:root[data-nav='back'],
+:root[data-nav='lateral-prev'] {
+  &::view-transition-old(page) { animation-name: slide-to-end; }
+  &::view-transition-new(page) { animation-name: slide-from-start; }
+}
+:root[data-nav='replace'] {
+  &::view-transition-new(page) { animation-name: fade-in; }
+}
+
+/* A sliding indicator draws the selected background (VD-22); the option keeps only its text style. */
+[data-sliding='on'] :is([aria-current='page'], [aria-selected='true'], [aria-pressed='true']) {
+  background-color: transparent;
+}
+
+/* Coming back to a list: its cards are already known, so they do not enter one after another again. */
+:root[data-nav-pop='1'] .animate-rise-in {
+  animation: none;
 }
 
 /* The card photo and name travel to the profile; the group animates size and position. */
@@ -238,6 +308,16 @@
 }
 .leaflet-container .leaflet-bar a:hover {
   background-color: var(--color-plum-100);
+}
+
+/* Leaflet zoom buttons reach 44 px on touch screens (RNF-018); desktop keeps the default size. */
+@media (pointer: coarse) {
+  /* `[role]` outweighs Leaflet's own `.leaflet-touch .leaflet-bar a` size, which loads later. */
+  .leaflet-container .leaflet-bar a[role='button'] {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

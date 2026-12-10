@@ -28,7 +28,8 @@ import { RequestDialog } from '../requests/RequestDialog';
 
 interface PetDetailPageProps {
   /** Where «back» goes and where a missing pet sends the user. */
-  catalogPath: string;
+  /** Where «Volver a explorar» goes: the Explore view the tab was last on. */
+  explorePath: string;
   /** Replaceable in tests. */
   service?: AdoptionService;
   favorites?: FavoriteService;
@@ -49,7 +50,7 @@ function traits(pet: PublicPet): Array<{ key: TraitKey; value: string }> {
 }
 
 /** Full profile of one pet with its photos, data, request state and the contact when allowed (RF-009). */
-export function PetDetailPage({ catalogPath, service = adoptionService, favorites = favoriteService }: PetDetailPageProps) {
+export function PetDetailPage({ explorePath, service = adoptionService, favorites = favoriteService }: PetDetailPageProps) {
   const { id } = useParams();
   const navigate = useAnimatedNavigate();
   const { userId } = useSession();
@@ -65,7 +66,7 @@ export function PetDetailPage({ catalogPath, service = adoptionService, favorite
         icon={PawPrint}
         title={es.petDetail.notFoundTitle}
         text={es.petDetail.notFoundText}
-        action={<Button onClick={() => navigate(catalogPath)}>{es.petDetail.notFoundAction}</Button>}
+        action={<Button onClick={() => navigate(explorePath)}>{es.petDetail.notFoundAction}</Button>}
       />
     );
   }
@@ -92,7 +93,7 @@ export function PetDetailPage({ catalogPath, service = adoptionService, favorite
 
   return (
     <article className="flex flex-col gap-6">
-      <TextLink to={catalogPath}>← {es.petDetail.back}</TextLink>
+      <TextLink to={explorePath} variant="back">← {es.petDetail.back}</TextLink>
       {!pet.available && <Banner tone="warning">{es.petDetail.unavailable}</Banner>}
       <AnimatePresence>{sent && <Toast tone="exito" message={sent} onDismiss={() => setSent(null)} />}</AnimatePresence>
       {refusal && (

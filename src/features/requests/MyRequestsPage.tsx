@@ -5,6 +5,8 @@ import { Button } from '../../components/Button';
 import { ContactCard } from '../../components/ContactCard';
 import { EmptyState } from '../../components/EmptyState';
 import { PetCard } from '../../components/PetCard';
+import { SlidingIndicator } from '../../components/SlidingIndicator';
+import { useSlidingIndicator } from '../../motion/useSlidingIndicator';
 import { pageTitleClass, segmentedGroupClass, segmentedItemClass, stagger } from '../../components/surfaces';
 import { getZoneById } from '../../data/zones';
 import { toTitleCase } from '../../domain/text';
@@ -34,6 +36,7 @@ export function MyRequestsPage({ explorePath, petPath, notices = noticeService }
   const items = useMyRequests(userId ?? '');
   const unseen = useRequesterNoticeIds(userId ?? '');
   const [filter, setFilter] = useState<Filter>('all');
+  const { attachContainer, attachIndicator } = useSlidingIndicator(filter);
   // Resolutions that were new when this list was opened keep their «nuevo» label during the visit (04 §9.10).
   const [fresh, setFresh] = useState<ReadonlySet<string>>(new Set());
 
@@ -64,7 +67,8 @@ export function MyRequestsPage({ explorePath, petPath, notices = noticeService }
     <section className="flex flex-col gap-4">
       <h1 className={pageTitleClass}>{es.myRequests.title}</h1>
 
-      <div role="group" aria-label={es.myRequests.filters} className={`self-start ${segmentedGroupClass}`}>
+      <div role="group" aria-label={es.myRequests.filters} ref={attachContainer} className={`self-start ${segmentedGroupClass}`}>
+        <SlidingIndicator attachIndicator={attachIndicator} tone="plum" />
         {FILTERS.map((key) => (
           <button
             key={key}

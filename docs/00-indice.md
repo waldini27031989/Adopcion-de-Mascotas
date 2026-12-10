@@ -24,6 +24,8 @@ Si dos documentos se contradicen, gana el de la fila de arriba. Nunca se resuelv
 | [03-modelo-de-datos](03-modelo-de-datos.md) | JSON exacto por entidad (§4), invariantes INV-01 a INV-17 (§6), semilla (§9) | Tocas tipos, validadores, repositorios o datos |
 | [04-prototipado-visual](04-prototipado-visual.md) | Paleta y tokens (§3), tipografía (§4), Cover Flow (§5), navegación (§8), wireframes (§9), componentes (§10), UX (§11) | Construyes o revisas interfaz |
 | [05-plan-de-implementacion](05-plan-de-implementacion.md) | Método (§1), tabla de iteraciones (§2.1), pruebas (§3), auditoría (§4), despliegue (§5) | Vas a empezar, pedir o cerrar una iteración |
+| [06-navegacion-avanzada](06-navegacion-avanzada.md) | Fase 3 (propuesta): auditoría de transiciones, problemas, tecnología por caso, criterios NAV-xx y plan por grupos | Vas a tocar transiciones, View Transitions, indicadores o la navegación animada |
+| [07-experiencia-tactil-responsive](07-experiencia-tactil-responsive.md) | Fase 4 (implementada, VD-23): auditoría táctil y responsive, gestos, barra inferior, evaluación PWA, criterios TCH-xx y plan por grupos | Vas a tocar gestos, navegación móvil, paneles, tamaños de pantalla o PWA |
 | [requirements/00 a 03](requirements/00-business-overview.md) | Visión de negocio, contexto, alcance, actores | Necesitas el porqué de negocio o quién hace qué |
 | [requirements/04](requirements/04-business-processes.md) | Procesos PR-xx con pasos y excepciones | Necesitas el flujo completo de una funcionalidad |
 | [requirements/05](requirements/05-functional-requirements.md) | RF-001 a RF-023 | Siempre que implementes o verifiques una funcionalidad |

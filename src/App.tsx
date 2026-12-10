@@ -1,5 +1,6 @@
 import { ErrorBoundary } from './app/ErrorBoundary';
 import type { Persistence } from './data/persistence';
+import { NavigationTracker } from './motion/NavigationTracker';
 import { PersistenceProvider } from './hooks/persistenceContext';
 import { SessionProvider } from './hooks/sessionContext';
 import { AppRoutes } from './routes';
@@ -18,6 +19,7 @@ export function App({ db, session, auth }: AppProps) {
     <PersistenceProvider value={db}>
       <SessionProvider value={session}>
         <ErrorBoundary>
+          <NavigationTracker />
           <AppRoutes auth={auth} />
         </ErrorBoundary>
       </SessionProvider>

@@ -25,9 +25,10 @@ function markerIcon(count: number, selected: boolean): L.DivIcon {
   const colors = selected ? 'border-plum bg-lime text-ink scale-125' : 'border-lime bg-plum text-chalk';
   return L.divIcon({
     className: '',
-    iconSize: [36, 36],
-    iconAnchor: [18, 44],
-    html: `<span class="flex size-9 -rotate-45 items-center justify-center rounded-full rounded-bl-none border-2 font-bold shadow-card ${colors}"><span class="rotate-45">${count}</span></span>`,
+    // The marker box is 44 px for a finger; the drop inside stays 36 px and its tip sits on the anchor.
+    iconSize: [44, 44],
+    iconAnchor: [22, 47],
+    html: `<span class="flex size-11 items-center justify-center"><span class="flex size-9 -rotate-45 items-center justify-center rounded-full rounded-bl-none border-2 font-bold shadow-card ${colors}"><span class="rotate-45">${count}</span></span></span>`,
   });
 }
 

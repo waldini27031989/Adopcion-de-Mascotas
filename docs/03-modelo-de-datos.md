@@ -52,6 +52,7 @@ En las tablas siguientes se escribe **«+ control»** para indicar que el regist
 | SessionStorage | `adopt.session` | `{ userId }` | No (por pestaña) |
 | SessionStorage | `adopt.passed` | Arreglo de `id` de mascotas | No (por pestaña) |
 | SessionStorage | `adopt.filters` | `{ species, lifeStage, zoneId }` | No (por pestaña) |
+| SessionStorage | `adopt.view` | Texto: `catalog`, `cards` o `map` | No (por pestaña) |
 
 ### 3.1 `adopt.db`
 
@@ -105,7 +106,8 @@ Esta clave no lleva `rev`: la publicación escribe fotos y luego datos, y el con
 ```
 
 - `adopt.session` guarda **solo el `id`**. Los datos del usuario se leen siempre de `adopt.db`, de modo que un cambio en el usuario se ve en seguida (RN-002, RNF-003).
-- `adopt.passed` y `adopt.filters` se vacían al cerrar sesión.
+- `adopt.view` (texto plano: `catalog`, `cards` o `map`) recuerda en qué vista de Explorar quedó la pestaña; «Explorar» vuelve a ella. Sin valor, o con uno ilegible, se muestra `cards` (Exploración).
+- `adopt.passed`, `adopt.filters` y `adopt.view` se vacían al cerrar sesión.
 - Si `adopt.session` apunta a un usuario que ya no existe, se descarta y la pestaña vuelve al acceso (D-32).
 
 ## 4. Entidades
@@ -461,6 +463,7 @@ Los números se medirán con datos reales al construir la capa de datos. Si difi
 | `adopt.session` | ENT-07 | RF-003, RN-002, RNF-003 |
 | `adopt.passed` | ENT-07 | RF-010, RN-017 |
 | `adopt.filters` | ENT-07 | RF-012 |
+| `adopt.view` | ENT-07 | VD-09 |
 | Campos de control | todas | RF-023, RN-018, RN-022, RNF-027, RNF-030, RNF-031 |
 | `rev` | contenedor | RF-020, RNF-029 |
 | `schemaVersion` | contenedor | RF-021, RNF-034 |

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { MemoryAdapter } from '../data/storage/MemoryAdapter';
-import { FILTERS_KEY, PASSED_KEY, SESSION_KEY, createSessionStore, type SessionStore } from './sessionStore';
+import { FILTERS_KEY, PASSED_KEY, SESSION_KEY, VIEW_KEY, createSessionStore, type SessionStore } from './sessionStore';
 
 let storage: MemoryAdapter;
 let session: SessionStore;
@@ -111,5 +111,30 @@ describe('passed pets (RN-017)', () => {
     const storage = new MemoryAdapter();
     storage.setItem('adopt.passed', '{oops');
     expect(createSessionStore(storage).getPassed().size).toBe(0);
+  });
+});
+
+describe('last Explore view', () => {
+  it('is exploration until the tab picks one', () => {
+    expect(createSessionStore(new MemoryAdapter()).getView()).toBe('cards');
+  });
+
+  it('remembers the chosen view, notifies once per change and is dropped on sign-out', () => {
+    const storage = new MemoryAdapter();
+    const store = createSessionStore(storage);
+    let calls = 0;
+    store.subscribe(() => calls++);
+    store.setView('map');
+    store.setView('map');
+    expect(calls).toBe(1);
+    expect(createSessionStore(storage).getView()).toBe('map');
+    store.clear();
+    expect(store.getView()).toBe('cards');
+  });
+
+  it('falls back to exploration when the stored value is not a view', () => {
+    const storage = new MemoryAdapter();
+    storage.setItem(VIEW_KEY, 'grid');
+    expect(createSessionStore(storage).getView()).toBe('cards');
   });
 });

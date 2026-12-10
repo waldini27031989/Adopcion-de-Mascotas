@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const SHOTS = '/tmp/claude-1000/s/767644515551/scratchpad';
+// Captures go to the (git-ignored) Playwright output folder, never to a machine-specific path.
+const SHOTS = 'test-results/motion-shots';
 
 async function enterExploration(page: Page) {
   await page.goto('/#/acceso');
@@ -88,6 +89,7 @@ test.describe('Catalog to profile transition', () => {
     await page.goto('/#/acceso');
     await page.getByRole('button', { name: /Marta Rojas/ }).click();
     await expect(page.getByRole('heading', { name: 'Explorar' })).toBeVisible();
+    await page.goto('/#/explorar/catalogo'); // login lands on exploration by default
     await expect(page.locator('ul > li article').first()).toBeVisible();
     const card = page.locator('ul > li article').first();
     const name = (await card.locator('button .font-display').first().textContent())!.trim();
@@ -132,6 +134,7 @@ test.describe('Dialogs', () => {
     await page.goto('/#/acceso');
     await page.getByRole('button', { name: /Marta Rojas/ }).click();
     await expect(page.getByRole('heading', { name: 'Explorar' })).toBeVisible();
+    await page.goto('/#/explorar/catalogo'); // login lands on exploration by default
     await page.locator('ul > li article button').first().click();
     await page.getByRole('button', { name: 'Quiero adoptar' }).click();
     return page.getByRole('dialog');
