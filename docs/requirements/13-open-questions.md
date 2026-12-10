@@ -54,7 +54,7 @@ Este documento es la fuente de verdad de las decisiones. Si otro documento contr
 | D-32 | Si el usuario de una sesión ya no existe tras restaurar, la sesión vuelve al acceso con un aviso. | RF-003, RF-022 |
 | D-33 | Los requerimientos no funcionales propuestos quedan aceptados. | [06](06-non-functional-requirements.md) |
 | D-34 | Los cierres del sistema usan el estado Rechazada con un motivo («Mascota ya dada en adopción» o «Mascota ya no disponible»). No hay un cuarto estado. | RF-018, RN-008 |
-| D-35 | No hay navegación anónima: toda pestaña necesita una sesión. | RN-002 |
+| D-35 | No hay navegación anónima: toda pestaña necesita una sesión para acceder a las vistas funcionales (explorar, perfil, mapa, favoritos, publicar, solicitudes). La portada inicial (`#/`) es pública y solo muestra fotos de demostración, la leyenda de afinidad y el acceso a `#/acceso` (sin listar usuarios ni exponer datos del dominio). | RN-002, VD-24 |
 | D-36 | Datos de ejemplo: unos 4 usuarios y 12 mascotas, con 2 no disponibles y algunas solicitudes y favoritos. | RF-021, [10](10-conceptual-data-model.md) |
 | D-37 | Se aceptan como limitaciones de la demostración: la identidad sin contraseña (RIE-02) y los datos locales visibles (RIE-03). | [12](12-assumptions-and-constraints.md) |
 | D-38 | La documentación se genera en `docs/requirements/` por tandas, y se actualizan la visión de alcance y CLAUDE.md. | [02](02-scope.md) |

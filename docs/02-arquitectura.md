@@ -107,6 +107,7 @@ proyecto-final-1/
 │   ├── hooks/                            # useSession, usePets, useRequests, useNotices, useSearch...
 │   ├── features/
 │   │   ├── auth/                         # acceso simulado y registro
+│   │   ├── home/                         # portada pública de inicio y carrusel de fotos (VD-24)
 │   │   ├── pets/                         # publicar, editar, «Mis mascotas»
 │   │   ├── browse/                       # catálogo, exploración, mapa, filtros, selector de vista
 │   │   ├── pet-detail/                   # perfil detallado
