@@ -109,3 +109,89 @@ test('CA-006: resolving a request another tab already resolved is refused and th
   await expect(tabB.getByText('Aceptada')).toBeVisible();
   await context.close();
 });
+
+test('RF-019, CA-001 (steps 7-8) and CA-008: the requester sees the answer and the contact live in «Mis solicitudes»', async ({ browser }) => {
+  const { context, tabA, tabB } = await freshContext(browser);
+  await enterAs(tabA, 'Ana Flores');
+  await enterAs(tabB, 'Pablo Soliz');
+  await requestAdoption(tabB, 'pet-luna');
+
+  await tabB.goto('/#/explorar/catalogo');
+  await tabB.getByRole('link', { name: 'Solicitudes', exact: true }).click();
+  const luna = tabB.getByRole('listitem').filter({ hasText: 'Luna' });
+  await expect(luna.getByText('Esperando respuesta')).toBeVisible();
+  await expect(tabB.locator('body')).not.toContainText('70000001'); // Ana's phone stays hidden while pending
+
+  await tabA.goto('/#/mis-mascotas/pet-luna/solicitudes');
+  await tabA.getByRole('button', { name: 'Dar en adopción' }).click();
+  await tabA.getByRole('dialog').getByRole('button', { name: 'Dar en adopción' }).click();
+
+  await expect(luna.getByText('Aceptada')).toBeVisible(); // no reload
+  await expect(luna.getByText(/70000001/)).toBeVisible();
+  await expect(luna.getByText('nuevo')).toBeVisible();
+  await context.close();
+});
+
+test('D-30: the navigation shows resolved requests not seen yet and clears when «Mis solicitudes» opens', async ({ browser }) => {
+  const { context, tabA, tabB } = await freshContext(browser);
+  await enterAs(tabA, 'Ana Flores');
+  await enterAs(tabB, 'Pablo Soliz');
+  await requestAdoption(tabB, 'pet-luna');
+
+  await tabA.goto('/#/mis-mascotas/pet-luna/solicitudes');
+  await tabA.getByRole('button', { name: 'Rechazar' }).click();
+  await tabA.getByRole('dialog').getByRole('button', { name: 'Rechazar' }).click();
+
+  await expect(tabB.getByRole('navigation').getByText('1 aviso nuevo')).toBeVisible();
+  await tabB.getByRole('link', { name: /^Solicitudes/ }).click();
+  await expect(tabB.getByRole('navigation').getByText(/avisos? nuevos?/)).toHaveCount(0);
+  await context.close();
+});
+
+test('CA-001: complete adoption with two sessions (publish, request, accept, answer and contact live)', async ({ browser }) => {
+  const { context, tabA, tabB } = await freshContext(browser);
+  await enterAs(tabA, 'Ana Flores');
+  await enterAs(tabB, 'Pablo Soliz');
+  await tabB.goto('/#/explorar/catalogo');
+  await expect(tabB.getByText('Pipo')).toHaveCount(0);
+
+  // 2. Ana publishes «Pipo»; it shows in her «Mis mascotas» and, live, in Pablo's catalog.
+  await tabA.goto('/#/publicar');
+  await tabA.locator('input[type="file"]').setInputFiles('e2e/fixtures/pipo.png');
+  await tabA.getByLabel(/^Nombre \*/).first().fill('Pipo');
+  await tabA.getByRole('radio', { name: 'Gato' }).check({ force: true });
+  await tabA.getByRole('radio', { name: 'Joven' }).check({ force: true });
+  await tabA.getByRole('radio', { name: 'Macho' }).check({ force: true });
+  await tabA.getByLabel(/^Descripción/).fill('Juguetón y cariñoso.');
+  await tabA.getByRole('combobox', { name: /^Zona/ }).fill('sarco');
+  await tabA.getByRole('option').first().click();
+  await tabA.getByRole('button', { name: 'Publicar mascota' }).click();
+  await expect(tabA.getByRole('heading', { name: 'Mis mascotas' })).toBeVisible();
+  await expect(tabA.getByText('Pipo').first()).toBeVisible();
+  await expect(tabB.getByText('Pipo')).toBeVisible(); // no reload
+
+  // 3-4. Pablo opens the profile: no contact; asks to adopt.
+  await tabB.getByRole('button', { name: /^Pipo/ }).click();
+  await expect(tabB.getByText(/El contacto se desbloquea/)).toBeVisible();
+  await tabB.getByRole('button', { name: 'Quiero adoptar' }).click();
+  await tabB.getByLabel(/^Mensaje/).fill('Tengo patio');
+  await tabB.getByRole('button', { name: 'Enviar solicitud' }).click();
+  await expect(tabB.getByText('Tu solicitud está pendiente. El responsable la revisará.')).toBeVisible();
+
+  // 5-6. Ana's indicator rises live; she opens the request and sees Pablo's data and message.
+  await expect(tabA.getByRole('navigation').getByText('1 aviso nuevo')).toBeVisible();
+  await tabA.getByRole('link', { name: 'Ver solicitudes de Pipo' }).click();
+  await expect(tabA.getByText('Pablo Soliz')).toBeVisible();
+  await expect(tabA.getByText('Tengo patio')).toBeVisible();
+
+  // 7-8. She accepts; Pablo's catalog drops Pipo and «Mis solicitudes» shows Aceptada with Ana's contact.
+  await tabA.getByRole('button', { name: 'Dar en adopción' }).click();
+  await tabA.getByRole('dialog').getByRole('button', { name: 'Dar en adopción' }).click();
+  await tabB.goto('/#/mis-solicitudes');
+  const pipo = tabB.getByRole('listitem').filter({ hasText: 'Pipo' });
+  await expect(pipo.getByText('Aceptada')).toBeVisible();
+  await expect(pipo.getByText(/70000001/)).toBeVisible();
+  await tabB.getByRole('link', { name: 'Explorar' }).click();
+  await expect(tabB.getByText('Pipo')).toHaveCount(0);
+  await context.close();
+});

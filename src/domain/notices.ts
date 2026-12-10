@@ -21,3 +21,13 @@ export function ownerNotices(pets: readonly Pet[], requests: readonly AdoptionRe
   }
   return { byPet, total };
 }
+
+/**
+ * Requests of the user that were resolved (accepted, rejected or closed by the system) and that
+ * they have not seen yet (D-30, 03 §4.4).
+ */
+export function requesterNoticeIds(requests: readonly AdoptionRequest[], requesterId: string): string[] {
+  return requests
+    .filter((r) => r.requesterId === requesterId && r.status !== 'pending' && !r.seenByRequester)
+    .map((r) => r.id);
+}

@@ -4,13 +4,14 @@ import { LoginPage } from './features/auth/LoginPage';
 import { BrowseLayout } from './features/browse/BrowseLayout';
 import { CatalogView } from './features/browse/CatalogView';
 import type { ViewOption } from './features/browse/ViewSwitcher';
+import { MyRequestsPage } from './features/requests/MyRequestsPage';
 import { ReceivedRequestsPage } from './features/requests/ReceivedRequestsPage';
 import { PetDetailPage } from './features/pet-detail/PetDetailPage';
 import { EditPetPage } from './features/pets/EditPetPage';
 import { MyPetsPage } from './features/pets/MyPetsPage';
 import { PublishPetPage } from './features/pets/PublishPetPage';
 import { useSession } from './hooks/sessionContext';
-import { useOwnerNotices } from './hooks/useNotices';
+import { useOwnerNotices, useRequesterNoticeIds } from './hooks/useNotices';
 import { es } from './i18n/es';
 import type { AuthService } from './services';
 
@@ -23,6 +24,7 @@ export const PATHS = {
   publish: '/publicar',
   myPets: '/mis-mascotas',
   editPet: '/mis-mascotas/:id/editar',
+  myRequests: '/mis-solicitudes',
   petRequests: '/mis-mascotas/:id/solicitudes',
 } as const;
 
@@ -43,9 +45,11 @@ const editPath = (petId: string) => `/mis-mascotas/${petId}/editar`;
 export function AppRoutes({ auth }: { auth: AuthService }) {
   const { userId } = useSession();
   const { total: newRequests } = useOwnerNotices(userId ?? '');
+  const resolved = useRequesterNoticeIds(userId ?? '').length;
   // «Mis mascotas» shows the unseen pending requests, live (RF-015, 04 §8.2).
   const navLinks = [
     { to: PATHS.explore, label: es.nav.explore },
+    { to: PATHS.myRequests, label: es.myRequests.nav, badge: resolved },
     { to: PATHS.publish, label: es.nav.publish },
     { to: PATHS.myPets, label: es.nav.myPets, badge: newRequests },
   ];
@@ -60,6 +64,7 @@ export function AppRoutes({ auth }: { auth: AuthService }) {
         <Route path={PATHS.pet} element={<PetDetailPage catalogPath={PATHS.catalog} />} />
         <Route path={PATHS.publish} element={<PublishPetPage myPetsPath={PATHS.myPets} />} />
         <Route path={PATHS.myPets} element={<MyPetsPage publishPath={PATHS.publish} editPath={editPath} requestsPath={requestsPath} />} />
+        <Route path={PATHS.myRequests} element={<MyRequestsPage explorePath={PATHS.catalog} petPath={petPath} />} />
         <Route path={PATHS.petRequests} element={<ReceivedRequestsPage myPetsPath={PATHS.myPets} />} />
         <Route path={PATHS.editPet} element={<EditPetPage myPetsPath={PATHS.myPets} />} />
       </Route>
