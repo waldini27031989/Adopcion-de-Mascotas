@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { LocalStorageAdapter } from './LocalStorageAdapter';
+import { ESTIMATED_CAPACITY, LocalStorageAdapter } from './LocalStorageAdapter';
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -30,5 +30,14 @@ describe('LocalStorageAdapter', () => {
       throw new TypeError('boom');
     });
     expect(() => new LocalStorageAdapter().setItem('k', 'v')).toThrow(TypeError);
+  });
+});
+
+describe('LocalStorageAdapter.usage', () => {
+  it('counts keys and values and reports the estimated capacity', () => {
+    const adapter = new LocalStorageAdapter();
+    expect(adapter.usage().used).toBe(0);
+    adapter.setItem('ab', 'cdef');
+    expect(adapter.usage()).toEqual({ used: 6, capacity: ESTIMATED_CAPACITY });
   });
 });

@@ -160,7 +160,7 @@ Es suficiente para la demostración, pero no para un uso real. El riesgo se mant
 
 ### 6.1 Adaptador de almacenamiento
 
-Interfaz mínima de lectura, escritura y borrado de claves de texto, con una implementación sobre LocalStorage y otra en memoria para pruebas. Es el único archivo que conoce el navegador. Captura el error de cuota y lo convierte en un error de dominio de «almacenamiento lleno».
+Interfaz mínima de lectura, escritura y borrado de claves de texto, con una implementación sobre LocalStorage y otra en memoria para pruebas. Es el único archivo que conoce el navegador. Captura el error de cuota y lo convierte en un error de dominio de «almacenamiento lleno». También informa del espacio usado y de la capacidad estimada (5 millones de caracteres, porque el navegador no la expone), que alimenta el aviso del 80 %.
 
 ### 6.2 Fachada de persistencia (TEC-05)
 

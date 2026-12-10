@@ -1,5 +1,5 @@
 import { DomainError } from '../../domain/errors';
-import type { StorageAdapter } from './StorageAdapter';
+import type { StorageAdapter, StorageUsage } from './StorageAdapter';
 
 /** In-memory adapter for tests. `capacity` (characters across all values) simulates a full quota. */
 export class MemoryAdapter implements StorageAdapter {
@@ -24,5 +24,11 @@ export class MemoryAdapter implements StorageAdapter {
 
   removeItem(key: string): void {
     this.items.delete(key);
+  }
+
+  usage(): StorageUsage {
+    let used = 0;
+    for (const v of this.items.values()) used += v.length;
+    return { used, capacity: this.capacity };
   }
 }

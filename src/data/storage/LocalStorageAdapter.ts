@@ -1,5 +1,8 @@
 import { DomainError } from '../../domain/errors';
-import type { StorageAdapter } from './StorageAdapter';
+import type { StorageAdapter, StorageUsage } from './StorageAdapter';
+
+/** Typical per-origin quota, in characters (02 §5.3). Browsers do not report the real one. */
+export const ESTIMATED_CAPACITY = 5_000_000;
 
 // Browsers disagree on the quota error: name varies, and legacy codes are 22 (WebKit/Blink) and 1014 (Firefox).
 function isQuotaError(error: unknown): boolean {
@@ -29,5 +32,14 @@ export class LocalStorageAdapter implements StorageAdapter {
 
   removeItem(key: string): void {
     localStorage.removeItem(key);
+  }
+
+  usage(): StorageUsage {
+    let used = 0;
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key !== null) used += key.length + (localStorage.getItem(key)?.length ?? 0);
+    }
+    return { used, capacity: ESTIMATED_CAPACITY };
   }
 }

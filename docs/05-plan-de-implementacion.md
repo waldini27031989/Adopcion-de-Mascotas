@@ -182,7 +182,7 @@ Cada hallazgo se clasifica como crítico, importante o menor. Se corrige o se re
 
 | Riesgo | Tratamiento |
 |---|---|
-| Cuota de LocalStorage (RIE-01) | Medir en IMP-08. Si no alcanza, cambiar solo el repositorio de fotos a IndexedDB |
+| Cuota de LocalStorage (RIE-01) | Medido en IMP-08 (Chrome): una foto de 4000×3000 y 2,1 MB queda en 1280×960 y unos 151 000 caracteres; en un almacén vacío caben 34 antes de agotar la cuota (≈5,1 millones de caracteres). Con los datos de la semilla caben alrededor de 25, como estima 02 §5.3, así que **no hace falta IndexedDB** por ahora |
 | Alcance frente al tiempo (RIE-08) | Orden de sacrificio de la sección 2.1 |
 | Safari: evento `storage` y SessionStorage | Probar desde IMP-07 y no esperar a la fase 6 |
 | La IA añade funciones no pedidas | Plantilla de la sección 1.1 y revisión de la lista de archivos tocados |
