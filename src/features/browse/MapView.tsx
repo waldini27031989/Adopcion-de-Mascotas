@@ -67,7 +67,7 @@ export default function MapView() {
             bounds={bounds}
             boundsOptions={{ padding: [40, 40], maxZoom: 14 }}
             scrollWheelZoom={false}
-            className="size-full"
+            className="isolate size-full"
           >
             <TileLayer
               url={TILES}
