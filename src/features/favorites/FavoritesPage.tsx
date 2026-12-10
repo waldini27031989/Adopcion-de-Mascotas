@@ -1,6 +1,7 @@
 import { Heart } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { Button } from '../../components/Button';
 import { EmptyState } from '../../components/EmptyState';
 import { PetActions } from '../../components/PetActions';
@@ -26,7 +27,7 @@ interface FavoritesPageProps {
 /** «Mis favoritos»: the user's marked pets; those no longer available stay, marked (RF-013, RN-016, D-13). */
 export function FavoritesPage({ explorePath, petPath, service = favoriteService }: FavoritesPageProps) {
   const { userId } = useSession();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const items = useFavorites(userId ?? '');
   const [removed, setRemoved] = useState<string | null>(null);
 
@@ -43,14 +44,14 @@ export function FavoritesPage({ explorePath, petPath, service = favoriteService 
   return (
     <section className="flex flex-col gap-4">
       <h1 className={pageTitleClass}>{es.favorites.title}</h1>
-      {removed && (
+      <AnimatePresence>{removed && (
         <Toast
           tone="info"
           message={es.favorites.removed}
           action={{ label: es.favorites.undo, onClick: undo }}
           onDismiss={() => setRemoved(null)}
         />
-      )}
+      )}</AnimatePresence>
       {items.length === 0 ? (
         <EmptyState
           icon={Heart}

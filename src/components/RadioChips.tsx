@@ -47,7 +47,7 @@ export function RadioChips({ label, options, value, onChange, hint, error, requi
               onChange={() => onChange(option.value)}
               className="peer sr-only"
             />
-            <span className={`inline-flex min-h-11 cursor-pointer items-center rounded-full border border-plum-300 bg-surface px-4 font-medium shadow-xs transition-colors duration-(--duration-fast) ease-out hover:border-plum-500 hover:bg-plum-50 ${option.muted ? 'text-ink-soft' : 'text-ink'} peer-checked:border-plum peer-checked:bg-plum-100 peer-checked:font-bold peer-checked:text-plum peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-plum`}>
+            <span className={`inline-flex min-h-11 cursor-pointer items-center rounded-full border border-plum-300 bg-surface px-4 font-medium shadow-xs transition-[color,background-color,border-color,transform] duration-(--duration-fast) ease-out active:scale-95 hover:border-plum-500 hover:bg-plum-50 ${option.muted ? 'text-ink-soft' : 'text-ink'} peer-checked:border-plum peer-checked:bg-plum-100 peer-checked:font-bold peer-checked:text-plum peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-plum`}>
               {/* The check grows in when selected, so selection is shown by more than color (RNF-020). */}
               <Check aria-hidden className="w-0 overflow-hidden opacity-0 transition-[width,opacity,margin] duration-(--duration-fast) ease-out group-has-checked:mr-1.5 group-has-checked:w-4 group-has-checked:opacity-100" size={16} strokeWidth={3} />
               {option.label}

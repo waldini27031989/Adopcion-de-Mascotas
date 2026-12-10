@@ -1,6 +1,8 @@
 import { PawPrint } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
 import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { Button } from '../../components/Button';
 import { Dialog } from '../../components/Dialog';
 import { EmptyState } from '../../components/EmptyState';
@@ -44,7 +46,7 @@ const toFormValues = (pet: Pet): PetFormValues => ({
 export function EditPetPage({ myPetsPath, service = petService }: EditPetPageProps) {
   const { id } = useParams();
   const { user } = useSession();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const live = usePetWithPhotos(id);
   // Frozen at the first render with data: later changes from other tabs must not move the base version.
   const [opened, setOpened] = useState<PetWithPhotos | null>(null);
@@ -94,7 +96,7 @@ export function EditPetPage({ myPetsPath, service = petService }: EditPetPagePro
           return { ok: true };
         }}
       />
-      {conflict && (
+      <AnimatePresence>{conflict && (
         <Dialog title={es.editPet.conflictTitle} closeLabel={es.myPets.closeDialog} onClose={() => setConflict(false)}>
           <p className="mb-6">{es.editPet.conflictText}</p>
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
@@ -104,7 +106,7 @@ export function EditPetPage({ myPetsPath, service = petService }: EditPetPagePro
             <Button onClick={loadCurrent}>{es.editPet.loadCurrent}</Button>
           </div>
         </Dialog>
-      )}
+      )}</AnimatePresence>
     </section>
   );
 }

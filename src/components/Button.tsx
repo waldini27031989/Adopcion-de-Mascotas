@@ -40,7 +40,7 @@ export function Button({
       aria-disabled={blocked || undefined}
       onClick={blocked ? undefined : rest.onClick}
       {...rest}
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 font-bold transition-[transform,box-shadow,background-color,border-color,color] duration-(--duration-fast) ease-out aria-disabled:translate-y-0 aria-disabled:cursor-not-allowed aria-disabled:shadow-none aria-disabled:border-chalk-300 aria-disabled:bg-chalk-200 aria-disabled:text-ink-soft ${VARIANTS[variant]} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 font-bold transition-[transform,box-shadow,background-color,border-color,color] duration-(--duration-fast) ease-out active:scale-[0.97] aria-disabled:translate-y-0 aria-disabled:scale-100 aria-disabled:cursor-not-allowed aria-disabled:shadow-none aria-disabled:border-chalk-300 aria-disabled:bg-chalk-200 aria-disabled:text-ink-soft ${VARIANTS[variant]} ${className}`}
     >
       {loading ? <LoaderCircle aria-hidden size={20} className="animate-spin" /> : iconLeft}
       {children}

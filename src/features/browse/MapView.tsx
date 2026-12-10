@@ -2,7 +2,8 @@ import 'leaflet/dist/leaflet.css';
 import L, { type LatLngBoundsExpression } from 'leaflet';
 import { useMemo, useRef, useState } from 'react';
 import { MapContainer, Marker, TileLayer } from 'react-leaflet';
-import { useNavigate, useOutletContext } from 'react-router-dom';
+import { useOutletContext } from 'react-router-dom';
+import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { Button } from '../../components/Button';
 import { MapUnavailable } from '../../components/MapUnavailable';
 import { PetCard } from '../../components/PetCard';
@@ -33,7 +34,7 @@ function markerIcon(count: number, selected: boolean): L.DivIcon {
 /** The pets of the current search as one marker per zone, at the zone's representative point (RF-011, RN-014, AD-15). */
 export default function MapView() {
   const { result, filters, clear, petPath, catalogPath } = useOutletContext<BrowseOutletContext>();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const covers = useCoverPhotos();
   const groups = useMemo(() => groupByZone(result.hits, getZoneById), [result.hits]);
   const [selectedId, setSelectedId] = useState<string | null>(null);

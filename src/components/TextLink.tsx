@@ -1,4 +1,6 @@
+import type { MouseEvent } from 'react';
 import { NavLink, type NavLinkProps } from 'react-router-dom';
+import { useAnimatedNavigate } from '../motion/useAnimatedNavigate';
 import { pillClass } from './surfaces';
 
 type Variant = 'inline' | 'nav' | 'action' | 'ghost';
@@ -17,6 +19,15 @@ interface TextLinkProps extends Omit<NavLinkProps, 'className'> {
 }
 
 /** In-app link; the router marks the current page with `aria-current`. */
-export function TextLink({ variant = 'inline', ...rest }: TextLinkProps) {
-  return <NavLink {...rest} className={VARIANTS[variant]} />;
+export function TextLink({ variant = 'inline', onClick, ...rest }: TextLinkProps) {
+  const navigate = useAnimatedNavigate();
+  function handleClick(event: MouseEvent<HTMLAnchorElement>) {
+    onClick?.(event);
+    const plain = event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+    if (event.defaultPrevented || !plain || (rest.target && rest.target !== '_self') || rest.reloadDocument) return;
+    // The screen change runs as a view transition; modified clicks keep the browser's own behavior.
+    event.preventDefault();
+    navigate(rest.to, { replace: rest.replace, state: rest.state });
+  }
+  return <NavLink {...rest} onClick={handleClick} className={VARIANTS[variant]} />;
 }

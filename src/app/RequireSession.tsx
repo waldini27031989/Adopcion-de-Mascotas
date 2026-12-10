@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Navigate, Outlet, useNavigate } from 'react-router-dom';
+import { Navigate, Outlet } from 'react-router-dom';
+import { useAnimatedNavigate } from '../motion/useAnimatedNavigate';
 import { AppShell } from '../components/AppShell';
 import { RestoreDemoButton } from '../features/demo/RestoreDemoDialog';
 import { useSession } from '../hooks/sessionContext';
@@ -17,7 +18,7 @@ interface RequireSessionProps {
  */
 export function RequireSession({ auth, loginPath, navLinks }: RequireSessionProps) {
   const { userId, user } = useSession();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const staleSession = userId !== null && user === null;
 
   useEffect(() => {

@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, type ReactNode } from 'react';
-import { useNavigate, useOutletContext } from 'react-router-dom';
+import { useOutletContext } from 'react-router-dom';
+import { useAnimatedNavigate } from '../../motion/useAnimatedNavigate';
 import { Button } from '../../components/Button';
 import { MapUnavailable } from '../../components/MapUnavailable';
 import { Skeleton } from '../../components/Skeleton';
@@ -23,7 +24,7 @@ class MapBoundary extends Component<{ fallback: ReactNode; children: ReactNode }
 /** Route element of the map view: loads the map on demand and never breaks the page if it cannot. */
 export function MapViewLazy() {
   const { catalogPath } = useOutletContext<BrowseOutletContext>();
-  const navigate = useNavigate();
+  const navigate = useAnimatedNavigate();
   const toCatalog = <Button onClick={() => navigate(catalogPath)}>{es.explore.map.toCatalog}</Button>;
   return (
     <MapBoundary fallback={<MapUnavailable action={toCatalog} />}>

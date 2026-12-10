@@ -163,11 +163,16 @@ Calculado con la fórmula WCAG 2.1 (script de verificación en el espacio de tra
   --shadow-overlay: 0 4px 8px rgb(26 20 44 / .08), 0 32px 64px -24px rgb(26 20 44 / .6);
   --shadow-press: 0 1px 0 rgb(26 20 44 / .25);
 
-  /* Motion (VD-20): three durations and one curve. */
+  /* Motion (VD-20, extended by VD-21): durations and curves. */
   --duration-fast: 120ms;
   --duration-base: 180ms;
   --duration-slow: 280ms;
+  --duration-enter: 360ms;
+  --duration-exit: 200ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: linear(0, 0.42 9%, 0.9 20%, 1.06 30%, 1.02 42%, 0.99 58%, 1);
 
   --container-page: 1280px;
 }
@@ -839,10 +844,11 @@ Checklist de aceptación visual (RNF-018, RNF-019, RNF-020, RNF-021).
 | VD-18 | Plum sigue como color principal de marca y Lime gana presencia: píldora activa, chips y opciones seleccionadas, insignias, titular destacado sobre Plum e iconos de estados vacíos, siempre como relleno con texto `ink`/`plum` o como texto sobre Plum. **Acotada por VD-19:** las opciones seleccionadas dejan de ser Lime. | Lime como color primario de superficies (barra y héroe en Lime): se probó y se descartó por decisión del usuario. |
 | VD-19 | Fase de modernización visual: Lime se reserva para acción primaria, página actual de la navegación y novedad. Los chips y el selector segmentado seleccionados usan Plum con marca de verificación. «Aceptada» pasa a verde sólido `ok` con texto blanco (sustituye a la parte de VD-02 que la hacía Lime). | Lime en tres significados a la vez (navegación, selección y «aceptada»): el usuario no distinguía «dónde estoy» de «qué elegí». |
 | VD-20 | Tokens de superficie (`surface`, `plum-50`), escala de sombras teñidas con un nivel por contexto, radio `sheet` para diálogos y tokens de movimiento (3 duraciones y 1 curva). Tarjetas con sombra y aro tenue, sin borde sólido. | Valores sueltos por componente (6 duraciones, 3 curvas y `rounded-3xl`). |
+| VD-21 | Fase de movimiento: dos duraciones (`enter` 360 ms, `exit` 200 ms) y tres curvas (`ease-in`, `ease-in-out`, `ease-spring`) se suman a los tokens de VD-20. Un único módulo `src/motion/` con los resortes de JS (librería `motion`, solo para el Cover Flow, los diálogos y los avisos); el resto, CSS y View Transitions como mejora progresiva. Solo `transform` y `opacity`. Con movimiento reducido no hay resorte ni seguimiento del arrastre. No cambia colores, formas ni distribución. | Varias librerías de animación; animar propiedades que recalculan el layout. |
 
 ### 13.3 Siguientes pasos
 
-1. Confirmar o ajustar VD-01 a VD-20 (en especial VD-04 tipografía, VD-08 navegación y VD-12 nombre).
+1. Confirmar o ajustar VD-01 a VD-21 (en especial VD-04 tipografía, VD-08 navegación y VD-12 nombre).
 2. En IMP-07 (primera iteración con pantallas), volcar la sección 3.6 en `src/index.css` y registrar las fuentes.
 3. Construir `Button`, `Field` y los demás componentes base sin datos en IMP-07, y probar el contraste con una herramienta automática (RNF-018). Los componentes de presentación (`StatusBadge`, `IconButton`, `NoticeBadge`, `TextLink`, controles de formulario, `EmptyState`, `Skeleton`, `Toast` y `PetCard`) también se construyen en IMP-07. Los que llevan lógica o datos (`PetActions`, `PhotoGallery`, `CoverFlow`, `ContactCard`, `FilterBar`, `ViewSwitcher`, `PhotoUploader` y la navegación) llegan con su iteración, según [05](05-plan-de-implementacion.md).
 4. Validar el Cover Flow en un dispositivo móvil real (rendimiento de 5 tarjetas con transformaciones 3D) antes de fijar la cantidad de tarjetas visibles.
