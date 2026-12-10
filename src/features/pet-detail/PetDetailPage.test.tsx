@@ -9,6 +9,7 @@ import { PersistenceProvider } from '../../hooks/persistenceContext';
 import { SessionProvider } from '../../hooks/sessionContext';
 import { es } from '../../i18n/es';
 import { createAdoptionService, type AdoptionService } from '../../services/adoptionService';
+import { createFavoriteService } from '../../services/favoriteService';
 import { createSessionStore } from '../../session/sessionStore';
 import { PetDetailPage } from './PetDetailPage';
 
@@ -22,7 +23,7 @@ function renderProfile(petId: string, userId: string, service: AdoptionService =
       <SessionProvider value={session}>
         <MemoryRouter initialEntries={[`/mascotas/${petId}`]}>
           <Routes>
-            <Route path="/mascotas/:id" element={<PetDetailPage catalogPath="/explorar/catalogo" service={service} />} />
+            <Route path="/mascotas/:id" element={<PetDetailPage catalogPath="/explorar/catalogo" service={service} favorites={createFavoriteService(db)} />} />
             <Route path="/explorar/catalogo" element={<p>Catálogo</p>} />
           </Routes>
         </MemoryRouter>
@@ -195,5 +196,21 @@ describe('«Quiero adoptar» (RF-014)', () => {
     await userEvent.click(ask());
     await userEvent.click(screen.getByRole('button', { name: es.adopt.confirm }));
     expect(screen.getByRole('alert')).toHaveTextContent(es.adopt.refusal.already_requested);
+  });
+});
+
+describe('favorite from the profile (RF-013, RN-016)', () => {
+  it('marks and unmarks the pet', async () => {
+    renderProfile('pet-rocky', 'usr-pablo');
+    await userEvent.click(screen.getByRole('button', { name: es.ui.likeName('Rocky') }));
+    expect(db.favorites.get().some((f) => f.userId === 'usr-pablo' && f.petId === 'pet-rocky')).toBe(true);
+    await userEvent.click(screen.getByRole('button', { name: es.ui.unlikeName('Rocky') }));
+    expect(db.favorites.get().some((f) => f.userId === 'usr-pablo' && f.petId === 'pet-rocky')).toBe(false);
+  });
+
+  it('does not offer «Me gusta» to the owner, nor show who marked the pet', () => {
+    renderProfile('pet-luna', 'usr-ana');
+    expect(screen.queryByRole('button', { name: /Me gusta|Quitar me gusta/ })).not.toBeInTheDocument();
+    expect(screen.queryByText('Marta Rojas')).not.toBeInTheDocument();
   });
 });

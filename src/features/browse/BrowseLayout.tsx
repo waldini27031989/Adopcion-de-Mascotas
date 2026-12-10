@@ -7,10 +7,12 @@ import { ViewSwitcher, type ViewOption } from './ViewSwitcher';
 interface BrowseLayoutProps {
   views: readonly ViewOption[];
   petPath: (petId: string) => string;
+  catalogPath: string;
+  requestsPath: string;
 }
 
 /** Explore frame: view switcher and filters common to the three views (RF-012), then the chosen view. */
-export function BrowseLayout({ views, petPath }: BrowseLayoutProps) {
+export function BrowseLayout({ views, petPath, catalogPath, requestsPath }: BrowseLayoutProps) {
   const browse = useBrowse();
   return (
     <section className="flex flex-col gap-4">
@@ -26,7 +28,7 @@ export function BrowseLayout({ views, petPath }: BrowseLayoutProps) {
           resultCount={browse.result.total}
         />
         <div>
-          <Outlet context={{ ...browse, petPath }} />
+          <Outlet context={{ ...browse, petPath, catalogPath, requestsPath }} />
         </div>
       </div>
     </section>

@@ -23,6 +23,11 @@ export interface StoredFilters {
 
 export const NO_FILTERS: StoredFilters = Object.freeze({ species: null, lifeStage: null, zoneId: null });
 
+/** True when any filter of the tab has a value. */
+export function hasStoredFilters(filters: StoredFilters): boolean {
+  return filters.species !== null || filters.lifeStage !== null || filters.zoneId !== null;
+}
+
 /** Why the tab was sent back to the access screen (shown once as a notice). */
 export type SessionNotice = 'user_missing' | null;
 
@@ -35,6 +40,10 @@ export interface SessionStore {
   /** Filters of this tab; unreadable stored data counts as no filters. Same object until they change. */
   getFilters(): StoredFilters;
   setFilters(filters: StoredFilters): void;
+  /** Ids of the pets passed in this tab (RN-017). Same object until the list changes. */
+  getPassed(): ReadonlySet<string>;
+  /** Hides a pet from the exploration for the rest of the tab's session; survives reloads, not a new tab. */
+  pass(petId: string): void;
   getNotice(): SessionNotice;
   setNotice(notice: SessionNotice): void;
   subscribe(listener: () => void): () => void;
@@ -46,6 +55,16 @@ export function createSessionStore(storage: KeyValueStore): SessionStore {
   // Cache keyed by the stored text so `getFilters` returns a stable object (useSyncExternalStore).
   let filtersText: string | null = null;
   let filtersValue: StoredFilters = NO_FILTERS;
+  let passedText: string | null = null;
+  let passedValue: ReadonlySet<string> = new Set();
+  function getPassed(): ReadonlySet<string> {
+    const text = storage.getItem(PASSED_KEY);
+    if (text !== passedText) {
+      passedText = text;
+      passedValue = parsePassed(text);
+    }
+    return passedValue;
+  }
   const notify = () => listeners.forEach((listener) => listener());
 
   return {
@@ -90,6 +109,14 @@ export function createSessionStore(storage: KeyValueStore): SessionStore {
       notify();
     },
 
+    getPassed,
+
+    pass(petId) {
+      const next = [...getPassed(), petId].filter((id, index, all) => all.indexOf(id) === index);
+      storage.setItem(PASSED_KEY, JSON.stringify(next));
+      notify();
+    },
+
     getNotice: () => notice,
 
     setNotice(next) {
@@ -115,5 +142,15 @@ function parseFilters(text: string | null): StoredFilters {
     return { species, lifeStage, zoneId };
   } catch {
     return NO_FILTERS;
+  }
+}
+
+function parsePassed(text: string | null): ReadonlySet<string> {
+  if (text === null) return new Set();
+  try {
+    const value: unknown = JSON.parse(text);
+    return new Set(Array.isArray(value) ? value.filter((id): id is string => typeof id === 'string') : []);
+  } catch {
+    return new Set(); // damaged: nothing is hidden
   }
 }

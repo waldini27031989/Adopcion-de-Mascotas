@@ -16,3 +16,16 @@ export function useBrowseFilters(): BrowseFilters {
   const clear = useCallback(() => store.setFilters(NO_FILTERS), [store]);
   return { filters, setFilters, clear };
 }
+
+export interface PassedPets {
+  passed: ReadonlySet<string>;
+  pass: (petId: string) => void;
+}
+
+/** The pets passed in this tab (RN-017). */
+export function usePassedPets(): PassedPets {
+  const store = useContext(SessionContext);
+  const passed = useSyncExternalStore(store.subscribe, store.getPassed);
+  const pass = useCallback((petId: string) => store.pass(petId), [store]);
+  return { passed, pass };
+}

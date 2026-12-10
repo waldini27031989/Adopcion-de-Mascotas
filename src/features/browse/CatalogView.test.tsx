@@ -9,6 +9,7 @@ import { PersistenceProvider } from '../../hooks/persistenceContext';
 import { SessionProvider } from '../../hooks/sessionContext';
 import { es } from '../../i18n/es';
 import { createSessionStore, type SessionStore } from '../../session/sessionStore';
+import { createFavoriteService } from '../../services/favoriteService';
 import { BrowseLayout } from './BrowseLayout';
 import { CatalogView } from './CatalogView';
 
@@ -28,8 +29,8 @@ function renderCatalog(userId = 'usr-marta') {
       <SessionProvider value={session}>
         <MemoryRouter initialEntries={['/explorar/catalogo']}>
           <Routes>
-            <Route path="/explorar" element={<BrowseLayout views={VIEWS} petPath={(id) => `/mascotas/${id}`} />}>
-              <Route path="catalogo" element={<CatalogView />} />
+            <Route path="/explorar" element={<BrowseLayout views={VIEWS} petPath={(id) => `/mascotas/${id}`} catalogPath="/explorar/catalogo" requestsPath="/mis-solicitudes" />}>
+              <Route path="catalogo" element={<CatalogView favorites={createFavoriteService(db)} />} />
             </Route>
             <Route path="/mascotas/:id" element={<p>Perfil</p>} />
           </Routes>
@@ -84,9 +85,19 @@ describe('catalog (RF-008, RN-005)', () => {
     }
   });
 
-  it('shows the like button disabled until favorites exist (IMP-17)', () => {
+  it('marks and unmarks a favorite from the card (RF-013)', async () => {
     renderCatalog();
-    expect(screen.getByRole('button', { name: es.ui.likeName('Rocky') })).toBeDisabled();
+    const heart = screen.getByRole('button', { name: es.ui.likeName('Rocky') });
+    expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(heart);
+    expect(db.favorites.get().some((f) => f.userId === 'usr-marta' && f.petId === 'pet-rocky')).toBe(true);
+    await userEvent.click(screen.getByRole('button', { name: es.ui.unlikeName('Rocky') }));
+    expect(db.favorites.get().some((f) => f.userId === 'usr-marta' && f.petId === 'pet-rocky')).toBe(false);
+  });
+
+  it('shows the seeded favorites of the user as pressed hearts', () => {
+    renderCatalog();
+    expect(screen.getAllByRole('button', { pressed: true })).toHaveLength(2); // Luna and Mia
   });
 });
 

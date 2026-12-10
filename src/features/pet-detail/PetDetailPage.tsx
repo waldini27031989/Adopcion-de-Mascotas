@@ -5,6 +5,7 @@ import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
 import { ContactCard } from '../../components/ContactCard';
 import { EmptyState } from '../../components/EmptyState';
+import { PetActions } from '../../components/PetActions';
 import { PhotoGallery } from '../../components/PhotoGallery';
 import { Toast } from '../../components/Toast';
 import { StatusBadge } from '../../components/StatusBadge';
@@ -14,10 +15,11 @@ import { toTitleCase } from '../../domain/text';
 import type { TriState } from '../../domain/types';
 import type { PublicPet } from '../../domain/views';
 import { useSession } from '../../hooks/sessionContext';
+import { useFavoritePetIds } from '../../hooks/useFavorites';
 import { usePetDetail } from '../../hooks/usePets';
 import { es } from '../../i18n/es';
 import { photoUrl } from '../../lib/assetUrl';
-import { adoptionService, type AdoptionService } from '../../services';
+import { adoptionService, favoriteService, type AdoptionService, type FavoriteService } from '../../services';
 import { RequestDialog } from '../requests/RequestDialog';
 
 interface PetDetailPageProps {
@@ -25,6 +27,7 @@ interface PetDetailPageProps {
   catalogPath: string;
   /** Replaceable in tests. */
   service?: AdoptionService;
+  favorites?: FavoriteService;
 }
 
 type TraitKey = keyof typeof es.petDetail.traits;
@@ -42,11 +45,12 @@ function traits(pet: PublicPet): Array<{ key: TraitKey; value: string }> {
 }
 
 /** Full profile of one pet with its photos, data, request state and the contact when allowed (RF-009). */
-export function PetDetailPage({ catalogPath, service = adoptionService }: PetDetailPageProps) {
+export function PetDetailPage({ catalogPath, service = adoptionService, favorites = favoriteService }: PetDetailPageProps) {
   const { id } = useParams();
   const navigate = useNavigate();
   const { userId } = useSession();
   const detail = usePetDetail(id, userId ?? '');
+  const liked = useFavoritePetIds(userId ?? '');
   const [asking, setAsking] = useState(false);
   const [sent, setSent] = useState<string | null>(null);
   const [refusal, setRefusal] = useState<string | null>(null);
@@ -123,8 +127,15 @@ export function PetDetailPage({ catalogPath, service = adoptionService }: PetDet
               <MapPin aria-hidden size={18} />
               {zone ? toTitleCase(zone.name) : ''}
             </p>
-            <div>
+            <div className="flex items-center gap-3">
               <StatusBadge status={pet.available ? 'available' : 'unavailable'} />
+              {view.access !== 'owner' && (
+                <PetActions
+                  petName={pet.name}
+                  liked={liked.has(pet.id)}
+                  onLike={() => favorites.toggle(userId ?? '', pet.id)}
+                />
+              )}
             </div>
           </header>
 
