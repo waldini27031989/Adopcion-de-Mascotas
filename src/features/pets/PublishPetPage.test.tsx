@@ -33,7 +33,7 @@ function renderPage(petService: PetService = service) {
         <MemoryRouter initialEntries={['/publicar']}>
           <Routes>
             <Route path="/publicar" element={<PublishPetPage myPetsPath="/mis-mascotas" service={petService} />} />
-            <Route path="/mis-mascotas" element={<MyPetsPage publishPath="/publicar" editPath={(id) => `/mis-mascotas/${id}/editar`} service={service} />} />
+            <Route path="/mis-mascotas" element={<MyPetsPage publishPath="/publicar" editPath={(id) => `/mis-mascotas/${id}/editar`} requestsPath={(id) => `/mis-mascotas/${id}/solicitudes`} service={service} />} />
           </Routes>
         </MemoryRouter>
       </SessionProvider>

@@ -6,8 +6,10 @@ import { createPersistence, type Persistence } from '../../data/persistence';
 import { getSeedData } from '../../data/seed';
 import { MemoryAdapter } from '../../data/storage/MemoryAdapter';
 import { DomainError } from '../../domain/errors';
+import { es } from '../../i18n/es';
 import { PersistenceProvider } from '../../hooks/persistenceContext';
 import { SessionProvider } from '../../hooks/sessionContext';
+import { createAdoptionService } from '../../services/adoptionService';
 import type { PetService } from '../../services';
 import { createPetService } from '../../services/petService';
 import { createPhotoService } from '../../services/photoService';
@@ -29,7 +31,7 @@ function renderAs(name: string, petService: PetService = service) {
           <Routes>
             <Route
               path="/mis-mascotas"
-              element={<MyPetsPage publishPath="/publicar" editPath={(id) => `/mis-mascotas/${id}/editar`} service={petService} />}
+              element={<MyPetsPage publishPath="/publicar" editPath={(id) => `/mis-mascotas/${id}/editar`} requestsPath={(id) => `/mis-mascotas/${id}/solicitudes`} service={petService} />}
             />
             <Route path="/publicar" element={<p>Pantalla de publicar</p>} />
             <Route path="/mis-mascotas/:id/editar" element={<p>Pantalla de editar</p>} />
@@ -145,5 +147,15 @@ describe('availability switch (RF-006; RN-010)', () => {
     renderAs('Ana Flores', stale);
     await userEvent.click(screen.getByRole('switch', { name: 'Disponible: Luna' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Este registro fue modificado en otra sesión');
+  });
+});
+
+describe('received requests entry points (RF-015)', () => {
+  it('shows the unseen count and a link to the requests of each pet', () => {
+    createAdoptionService(db).request(userId('Pablo Soliz'), db.pets.get().find((p) => p.name === 'Luna')!.id);
+    renderAs('Ana Flores');
+    const card = screen.getByRole('link', { name: es.myPets.viewRequestsFor('Luna') });
+    expect(card).toHaveAttribute('href', expect.stringMatching(/\/solicitudes$/));
+    expect(screen.getByText(es.ui.noticeCount(1))).toBeInTheDocument();
   });
 });

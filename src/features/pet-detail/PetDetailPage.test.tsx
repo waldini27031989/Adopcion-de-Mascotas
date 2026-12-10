@@ -165,6 +165,7 @@ describe('«Quiero adoptar» (RF-014)', () => {
     const real = createAdoptionService(db);
     // The other tab flips availability right before the request reaches the service.
     const racing: AdoptionService = {
+      ...real,
       request: (...args) => {
         const luna = db.pets.getById('pet-luna')!;
         db.pets.update('pet-luna', { available: false }, luna.version, 'usr-ana');
@@ -184,6 +185,7 @@ describe('«Quiero adoptar» (RF-014)', () => {
   it('says a request already exists when another tab created it first (RN-007)', async () => {
     const real = createAdoptionService(db);
     const racing: AdoptionService = {
+      ...real,
       request: (...args) => {
         real.request(...args);
         return real.request(...args);
