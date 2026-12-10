@@ -4,7 +4,18 @@ Guía para Claude Code en este repositorio. Es solo el punto de entrada: el deta
 
 ## Estado actual
 
-Demo **solo frontend** de una plataforma web de adopción de mascotas (React + TypeScript + Vite + Tailwind, Leaflet/OpenStreetMap, Lucide). Aún no hay código ni `package.json`: solo documentación y `src/data/barrios_cochabamba.json` (se mueve a `data/source/` en IMP-03). Los comandos de build, lint y prueba se añaden aquí cuando IMP-01 cree el proyecto.
+Demo **solo frontend** de una plataforma web de adopción de mascotas (React + TypeScript + Vite + Tailwind, Leaflet/OpenStreetMap, Lucide). IMP-01 a IMP-06 hechos: proyecto base con TypeScript estricto, Tailwind 4, ESLint con reglas de capas y de almacenamiento, y Vitest; `domain/` con tipos, errores y validadores (RN-001, RN-015) e `i18n/es.ts` inicial. Persistencia en `src/data/persistence.ts` (`createPersistence`, `transact`, control de versión; semilla en `src/data/seed/`, arranque `bootstrap` en `src/data/boot.ts`, sincronización entre pestañas con `persistence.startSync()` (oyente único de `storage`; falta llamarlo al arrancar la app, IMP-07) y hooks base en `src/hooks/`). Zonas: origen en `data/source/`, catálogo en `src/data/zones/` (generado con `npm run build:zones`).
+
+## Comandos
+
+| Comando | Para qué |
+|---|---|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Comprobación de tipos y build de producción (base `/Adopcion-de-Mascotas/`) |
+| `npm run typecheck` | Solo tipos |
+| `npm run lint` | ESLint (falla si se usa `localStorage` fuera de `src/data/storage/`, `sessionStorage` fuera de `src/session/` o se rompe una dependencia entre capas) |
+| `npm test` | Vitest (una ejecución) |
+| `npm run build:zones` | Regenera `src/data/seed/zones.json` desde `data/source/` (se versiona; falla ante ids repetidos o nombres dañados) |
 
 ## Cómo trabajar
 
@@ -26,7 +37,7 @@ Detalle en `.claude/rules/` (se cargan solos según el archivo que se toque):
 - Interfaz y textos → `interfaz-y-textos.md`.
 - Documentación → `mantenimiento-docs.md`.
 
-Código, comentarios y nombres de pruebas en inglés; documentación y textos al usuario en español.
+Código, nombres de pruebas y **todos los comentarios, siempre en inglés** (también en archivos de configuración como `.gitignore`, `.yml` o `.json` con comentarios); documentación y textos al usuario en español.
 
 ## Skills del proyecto
 

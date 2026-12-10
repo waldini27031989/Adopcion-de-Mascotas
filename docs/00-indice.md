@@ -82,7 +82,7 @@ Detectados al construir el sistema de reglas y skills. Resolverlos corresponde a
 - **Preguntas abiertas:** PA-02, PA-04, PA-06, PA-11 y PA-12 (13 §4). Ninguna bloquea el inicio; PA-11 (datos de ejemplo) afecta a IMP-05.
 - **Redundancia:** las exclusiones de alcance se repiten en 01, requirements/02, `CLAUDE.md` y las reglas; los criterios de aceptación aparecen en 05, 08 y 09; la trazabilidad, en 14 y 05 §7. En esos casos la fuente es 13 → 05/07/09 → 02, y las demás son resúmenes.
 - **Numeración repetida:** `docs/04-prototipado-visual.md` y `requirements/04-business-processes.md` comparten número; igual `docs/00-indice.md` y `requirements/00-business-overview.md`. Citar siempre con la ruta.
-- **Código inexistente:** aún no hay `package.json`; los comandos de build, lint y prueba se definen en IMP-01.
+- **Código:** IMP-01 creó el proyecto; los comandos están en `CLAUDE.md`.
 
 ## 7. Mantenimiento
 

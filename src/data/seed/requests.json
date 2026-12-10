@@ -1,0 +1,47 @@
+[
+  {
+    "petId": "pet-rocky",
+    "requesterId": "usr-marta",
+    "status": "pending",
+    "message": "Tengo patio y mucho tiempo libre.",
+    "closeReason": null,
+    "resolvedAt": null,
+    "seenByOwner": false,
+    "seenByRequester": true,
+    "id": "req-marta-rocky",
+    "version": 1,
+    "createdAt": "2026-01-20T00:00:00.000Z",
+    "updatedAt": "2026-01-20T00:00:00.000Z",
+    "updatedBy": "usr-marta"
+  },
+  {
+    "petId": "pet-nina",
+    "requesterId": "usr-marta",
+    "status": "accepted",
+    "message": "Vivo sola y busco compañía.",
+    "closeReason": null,
+    "resolvedAt": "2026-01-21T00:00:00.000Z",
+    "seenByOwner": true,
+    "seenByRequester": true,
+    "id": "req-marta-nina",
+    "version": 1,
+    "createdAt": "2026-01-20T00:00:00.000Z",
+    "updatedAt": "2026-01-21T00:00:00.000Z",
+    "updatedBy": "usr-ana"
+  },
+  {
+    "petId": "pet-bruno",
+    "requesterId": "usr-marta",
+    "status": "rejected",
+    "message": null,
+    "closeReason": null,
+    "resolvedAt": "2026-01-21T00:00:00.000Z",
+    "seenByOwner": true,
+    "seenByRequester": true,
+    "id": "req-marta-bruno",
+    "version": 1,
+    "createdAt": "2026-01-20T00:00:00.000Z",
+    "updatedAt": "2026-01-21T00:00:00.000Z",
+    "updatedBy": "usr-luis"
+  }
+]
