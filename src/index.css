@@ -7,16 +7,16 @@
 
 /* Design tokens (04 §3.6). Components use these names, never raw values. */
 @theme {
-  --color-lime: #d7ff3f;
-  --color-lime-600: #c2eb1f;
-  --color-plum: #54265f;
-  --color-plum-900: #3d1b46;
-  --color-plum-500: #7a3f89;
-  --color-plum-300: #9a6ba5;
-  --color-plum-100: #efe4f2;
-  --color-chalk: #f8f5eb;
-  --color-chalk-200: #eee9da;
-  --color-chalk-300: #ddd6c2;
+  --color-lime: #d9ef45;
+  --color-lime-600: #c6dd2e;
+  --color-plum: #292044;
+  --color-plum-900: #1a142c;
+  --color-plum-500: #5b4a8a;
+  --color-plum-300: #8374b0;
+  --color-plum-100: #e6e3f0;
+  --color-chalk: #eff0e8;
+  --color-chalk-200: #e3e5da;
+  --color-chalk-300: #cdd0c0;
   --color-ink: #222126;
   --color-ink-soft: #5a5760;
   --color-danger: #b3261e;
@@ -35,8 +35,8 @@
 
   --radius-card: 1.25rem;
   --radius-control: 0.75rem;
-  --shadow-card: 0 1px 0 rgb(34 33 38 / 0.06), 0 8px 24px -12px rgb(61 27 70 / 0.35);
-  --shadow-lift: 0 2px 0 rgb(34 33 38 / 0.08), 0 24px 40px -16px rgb(61 27 70 / 0.5);
+  --shadow-card: 0 1px 0 rgb(34 33 38 / 0.06), 0 8px 24px -12px rgb(26 20 44 / 0.35);
+  --shadow-lift: 0 2px 0 rgb(34 33 38 / 0.08), 0 24px 40px -16px rgb(26 20 44 / 0.5);
 }
 
 @layer base {
