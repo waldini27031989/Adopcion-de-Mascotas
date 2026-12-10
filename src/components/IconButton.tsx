@@ -6,7 +6,7 @@ type Variant = 'like' | 'pass' | 'plain';
 const VARIANTS: Record<Variant, { box: string; icon?: LucideIcon }> = {
   like: { box: 'size-14 border-2 border-plum bg-surface text-plum shadow-xs hover:border-ink hover:bg-lime active:scale-95', icon: Heart },
   pass: { box: 'size-14 border-2 border-plum bg-surface text-plum shadow-xs hover:bg-plum hover:text-chalk active:scale-95', icon: X },
-  plain: { box: 'size-11 border-2 border-transparent text-plum hover:bg-plum-100' },
+  plain: { box: 'size-11 border-2 border-transparent text-plum pressable hover:bg-plum-100' },
 };
 
 interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label'> {

@@ -1,8 +1,9 @@
 import { animate, useMotionValue, useTransform, type AnimationPlaybackControls, type MotionValue } from 'motion/react';
 import * as m from 'motion/react-m';
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react';
 import { es } from '../i18n/es';
-import { releaseVelocity, springs, useReducedMotionPreference } from '../motion';
+import { springs, useReducedMotionPreference } from '../motion';
+import { useSwipe } from '../motion/useSwipe';
 
 /** Pixels the pointer must travel sideways before a release counts as a swipe when no move was tracked (04 §5.2). */
 export const DRAG_THRESHOLD = 48;
@@ -113,7 +114,7 @@ export function CoverFlow<T>({
   const activeRef = useRef<HTMLDivElement>(null);
   // Only one spring may drive `pos` at a time; a stale one would keep overwriting a drag.
   const spring = useRef<AnimationPlaybackControls | null>(null);
-  const gesture = useRef<{ startX: number; startPos: number; moved: boolean; samples: Array<[number, number]> } | null>(null);
+  const startPos = useRef(activeIndex);
   const [dragging, setDragging] = useState(false);
   const [dragged, setDragged] = useState(false);
   // Last index the carousel came to rest on; cards around it stay mounted until the spring ends.
@@ -126,13 +127,6 @@ export function CoverFlow<T>({
     spring.current?.stop();
     spring.current = animate(pos, target, { ...transition, onComplete: () => setSettled(target) });
   }
-
-  // Keys, side-card clicks and drags all end here: whenever the active card changes, glide to it.
-  // A drag release starts its own spring (with the flick velocity), so it is skipped here.
-  useEffect(() => {
-    if (!gesture.current?.moved) settle(activeIndex);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeIndex]);
 
   /** Pixels between two neighboring cards at rest, measured from the active card. */
   function step(): number {
@@ -151,59 +145,51 @@ export function CoverFlow<T>({
     }
   }
 
-  function handlePointerDown(event: PointerEvent<HTMLElement>) {
-    spring.current?.stop();
-    gesture.current = { startX: event.clientX, startPos: pos.get(), moved: false, samples: [[event.timeStamp, event.clientX]] };
-    setDragged(false);
-  }
-
-  function handlePointerMove(event: PointerEvent<HTMLElement>) {
-    const g = gesture.current;
-    if (!g) return;
-    const delta = event.clientX - g.startX;
-    if (!g.moved) {
-      if (Math.abs(delta) < DRAG_START || flat) return;
-      g.moved = true;
-      setDragging(true);
-      event.currentTarget.setPointerCapture?.(event.pointerId);
-    }
-    g.samples.push([event.timeStamp, event.clientX]);
-    if (g.samples.length > 6) g.samples.shift();
-    // One card of travel at most per gesture, with resistance past either end of the list.
-    const raw = g.startPos - delta / step();
-    const bounded = Math.max(activeIndex - 1, Math.min(activeIndex + 1, raw));
-    const last = items.length - 1;
-    pos.set(bounded < 0 ? bounded * RUBBER_BAND : bounded > last ? last + (bounded - last) * RUBBER_BAND : bounded);
-  }
-
-  function handlePointerUp(event: PointerEvent<HTMLElement>) {
-    const g = gesture.current;
-    gesture.current = null;
-    if (!g) return;
-    const delta = event.clientX - g.startX;
-    if (!g.moved) {
-      // No move was tracked (a quick flick or a synthetic release): decide from the distance alone.
-      if (Math.abs(delta) < DRAG_THRESHOLD) return;
+  const swipe = useSwipe({
+    axis: 'x',
+    // Reduced motion: no following, but a swipe past the threshold still moves one card.
+    track: !flat,
+    startDistance: DRAG_START,
+    discreteDistance: DRAG_THRESHOLD,
+    onStart: () => {
+      spring.current?.stop();
+      startPos.current = pos.get();
+      setDragged(false);
+    },
+    onActivate: () => setDragging(true),
+    onDrag: (delta) => {
+      // One card of travel at most per gesture, with resistance past either end of the list.
+      const raw = startPos.current - delta / step();
+      const bounded = Math.max(activeIndex - 1, Math.min(activeIndex + 1, raw));
+      const last = items.length - 1;
+      pos.set(bounded < 0 ? bounded * RUBBER_BAND : bounded > last ? last + (bounded - last) * RUBBER_BAND : bounded);
+    },
+    onRelease: ({ delta, velocity, dragged: wasDragged }) => {
+      if (!wasDragged) {
+        setDragged(true);
+        go(activeIndex + (delta < 0 ? 1 : -1));
+        return;
+      }
+      setDragging(false);
       setDragged(true);
-      go(activeIndex + (delta < 0 ? 1 : -1));
-      return;
-    }
-    setDragging(false);
-    setDragged(true);
-    const cardsPerSecond = -releaseVelocity(g.samples, event.timeStamp) / step();
-    const projected = pos.get() + cardsPerSecond * PROJECTION_SECONDS;
-    const target = Math.max(0, Math.min(items.length - 1, Math.max(activeIndex - 1, Math.min(activeIndex + 1, Math.round(projected)))));
-    if (target !== activeIndex) onActiveChange(target);
-    settle(target, cardsPerSecond);
-  }
-
-  function handlePointerCancel() {
-    if (gesture.current?.moved) {
+      const cardsPerSecond = -velocity / step();
+      const projected = pos.get() + cardsPerSecond * PROJECTION_SECONDS;
+      const target = Math.max(0, Math.min(items.length - 1, Math.max(activeIndex - 1, Math.min(activeIndex + 1, Math.round(projected)))));
+      if (target !== activeIndex) onActiveChange(target);
+      settle(target, cardsPerSecond);
+    },
+    onCancel: () => {
       setDragging(false);
       settle(activeIndex);
-    }
-    gesture.current = null;
-  }
+    },
+  });
+
+  // Keys, side-card clicks and drags all end here: whenever the active card changes, glide to it.
+  // A drag release starts its own spring (with the flick velocity), so it is skipped here.
+  useEffect(() => {
+    if (!swipe.isDragging()) settle(activeIndex);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeIndex]);
 
   const radius = dragging ? MAX_DISTANCE + 1 : MAX_DISTANCE;
   return (
@@ -212,10 +198,7 @@ export function CoverFlow<T>({
       aria-label={label}
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerCancel}
+      {...swipe.handlers}
       // Photos would start a native image drag, which cancels the pointer gesture.
       onDragStart={(event) => event.preventDefault()}
       className={`relative h-[27rem] touch-pan-y select-none overflow-hidden rounded-card ${dragging ? 'cursor-grabbing' : ''}`}

@@ -24,7 +24,8 @@ const layerRule = (from, forbidden) => ({
 });
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage', 'node_modules', 'playwright-report', 'test-results'] },
+  // Vendored agent skills (minified third-party scripts) are not project code.
+  { ignores: ['dist', 'coverage', 'node_modules', 'playwright-report', 'test-results', '.agents', '.claude'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

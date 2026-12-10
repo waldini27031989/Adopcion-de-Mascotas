@@ -30,3 +30,7 @@ export const pillClass = {
 
 /** Entry order of a list item: cards rise one after another, capped so long lists do not lag behind. */
 export const stagger = (index: number): CSSProperties => ({ ['--i' as string]: Math.min(index, 8) });
+
+/** One tab of the bottom bar (04 §8.2): icon over label, a lime pill when current. */
+export const bottomTabClass =
+  'group relative flex min-h-14 flex-col items-center justify-end gap-0.5 rounded-full px-1 pb-1.5 text-xs font-medium text-chalk pressable aria-[current=page]:bg-lime aria-[current=page]:font-bold aria-[current=page]:text-ink';

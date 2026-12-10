@@ -1,16 +1,18 @@
 import { useEffect } from 'react';
 
 let locks = 0;
-let saved: { overflow: string; paddingRight: string } | null = null;
+let saved: { overflow: string; paddingRight: string; overscroll: string } | null = null;
 
 function lock(app: HTMLElement) {
   if (locks++ > 0) return;
   const root = document.documentElement;
-  saved = { overflow: root.style.overflow, paddingRight: root.style.paddingRight };
+  saved = { overflow: root.style.overflow, paddingRight: root.style.paddingRight, overscroll: root.style.overscrollBehavior };
   // Hiding the scrollbar widens the page; the same width is added as padding so nothing shifts.
   const bar = window.innerWidth - root.clientWidth;
   if (bar > 0) root.style.paddingRight = `${bar}px`;
   root.style.overflow = 'hidden';
+  // A pulled-down sheet must not trigger the browser's pull-to-refresh or chain into the page.
+  root.style.overscrollBehavior = 'none';
   app.inert = true;
 }
 
@@ -19,6 +21,7 @@ function unlock(app: HTMLElement) {
   const root = document.documentElement;
   root.style.overflow = saved?.overflow ?? '';
   root.style.paddingRight = saved?.paddingRight ?? '';
+  root.style.overscrollBehavior = saved?.overscroll ?? '';
   saved = null;
   app.inert = false;
 }

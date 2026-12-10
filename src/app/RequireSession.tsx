@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 import { useAnimatedNavigate } from '../motion/useAnimatedNavigate';
-import { AppShell } from '../components/AppShell';
+import { AppShell, type NavItem } from '../components/AppShell';
 import { RestoreDemoButton } from '../features/demo/RestoreDemoDialog';
 import { useSession } from '../hooks/sessionContext';
 import type { AuthService } from '../services';
@@ -9,7 +9,7 @@ import type { AuthService } from '../services';
 interface RequireSessionProps {
   auth: AuthService;
   loginPath: string;
-  navLinks: ReadonlyArray<{ to: string; label: string; badge?: number }>;
+  navLinks: ReadonlyArray<NavItem>;
 }
 
 /**
