@@ -1,5 +1,26 @@
-import { es } from './i18n/es';
+import { ErrorBoundary } from './app/ErrorBoundary';
+import type { Persistence } from './data/persistence';
+import { PersistenceProvider } from './hooks/persistenceContext';
+import { SessionProvider } from './hooks/sessionContext';
+import { AppRoutes } from './routes';
+import type { AuthService } from './services';
+import type { SessionStore } from './session';
 
-export function App() {
-  return <h1 className="p-4 text-2xl font-bold">{es.app.title}</h1>;
+interface AppProps {
+  db: Persistence;
+  session: SessionStore;
+  auth: AuthService;
+}
+
+/** Providers and routes. The router itself is supplied by the caller (hash router in main, memory router in tests). */
+export function App({ db, session, auth }: AppProps) {
+  return (
+    <PersistenceProvider value={db}>
+      <SessionProvider value={session}>
+        <ErrorBoundary>
+          <AppRoutes auth={auth} />
+        </ErrorBoundary>
+      </SessionProvider>
+    </PersistenceProvider>
+  );
 }

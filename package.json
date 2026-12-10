@@ -14,9 +14,12 @@
     "lint": "eslint .",
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource/bricolage-grotesque": "^5.3.1",
+    "@fontsource/dm-sans": "^5.3.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.89.0",
     "react": "^19.3.1",
@@ -26,6 +29,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",

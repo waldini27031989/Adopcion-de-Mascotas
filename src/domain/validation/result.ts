@@ -1,5 +1,11 @@
 /** Reason a single field failed validation. Mapped to Spanish messages in i18n/es.ts. */
-export type FieldErrorCode = 'required' | 'too_long' | 'invalid_option' | 'contact_required';
+export type FieldErrorCode =
+  | 'required'
+  | 'too_long'
+  | 'invalid_option'
+  | 'contact_required'
+  | 'invalid_format'
+  | 'contact_taken';
 
 export type FieldErrors<K extends string> = Partial<Record<K, FieldErrorCode>>;
 

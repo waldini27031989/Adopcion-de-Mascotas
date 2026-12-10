@@ -57,12 +57,12 @@ Entrega:         <archivos que se crean o tocan; qué no se toca>
 | 1 Base compartida | IMP-04 | Adaptador de almacenamiento, instantánea, `transact`, repositorios y fachada con control de versión | RF-023; RN-018, RN-022 | Pruebas con adaptador en memoria: conflicto de versión, cuota llena, escritura completa o ninguna |
 | | IMP-05 | Semilla y arranque `empty / valid / corrupt` | RF-021; RN-020 | CA-015 y CA-021 |
 | | IMP-06 | Oyente único del evento `storage`, suscripciones y hooks base | RF-020 | CA-014 (parte lógica, con dos instancias simuladas) |
-| | IMP-07 | Sesión por pestaña, `authService`, acceso simulado y registro, estructura de la aplicación, rutas y guardia | RF-001, RF-002, RF-003; RN-002, RN-003 | **Playwright con dos pestañas:** CA-013, CA-014, CA-015 y CA-018 |
+| | IMP-07 | Sesión por pestaña, `authService`, acceso simulado y registro, estructura de la aplicación, rutas y guardia. Tema visual: tokens de color, tipografía y estados en `src/index.css` y biblioteca de componentes solo visuales (`AppShell`, `BrandMark`, `Button`, `Field`, `Banner`, `ErrorState`, y después `StatusBadge`, `IconButton`, `NoticeBadge`, `TextLink`, `Select`, `Textarea`, `RadioChips`, `Switch`, `EmptyState`, `Skeleton`, `Toast` y `PetCard`), con el tipo `PublicPet` en `domain/views.ts` | RF-001, RF-002, RF-003; RN-002, RN-003; 04 §3, §4 y §10 | **Playwright con dos pestañas:** CA-013, CA-014, CA-015 y CA-018. Contraste de los pares de color verificado (RNF-018) |
 | 2 Publicar y gestionar | IMP-08 | `photoService` (formato, 5 MB, reducir y recomprimir, uso de espacio) y `PhotoUploader` | RF-004 (fotos); D-40; RNF-013, RNF-033 | CA-019. Aviso al pasar el 80 % |
 | | IMP-09 | `ZoneCombobox` y publicar mascota | RF-004; RN-014, RN-015, RN-021 | Pruebas de formulario; CA-022 (texto malicioso en los campos) |
 | | IMP-10 | Editar con control de versión, disponibilidad y «Mis mascotas» | RF-005, RF-006, RF-007; RN-010, RN-012, RN-013, RN-018 | CA-017 (edición simultánea, dos pestañas) |
 | 3 Explorar | IMP-11 | Módulo `search/`: consulta, filtros y conteos | RF-012; TEC-08 | Pruebas de combinación «y», orden y conteos |
-| | IMP-12 | `PublicPet` (primera parte de `domain/views.ts`), `PetCard`, `PetActions` («Me gusta» solo como botón hasta IMP-17), catálogo y filtros con estado por pestaña | RF-008, RF-012; RN-005 | CA-009 (catálogo) |
+| | IMP-12 | `PetActions` («Me gusta» solo como botón hasta IMP-17), catálogo y filtros con estado por pestaña | RF-008, RF-012; RN-005 | CA-009 (catálogo) |
 | | IMP-13 | `PetWithContact` y la función que decide qué tipo corresponde (`domain/views.ts`), perfil y `ContactCard` | RF-009; RN-006; RNF-001 | Pruebas por estado de solicitud. El contacto no aparece fuera de `ContactCard` |
 | 4 Adopción (**MVP**) | IMP-14 | `adoptionService.request` y botón «Quiero adoptar» | RF-014; RN-004, RN-007, RN-011, RN-022 | CA-005, CA-007 |
 | | IMP-15 | Avisos, solicitudes recibidas, aceptar, rechazar y cierre automático | RF-015, RF-016, RF-017, RF-018; RN-008, RN-009 (RN-010 ya se implementó en IMP-10; aquí se reutiliza su cierre) | CA-002, CA-003, CA-004, CA-006 |
@@ -71,6 +71,8 @@ Entrega:         <archivos que se crean o tocan; qué no se toca>
 | | IMP-18 | Exploración Cover Flow, con botones para «Pasar» y «Me gusta» | RF-010; RN-017; RNF-019 | CA-010 y CA-009 (exploración). Prueba con teclado |
 | | IMP-19 | Mapa con un marcador por zona, cargado en diferido | RF-011; AD-15; RN-014 | CA-012, CA-020 y CA-009 (mapa) |
 | | IMP-20 | Restaurar datos de demostración | RF-022; RN-019 | CA-016. Una sesión sin usuario vuelve al acceso (D-32) |
+
+**Tema visual.** Los tokens y los componentes de presentación (sin servicios ni datos, solo propiedades) se construyen en IMP-07, porque son los que reutilizan todas las pantallas. De IMP-08 en adelante cada componente se estiliza con esos tokens, sin valores en bruto (skill `aplicar-identidad-visual`). Llevan su propia iteración los componentes con lógica o datos: `PetActions`, filtros y `ViewSwitcher` (IMP-12), `PhotoGallery` y `ContactCard` (IMP-13), `PhotoUploader` (IMP-08), `CoverFlow` (IMP-18), y la navegación (`NavBar`, `BottomBar`, menú «Yo»), que crece con las pantallas destino.
 
 **Orden de sacrificio** si falta tiempo: IMP-20, IMP-17, IMP-19, IMP-18, siempre después de asegurar IMP-01 a IMP-16.
 

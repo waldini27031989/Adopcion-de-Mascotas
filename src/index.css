@@ -1,1 +1,89 @@
 @import 'tailwindcss';
+@import '@fontsource/bricolage-grotesque/latin-600.css';
+@import '@fontsource/bricolage-grotesque/latin-800.css';
+@import '@fontsource/dm-sans/latin-400.css';
+@import '@fontsource/dm-sans/latin-500.css';
+@import '@fontsource/dm-sans/latin-700.css';
+
+/* Design tokens (04 §3.6). Components use these names, never raw values. */
+@theme {
+  --color-lime: #d7ff3f;
+  --color-lime-600: #c2eb1f;
+  --color-plum: #54265f;
+  --color-plum-900: #3d1b46;
+  --color-plum-500: #7a3f89;
+  --color-plum-300: #9a6ba5;
+  --color-plum-100: #efe4f2;
+  --color-chalk: #f8f5eb;
+  --color-chalk-200: #eee9da;
+  --color-chalk-300: #ddd6c2;
+  --color-ink: #222126;
+  --color-ink-soft: #5a5760;
+  --color-danger: #b3261e;
+
+  --color-ok-bg: #ddf3e3;
+  --color-ok-fg: #1b5e34;
+  --color-off-bg: #e6e3da;
+  --color-off-fg: #4a4750;
+  --color-wait-bg: #ffe9b8;
+  --color-wait-fg: #6b4200;
+  --color-no-bg: #fadde1;
+  --color-no-fg: #9b1c2e;
+
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+  --shadow-card: 0 1px 0 rgb(34 33 38 / 0.06), 0 8px 24px -12px rgb(61 27 70 / 0.35);
+  --shadow-lift: 0 2px 0 rgb(34 33 38 / 0.08), 0 24px 40px -16px rgb(61 27 70 / 0.5);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-chalk);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* Focus ring (04 §6): plum on light surfaces, lime on dark ones. Never removed. */
+  :focus-visible {
+    outline: 3px solid var(--color-plum);
+    outline-offset: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-lime);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Motion (04 §6): the like heart bounces and skeletons sweep a soft shine instead of blinking. */
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+@utility animate-heart-pop {
+  animation: heart-pop 300ms ease-out;
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, var(--color-chalk-200) 25%, var(--color-chalk) 50%, var(--color-chalk-200) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
