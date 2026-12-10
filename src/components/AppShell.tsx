@@ -28,8 +28,8 @@ export function AppShell({ userName, navLinks = [], onSignOut, footer, children 
       >
         {es.nav.skipToContent}
       </a>
-      <header className="on-dark border-b border-white/10 bg-plum text-chalk shadow-card">
-        <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-4 px-4 py-3 md:px-6">
+      <header className="on-dark bg-plum text-chalk shadow-card">
+        <div className="mx-auto flex w-full max-w-page items-center justify-between gap-4 px-4 py-3 md:px-6">
           <BrandMark tone="inverse" />
           <div className="flex items-center gap-3">
             <p className="hidden text-sm sm:block">
@@ -45,20 +45,22 @@ export function AppShell({ userName, navLinks = [], onSignOut, footer, children 
           </div>
         </div>
         {navLinks.length > 0 && (
-          <nav aria-label={es.nav.main} className="mx-auto flex w-full max-w-[1280px] flex-wrap gap-1 px-4 pb-3 md:px-6">
-            {navLinks.map((link) => (
-              <TextLink key={link.to} to={link.to} variant="nav">
-                {link.label}
-                {link.badge ? <span className="ml-2"><NoticeBadge count={link.badge} /></span> : null}
-              </TextLink>
-            ))}
-          </nav>
+          <div className="border-t border-white/10">
+            <nav aria-label={es.nav.main} className="mx-auto flex w-full max-w-page flex-wrap gap-1 px-4 py-2 md:px-6">
+              {navLinks.map((link) => (
+                <TextLink key={link.to} to={link.to} variant="nav">
+                  {link.label}
+                  {link.badge ? <span className="ml-2"><NoticeBadge count={link.badge} /></span> : null}
+                </TextLink>
+              ))}
+            </nav>
+          </div>
         )}
       </header>
-      <main id="contenido" className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 md:px-6">
+      <main id="contenido" className="mx-auto w-full max-w-page flex-1 px-4 py-6 md:px-6">
         {children}
       </main>
-      {footer && <footer className="mx-auto w-full max-w-[1280px] px-4 pb-6 md:px-6">{footer}</footer>}
+      {footer && <footer className="mx-auto w-full max-w-page px-4 pb-6 md:px-6">{footer}</footer>}
     </div>
   );
 }

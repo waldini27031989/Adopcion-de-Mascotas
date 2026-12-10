@@ -1,14 +1,15 @@
 import { NavLink, type NavLinkProps } from 'react-router-dom';
+import { pillClass } from './surfaces';
 
 type Variant = 'inline' | 'nav' | 'action' | 'ghost';
 
 // `nav` is for the plum bar: the current page is a lime pill with bold text, not just a color (04 §8.2).
 const VARIANTS: Record<Variant, string> = {
-  inline: 'font-medium text-plum underline underline-offset-2 transition-colors hover:text-plum-900',
+  inline: 'font-medium text-plum underline underline-offset-4 transition-colors duration-(--duration-fast) hover:text-plum-900',
   // Link that looks like a small button, for actions that navigate.
-  action: 'inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-plum px-4 font-bold text-plum transition-colors hover:border-plum-500 hover:bg-plum-100',
-  ghost: 'inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-transparent px-4 font-bold text-plum transition-colors hover:bg-plum-100',
-  nav: 'inline-flex min-h-11 grow items-center justify-center rounded-full px-4 text-chalk transition-colors hover:bg-plum-500 sm:grow-0 aria-[current=page]:bg-lime aria-[current=page]:font-bold aria-[current=page]:text-ink',
+  action: `inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 font-bold ${pillClass.secondary}`,
+  ghost: `inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 font-bold ${pillClass.ghost}`,
+  nav: 'inline-flex min-h-11 grow items-center justify-center rounded-full px-4 text-chalk transition-colors duration-(--duration-fast) ease-out hover:bg-white/10 sm:grow-0 aria-[current=page]:bg-lime aria-[current=page]:font-bold aria-[current=page]:text-ink',
 };
 
 interface TextLinkProps extends Omit<NavLinkProps, 'className'> {

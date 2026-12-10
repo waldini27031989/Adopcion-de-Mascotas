@@ -1,6 +1,7 @@
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import { PetActions } from '../../components/PetActions';
 import { PetCard } from '../../components/PetCard';
+import { stagger } from '../../components/surfaces';
 import { getZoneById } from '../../data/zones';
 import { toTitleCase } from '../../domain/text';
 import { useSession } from '../../hooks/sessionContext';
@@ -31,11 +32,11 @@ export function CatalogView({ favorites = favoriteService }: { /** Replaceable i
 
   return (
     <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-      {result.hits.map((pet) => {
+      {result.hits.map((pet, index) => {
         const cover = covers.get(pet.id);
         const zone = getZoneById(pet.zoneId);
         return (
-          <li key={pet.id}>
+          <li key={pet.id} style={stagger(index)} className="animate-rise-in">
             <PetCard
               pet={pet}
               photo={cover ? { src: photoUrl(cover), alt: cover.alt } : null}

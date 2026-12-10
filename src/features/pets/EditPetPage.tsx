@@ -4,6 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Button } from '../../components/Button';
 import { Dialog } from '../../components/Dialog';
 import { EmptyState } from '../../components/EmptyState';
+import { pageTitleClass } from '../../components/surfaces';
 import type { Pet } from '../../domain/types';
 import { useSession } from '../../hooks/sessionContext';
 import { usePetWithPhotos, type PetWithPhotos } from '../../hooks/usePets';
@@ -74,7 +75,7 @@ export function EditPetPage({ myPetsPath, service = petService }: EditPetPagePro
 
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="font-display text-3xl font-extrabold text-plum">{es.editPet.title(pet.name)}</h1>
+      <h1 className={pageTitleClass}>{es.editPet.title(pet.name)}</h1>
       <PetForm
         key={formKey}
         initial={toFormValues(pet)}

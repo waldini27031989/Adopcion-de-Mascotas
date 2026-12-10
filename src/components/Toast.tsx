@@ -22,7 +22,7 @@ export function Toast({ tone = 'info', message, action, onDismiss }: ToastProps)
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
-      className="on-dark animate-rise-in flex items-center gap-3 rounded-control bg-ink p-3 text-chalk shadow-lift"
+      className="on-dark animate-rise-in flex items-center gap-3 rounded-control bg-ink p-3 text-chalk shadow-overlay"
     >
       <Icon aria-hidden size={20} className={`shrink-0 ${color}`} />
       <p className="flex-1 font-medium">{message}</p>

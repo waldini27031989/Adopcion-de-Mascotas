@@ -3,6 +3,7 @@ import { useSession } from '../../hooks/sessionContext';
 import { es } from '../../i18n/es';
 import { petService, type PetService } from '../../services';
 import { PetForm } from './PetForm';
+import { pageTitleClass } from '../../components/surfaces';
 
 interface PublishPetPageProps {
   /** Where to go after publishing: «Mis mascotas». */
@@ -19,7 +20,7 @@ export function PublishPetPage({ myPetsPath, service = petService }: PublishPetP
 
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="font-display text-3xl font-extrabold text-plum">{es.petForm.publishTitle}</h1>
+      <h1 className={pageTitleClass}>{es.petForm.publishTitle}</h1>
       <PetForm
         initial={{ contactName: user.name, contactPhone: user.phone ?? '', contactEmail: user.email ?? '' }}
         submitLabel={es.petForm.submit}

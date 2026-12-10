@@ -1,4 +1,4 @@
-import { PawPrint, Pencil, Plus } from 'lucide-react';
+import { Clock, PawPrint, Pencil, Plus, TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Banner } from '../../components/Banner';
@@ -10,6 +10,7 @@ import { PetCard } from '../../components/PetCard';
 import { Switch } from '../../components/Switch';
 import { TextLink } from '../../components/TextLink';
 import { Toast } from '../../components/Toast';
+import { cardClass, pageTitleClass, stagger } from '../../components/surfaces';
 import { getZoneById } from '../../data/zones';
 import { DomainError } from '../../domain/errors';
 import { toTitleCase } from '../../domain/text';
@@ -64,7 +65,7 @@ export function MyPetsPage({ publishPath, editPath, requestsPath, service = petS
   return (
     <section className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="font-display text-3xl font-extrabold text-plum">{es.myPets.title}</h1>
+        <h1 className={pageTitleClass}>{es.myPets.title}</h1>
         <Button variant="secondary" iconLeft={<Plus aria-hidden size={20} />} onClick={() => navigate(publishPath)}>
           {es.myPets.publish}
         </Button>
@@ -86,12 +87,12 @@ export function MyPetsPage({ publishPath, editPath, requestsPath, service = petS
         />
       ) : (
         <ul className="grid gap-4 md:grid-cols-2">
-          {items.map((item) => {
+          {items.map((item, index) => {
             const { pet, cover, pendingCount } = item;
             const zone = getZoneById(pet.zoneId);
             const state = pet.available ? es.petStatus.available : es.petStatus.unavailable;
             return (
-              <li key={pet.id} className="flex flex-col overflow-hidden rounded-card border border-chalk-300 bg-white shadow-card">
+              <li key={pet.id} style={stagger(index)} className={`animate-rise-in flex flex-col overflow-hidden ${cardClass}`}>
                 <PetCard
                   variant="fila"
                   flush
@@ -100,24 +101,29 @@ export function MyPetsPage({ publishPath, editPath, requestsPath, service = petS
                   zoneLabel={zone ? toTitleCase(zone.name) : ''}
                   onOpen={() => navigate(editPath(pet.id))}
                 />
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-chalk-200 bg-chalk/60 px-3 py-2">
-                  <p className={`flex items-center gap-2 ${pendingCount > 0 ? 'font-bold text-plum' : 'text-ink-soft'}`}>
-                    {es.myPets.pending(pendingCount)}
-                    <NoticeBadge count={unseen.get(pet.id) ?? 0} />
-                  </p>
-                  <TextLink to={requestsPath(pet.id)} variant="action" aria-label={es.myPets.viewRequestsFor(pet.name)}>
-                    {es.myPets.viewRequests}
-                  </TextLink>
-                  <Switch
-                    label={state}
-                    aria-label={es.myPets.switchName(state, pet.name)}
-                    checked={pet.available}
-                    onChange={(checked) => toggle(item, checked)}
-                  />
-                  <TextLink to={editPath(pet.id)} variant="ghost">
-                    <Pencil aria-hidden size={18} />
-                    {es.myPets.edit}
-                  </TextLink>
+                <div className={`flex flex-col gap-3 border-t border-chalk-200 px-3 py-3 ${pendingCount > 0 ? 'bg-plum-100' : 'bg-plum-50'}`}>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className={`flex items-center gap-2 ${pendingCount > 0 ? 'font-bold text-plum' : 'text-ink-soft'}`}>
+                      {pendingCount > 0 && <Clock aria-hidden size={18} />}
+                      {es.myPets.pending(pendingCount)}
+                      <NoticeBadge count={unseen.get(pet.id) ?? 0} />
+                    </p>
+                    <Switch
+                      label={state}
+                      aria-label={es.myPets.switchName(state, pet.name)}
+                      checked={pet.available}
+                      onChange={(checked) => toggle(item, checked)}
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <TextLink to={requestsPath(pet.id)} variant="action" aria-label={es.myPets.viewRequestsFor(pet.name)}>
+                      {es.myPets.viewRequests}
+                    </TextLink>
+                    <TextLink to={editPath(pet.id)} variant="action">
+                      <Pencil aria-hidden size={18} />
+                      {es.myPets.edit}
+                    </TextLink>
+                  </div>
                 </div>
               </li>
             );
@@ -126,7 +132,7 @@ export function MyPetsPage({ publishPath, editPath, requestsPath, service = petS
       )}
 
       {confirming && (
-        <Dialog title={es.myPets.confirmTitle(confirming.pet.name)} closeLabel={es.myPets.closeDialog} onClose={() => setConfirming(null)}>
+        <Dialog title={es.myPets.confirmTitle(confirming.pet.name)} closeLabel={es.myPets.closeDialog} onClose={() => setConfirming(null)} icon={TriangleAlert} tone="danger">
           <p className="mb-6">{es.myPets.confirmBody(confirming.pendingCount)}</p>
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
             <Button variant="ghost" onClick={() => setConfirming(null)}>

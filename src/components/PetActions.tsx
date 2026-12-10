@@ -28,7 +28,7 @@ export function PetActions({ petName, liked = false, onLike, onPass, onAdopt, ad
       pressed={liked}
       disabled={!onLike}
       onClick={onLike}
-      className={full ? '' : 'size-11 bg-white/90'}
+      className={full ? '' : 'size-11 bg-surface/90 backdrop-blur-sm'}
     />
   );
   if (!full) return heart;

@@ -1,3 +1,4 @@
+import { RotateCcw } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
@@ -38,7 +39,7 @@ export function RestoreDemoDialog({ onClose, onRestored, service = demoService }
   }
 
   return (
-    <Dialog title={es.restore.title} closeLabel={es.restore.close} onClose={onClose}>
+    <Dialog title={es.restore.title} closeLabel={es.restore.close} onClose={onClose} icon={RotateCcw} tone="danger">
       <form onSubmit={submit} className="flex flex-col gap-4">
         <p>{es.restore.body}</p>
         <Field
@@ -69,8 +70,9 @@ export function RestoreDemoButton({ onRestored, className = '' }: { onRestored?:
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`min-h-11 font-medium text-plum underline underline-offset-2 hover:text-plum-900 ${className}`}
+        className={`inline-flex min-h-11 items-center gap-2 rounded-full px-3 font-medium text-ink-soft transition-colors duration-(--duration-fast) hover:bg-no-bg hover:text-no-fg ${className}`}
       >
+        <RotateCcw aria-hidden size={16} />
         {es.restore.open}
       </button>
       {open && <RestoreDemoDialog onClose={() => setOpen(false)} onRestored={onRestored} />}

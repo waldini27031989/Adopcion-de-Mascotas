@@ -26,7 +26,7 @@ function markerIcon(count: number, selected: boolean): L.DivIcon {
     className: '',
     iconSize: [36, 36],
     iconAnchor: [18, 44],
-    html: `<span class="flex size-9 -rotate-45 items-center justify-center rounded-full rounded-bl-none border-2 font-bold ${colors}"><span class="rotate-45">${count}</span></span>`,
+    html: `<span class="flex size-9 -rotate-45 items-center justify-center rounded-full rounded-bl-none border-2 font-bold shadow-card ${colors}"><span class="rotate-45">${count}</span></span>`,
   });
 }
 
@@ -53,12 +53,12 @@ export default function MapView() {
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="rounded-control bg-plum-100 px-3 py-2 text-sm font-medium text-plum">{es.explore.map.approximate}</p>
+      <p className="rounded-control bg-plum-100 px-3 py-2 text-hint font-medium text-plum">{es.explore.map.approximate}</p>
 
       {failed ? (
         <MapUnavailable action={toCatalog} />
       ) : (
-        <div role="region" aria-label={es.explore.map.label} className="h-96 overflow-hidden rounded-card border border-chalk-300">
+        <div role="region" aria-label={es.explore.map.label} className="h-96 overflow-hidden rounded-card shadow-card ring-1 ring-plum-900/5">
           <MapContainer
             center={CITY_CENTER}
             zoom={12}
@@ -98,8 +98,8 @@ export default function MapView() {
               type="button"
               aria-pressed={zone.id === selected?.zone.id}
               onClick={() => setSelectedId(zone.id)}
-              className={`min-h-11 rounded-full border px-4 font-medium ${
-                zone.id === selected?.zone.id ? 'border-plum bg-lime font-bold text-ink' : 'border-plum-300 bg-white text-ink hover:bg-plum-100'
+              className={`min-h-11 rounded-full border px-4 shadow-xs transition-colors duration-(--duration-fast) ease-out ${
+                zone.id === selected?.zone.id ? 'border-plum bg-plum-100 font-bold text-plum' : 'border-plum-300 bg-surface font-medium text-ink hover:bg-plum-50'
               }`}
             >
               {es.explore.map.zoneCount(toTitleCase(zone.name), pets.length)}

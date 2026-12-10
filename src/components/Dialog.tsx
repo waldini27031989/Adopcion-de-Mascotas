@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { X, type LucideIcon } from 'lucide-react';
 import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -7,6 +7,10 @@ interface DialogProps {
   /** Label for the close button (icon-only, so it needs a name). */
   closeLabel: string;
   onClose: () => void;
+  /** Icon in the header that hints at the weight of the action (presentation only). */
+  icon?: LucideIcon;
+  /** `danger` tints the icon for irreversible actions. */
+  tone?: 'default' | 'danger';
   children: ReactNode;
 }
 
@@ -16,7 +20,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
  * Modal dialog: a bottom sheet on mobile and a centered panel on larger screens (04 §9.1).
  * Moves focus inside, traps Tab, closes with Esc and returns focus to what opened it.
  */
-export function Dialog({ title, closeLabel, onClose, children }: DialogProps) {
+export function Dialog({ title, closeLabel, onClose, icon: Icon, tone = 'default', children }: DialogProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -51,7 +55,7 @@ export function Dialog({ title, closeLabel, onClose, children }: DialogProps) {
 
   return createPortal(
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-plum-900/70 md:items-center md:p-6"
+      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-plum-900/60 backdrop-blur-sm md:items-center md:p-6"
       onKeyDown={onKeyDown}
     >
       <div
@@ -59,17 +63,27 @@ export function Dialog({ title, closeLabel, onClose, children }: DialogProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="animate-rise-in max-h-full w-full overflow-y-auto rounded-t-card bg-chalk p-6 shadow-lift md:max-w-md md:rounded-card"
+        className="animate-rise-in max-h-full w-full overflow-y-auto rounded-t-sheet bg-surface p-6 shadow-overlay md:max-w-md md:rounded-sheet"
       >
-        <div className="mb-4 flex items-start justify-between gap-4 border-b border-chalk-300 pb-3">
-          <h2 id={titleId} className="font-display text-2xl font-semibold tracking-tight text-plum">
-            {title}
-          </h2>
+        <div className="mb-4 flex items-start justify-between gap-4 border-b border-chalk-200 pb-3">
+          <div className="flex items-start gap-3">
+            {Icon && (
+              <span
+                aria-hidden
+                className={`flex size-10 shrink-0 items-center justify-center rounded-full ${tone === 'danger' ? 'bg-no-bg text-no-fg' : 'bg-plum-100 text-plum'}`}
+              >
+                <Icon size={20} />
+              </span>
+            )}
+            <h2 id={titleId} className="font-display text-2xl font-semibold tracking-tight text-plum">
+              {title}
+            </h2>
+          </div>
           <button
             type="button"
             aria-label={closeLabel}
             onClick={onClose}
-            className="-mr-2 -mt-2 flex size-11 shrink-0 items-center justify-center rounded-full text-plum transition-colors hover:bg-plum-100"
+            className="-mr-2 -mt-2 flex size-11 shrink-0 items-center justify-center rounded-full text-plum transition-colors duration-(--duration-fast) hover:bg-plum-100"
           >
             <X aria-hidden size={20} />
           </button>

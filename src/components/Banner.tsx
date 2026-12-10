@@ -21,7 +21,7 @@ interface BannerProps {
 export function Banner({ tone = 'info', children, onDismiss, dismissLabel }: BannerProps) {
   const { box, icon: Icon } = TONES[tone];
   return (
-    <div role={tone === 'error' ? 'alert' : 'status'} className={`flex items-start gap-3 rounded-control p-3 ${box}`}>
+    <div role={tone === 'error' ? 'alert' : 'status'} className={`flex items-start gap-3 rounded-control p-3 ring-1 ring-inset ring-current/15 ${box}`}>
       <Icon aria-hidden size={20} className="mt-0.5 shrink-0" />
       <p className="flex-1 font-medium">{children}</p>
       {onDismiss && (

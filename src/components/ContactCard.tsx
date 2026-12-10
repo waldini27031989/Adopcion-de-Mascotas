@@ -39,8 +39,8 @@ export function ContactCard(props: ContactCardProps) {
   return (
     <section
       aria-label={es.contact.title}
-      className={`flex flex-col gap-2 rounded-card border p-4 ${
-        props.state === 'locked' ? 'border-plum-300/50 bg-plum-100' : 'border-chalk-300 bg-chalk-200'
+      className={`flex flex-col gap-2 rounded-card p-4 ring-1 ring-inset ${
+        props.state === 'locked' ? 'bg-plum-100 ring-plum-300/50' : 'bg-chalk-200 ring-chalk-300'
       }`}
     >
       {props.state === 'locked' ? (
