@@ -2,6 +2,8 @@
 // so no cross-tab sync is needed. It stores only the user id: user data is always read from `adopt.db`.
 
 /** The part of Storage this module needs; tests pass an in-memory object. */
+import { LIFE_STAGES, SPECIES, type LifeStage, type Species } from '../domain/types';
+
 export interface KeyValueStore {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
@@ -12,6 +14,15 @@ export const SESSION_KEY = 'adopt.session';
 export const PASSED_KEY = 'adopt.passed';
 export const FILTERS_KEY = 'adopt.filters';
 
+/** Filters of this tab (RF-012, 03 §3.3). `null` means no filter. */
+export interface StoredFilters {
+  species: Species | null;
+  lifeStage: LifeStage | null;
+  zoneId: string | null;
+}
+
+export const NO_FILTERS: StoredFilters = Object.freeze({ species: null, lifeStage: null, zoneId: null });
+
 /** Why the tab was sent back to the access screen (shown once as a notice). */
 export type SessionNotice = 'user_missing' | null;
 
@@ -21,6 +32,9 @@ export interface SessionStore {
   setUserId(userId: string): void;
   /** Ends the session and empties the tab's "passed" list and filters (03 §3.3). */
   clear(): void;
+  /** Filters of this tab; unreadable stored data counts as no filters. Same object until they change. */
+  getFilters(): StoredFilters;
+  setFilters(filters: StoredFilters): void;
   getNotice(): SessionNotice;
   setNotice(notice: SessionNotice): void;
   subscribe(listener: () => void): () => void;
@@ -29,6 +43,9 @@ export interface SessionStore {
 export function createSessionStore(storage: KeyValueStore): SessionStore {
   const listeners = new Set<() => void>();
   let notice: SessionNotice = null;
+  // Cache keyed by the stored text so `getFilters` returns a stable object (useSyncExternalStore).
+  let filtersText: string | null = null;
+  let filtersValue: StoredFilters = NO_FILTERS;
   const notify = () => listeners.forEach((listener) => listener());
 
   return {
@@ -59,6 +76,20 @@ export function createSessionStore(storage: KeyValueStore): SessionStore {
       notify();
     },
 
+    getFilters() {
+      const text = storage.getItem(FILTERS_KEY);
+      if (text !== filtersText) {
+        filtersText = text;
+        filtersValue = parseFilters(text);
+      }
+      return filtersValue;
+    },
+
+    setFilters(filters) {
+      storage.setItem(FILTERS_KEY, JSON.stringify(filters));
+      notify();
+    },
+
     getNotice: () => notice,
 
     setNotice(next) {
@@ -71,4 +102,18 @@ export function createSessionStore(storage: KeyValueStore): SessionStore {
       return () => listeners.delete(listener);
     },
   };
+}
+
+function parseFilters(text: string | null): StoredFilters {
+  if (text === null) return NO_FILTERS;
+  try {
+    const value = JSON.parse(text) as Record<string, unknown> | null;
+    if (value === null || typeof value !== 'object') return NO_FILTERS;
+    const species = (SPECIES as readonly unknown[]).includes(value.species) ? (value.species as Species) : null;
+    const lifeStage = (LIFE_STAGES as readonly unknown[]).includes(value.lifeStage) ? (value.lifeStage as LifeStage) : null;
+    const zoneId = typeof value.zoneId === 'string' && value.zoneId !== '' ? value.zoneId : null;
+    return { species, lifeStage, zoneId };
+  } catch {
+    return NO_FILTERS;
+  }
 }

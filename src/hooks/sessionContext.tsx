@@ -3,7 +3,7 @@ import type { User } from '../domain/types';
 import { session as appSession, type SessionNotice, type SessionStore } from '../session';
 import { usePersistenceValue } from './persistenceContext';
 
-const SessionContext = createContext<SessionStore>(appSession);
+export const SessionContext = createContext<SessionStore>(appSession);
 
 /** Supplies another session store (tests). Defaults to the current tab's. */
 export function SessionProvider({ value, children }: { value: SessionStore; children: ReactNode }) {

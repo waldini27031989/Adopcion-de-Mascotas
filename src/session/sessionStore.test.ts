@@ -58,4 +58,22 @@ describe('session store (RF-003, RN-002)', () => {
     session.setUserId('usr-ana');
     expect(session.getNotice()).toBeNull();
   });
+
+  it('stores filters per tab, returns a stable object and clears them on sign-out (RF-012)', () => {
+    const filters = { species: 'cat' as const, lifeStage: null, zoneId: 'cochabamba--sarco' };
+    session.setFilters(filters);
+    expect(session.getFilters()).toEqual(filters);
+    expect(session.getFilters()).toBe(session.getFilters());
+    expect(createSessionStore(storage).getFilters()).toEqual(filters);
+    session.clear();
+    expect(session.getFilters()).toEqual({ species: null, lifeStage: null, zoneId: null });
+  });
+
+  it.each(['{nope', 'null', '[]', '{"species":"bird","lifeStage":3,"zoneId":""}'])(
+    'treats damaged filters %j as no filters',
+    (text) => {
+      storage.setItem(FILTERS_KEY, text);
+      expect(session.getFilters()).toEqual({ species: null, lifeStage: null, zoneId: null });
+    },
+  );
 });
