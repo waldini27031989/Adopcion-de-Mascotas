@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Navigate, Outlet, useNavigate } from 'react-router-dom';
 import { AppShell } from '../components/AppShell';
+import { RestoreDemoButton } from '../features/demo/RestoreDemoDialog';
 import { useSession } from '../hooks/sessionContext';
 import type { AuthService } from '../services';
 
@@ -30,6 +31,7 @@ export function RequireSession({ auth, loginPath, navLinks }: RequireSessionProp
     <AppShell
       userName={user.name}
       navLinks={navLinks}
+      footer={<RestoreDemoButton />}
       onSignOut={() => {
         auth.signOut();
         navigate(loginPath, { replace: true });
