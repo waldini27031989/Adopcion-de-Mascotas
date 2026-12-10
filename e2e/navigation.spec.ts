@@ -327,3 +327,20 @@ test.describe('Dialog and the page behind (NAV-09)', () => {
     expect(await page.evaluate('document.documentElement.style.overflow')).toBe('');
   });
 });
+
+test.describe('Narrow screens (RNF-021)', () => {
+  for (const width of [360, 390]) {
+    test(`the view switcher fits without horizontal scroll at ${width} px`, async ({ browser }) => {
+      const context = await browser.newContext({ viewport: { width, height: 780 } });
+      const page = await context.newPage();
+      await enterCatalog(page);
+      await page.waitForTimeout(500);
+      const [right, scrollWidth] = (await page.evaluate(
+        "[document.querySelector('nav[aria-label=Vista] ul').getBoundingClientRect().right, document.documentElement.scrollWidth]",
+      )) as number[];
+      expect(scrollWidth).toBeLessThanOrEqual(width);
+      expect(right).toBeLessThanOrEqual(width - 16);
+      await context.close();
+    });
+  }
+});
