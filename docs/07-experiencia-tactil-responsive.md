@@ -50,7 +50,7 @@ Clasificados en **R** = problema real, **L** = limitación técnica, **O** = mej
 | # | Clase | Problema | Evidencia |
 |---|---|---|---|
 | T1 | R | **La cabecera consume demasiado alto en móvil** (189 px a 360×640; ~130 px en horizontal) y el contenido empieza tarde. Los 5 enlaces están arriba, lejos del pulgar. La barra inferior de VD-08 está aprobada en 04 §8.2 y no está implementada | Medición Playwright; `AppShell.tsx` |
-| T2 | R | **Objetivos táctiles menores de 44 px**: enlace «← Volver al catálogo» (24 px de alto), controles de zoom del mapa (30×30) | Auditoría (RNF-018, 04 §6) |
+| T2 | R | **Objetivos táctiles menores de 44 px**: enlace «← Volver a explorar» (24 px de alto), controles de zoom del mapa (30×30) | Auditoría (RNF-018, 04 §6) |
 | T3 | R | **El Cover Flow solo se mueve en horizontal**; pasar o dar «Me gusta» exige botones o teclas (`P`, `L`) que están bajo la tarjeta. No hay gesto vertical ni lateral de decisión | `CoverFlow`, `ExplorationView` |
 | T4 | R | **Los filtros en móvil son un acordeón dentro de la página**, que empuja las tarjetas hacia abajo y pierde la vista al abrirlo | `FilterBar.tsx` |
 | T5 | R | **`min-h-screen` (100vh)** en `AppShell`: en móviles con barra de direcciones dinámica produce un alto mayor que el visible. Sin `viewport-fit=cover` ni `env(safe-area-inset-*)` | `AppShell.tsx`, `index.html` |
