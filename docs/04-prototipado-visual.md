@@ -345,7 +345,7 @@ La solicitud es el objetivo del producto: **«Solicitudes» es un elemento de pr
 
 ### 8.3 Selector de vista (VD-09)
 
-En la fila de la cabecera de **Explorar**, a la derecha y después del botón «Filtros», un control segmentado de solo iconos (el nombre va en `title` y para lectores de pantalla): `layout-grid` Catálogo · `layers` Exploración · `map` Mapa. En pantallas muy estrechas la fila se parte y el grupo baja alineado a la derecha. Los **filtros se conservan** al cambiar de vista (RF-012) y se guardan por pestaña (`adopt.filters`). **La vista elegida también se recuerda por pestaña** (`adopt.view`): al volver a «Explorar» (o recargar) se abre la última vista; la primera vez se abre **Exploración**.
+En la fila de la cabecera de **Explorar**, a la derecha y después del botón «Filtros», un control segmentado de solo iconos (el nombre va en `title` y para lectores de pantalla): `layout-grid` Catálogo · `layers` Exploración · `map` Mapa. En pantallas muy estrechas la fila se parte y el grupo baja alineado a la derecha. Los **filtros se conservan** al cambiar de vista (RF-012) y se guardan por pestaña (`adopt.filters`). **La vista elegida también se recuerda por pestaña** (`adopt.view`): al volver a «Explorar» (o recargar) se abre la última vista, y el enlace «← Volver a explorar» del perfil (y los botones «Explorar mascotas» de Favoritos y Mis solicitudes) llevan a ella; la primera vez se abre **Exploración**.
 
 ## 9. Wireframes por pantalla
 

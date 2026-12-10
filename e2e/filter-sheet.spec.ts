@@ -88,6 +88,16 @@ test.describe('Last Explore view', () => {
     await expect(page).toHaveURL(/#\/explorar\/mapa/);
   });
 
+  test('the profile back link returns to the view the pet was opened from', async ({ page }) => {
+    await page.goto('/#/acceso');
+    await page.getByRole('button', { name: /Pablo Soliz/ }).click();
+    await page.goto('/#/explorar/exploracion');
+    await expect(page.getByRole('region', { name: 'Exploración de mascotas' })).toBeVisible();
+    await page.goto('/#/mascotas/pet-luna'); // the tab keeps its last view across the profile
+    await page.getByRole('link', { name: /Volver a explorar/ }).click();
+    await expect(page).toHaveURL(/#\/explorar\/exploracion/);
+  });
+
   test('puts the view switcher after the filters button', async ({ page }) => {
     await enter(page);
     const filters = (await page.getByRole('button', { name: /^Filtros/ }).boundingBox())!;
