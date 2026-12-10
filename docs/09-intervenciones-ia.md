@@ -155,4 +155,4 @@ La IA registró la decisión en [04-prototipado-visual.md](04-prototipado-visual
 - La prueba nueva [e2e/keyboard.spec.ts](../e2e/keyboard.spec.ts) falló en su primera ejecución, porque la pantalla de acceso no tiene enlace de salto; se movió esa comprobación a la página de la mascota, que sí lo tiene, y pasó (2 de 2).
 - La prueba del registro inválido en [e2e/sessions.spec.ts](../e2e/sessions.spec.ts) falló una vez por una comprobación mal planteada (el título cambia con el formulario abierto), se corrigió y pasó. Con `keyboard.spec.ts`, las 7 pruebas de esos dos archivos pasan.
 - Los casos manuales quedaron en [08-casos-de-verificacion.md](08-casos-de-verificacion.md).
-- `npm run lint` sigue con 2 errores previos en `entrega/scripts/` (`URL` sin declarar) que no son de este cambio.
+- `npm run lint` tenía 2 errores previos en `entrega/scripts/` (`URL` sin declarar), ajenos a este cambio. Se resolvieron después excluyendo `entrega/` del lint (no es código del proyecto y no se versiona); ahora `npm run lint` pasa sin errores.
