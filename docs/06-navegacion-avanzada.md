@@ -188,7 +188,7 @@ Estimación total: **≈ 5–7 jornadas** de trabajo; G1 es el único con incert
 
 ### 9.4 Observaciones fuera de alcance
 
-- A 390 px el selector de vista (Catálogo · Exploración · Mapa) mide 414 px y provoca desplazamiento horizontal: incumple RNF-021 y ya ocurría antes de esta fase.
+- ~~A 390 px el selector de vista medía 414 px (RNF-021)~~ Corregido: por debajo de 640 px las opciones llevan el icono sobre la etiqueta (`segmentedItemClass(…, stacked)`); mide 281 px a 360 y 390 px. Cubierto por `e2e/navigation.spec.ts` › Narrow screens.
 - Persisten la barra inferior móvil y la cabecera pegajosa de [04 §7 y §8.2](04-prototipado-visual.md) sin construir (Q1: se dejaron fuera).
 - `npm run lint` recorre `.agents/` y `.claude/skills/` y falla con más de 1500 errores de scripts ajenos; `eslint src e2e` está limpio.
 - Varias pruebas con plazos cortos (diálogos, `MapView`) fallan de forma ocasional si se ejecutan dos suites pesadas a la vez; con `npm run e2e` solo, 4 ejecuciones seguidas pasaron.

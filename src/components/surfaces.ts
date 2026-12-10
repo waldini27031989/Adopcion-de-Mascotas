@@ -14,10 +14,11 @@ export const cardLiftClass =
 export const segmentedGroupClass = 'relative inline-flex gap-1 rounded-full border border-plum-300 bg-surface p-1 shadow-xs';
 
 /** One option of a segmented control: the selected one is solid plum with bold text, never lime (VD-19). */
-export const segmentedItemClass = (active: boolean) =>
-  `relative inline-flex min-h-11 items-center gap-2 rounded-full px-4 transition-[color,background-color,transform] duration-(--duration-fast) ease-out active:scale-95 ${
-    active ? 'bg-plum font-bold text-chalk' : 'font-medium text-ink hover:bg-plum-100'
-  }`;
+export const segmentedItemClass = (active: boolean, stacked = false) =>
+  `relative inline-flex min-h-11 items-center justify-center rounded-full transition-[color,background-color,transform] duration-(--duration-fast) ease-out active:scale-95 ${
+    // `stacked`: icon over label on narrow screens so three options fit in 360 px (RNF-021).
+    stacked ? 'flex-col gap-0.5 px-3 py-1.5 text-sm sm:flex-row sm:gap-2 sm:px-4 sm:py-0 sm:text-base' : 'gap-2 px-4'
+  } ${active ? 'bg-plum font-bold text-chalk' : 'font-medium text-ink hover:bg-plum-100'}`;
 
 /** Shared look of the outlined and ghost pills, used by `Button` and by links that look like buttons. */
 export const pillClass = {

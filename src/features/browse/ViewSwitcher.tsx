@@ -41,13 +41,13 @@ export function ViewSwitcher({ views }: { views: readonly ViewOption[] }) {
                     const from = views.findIndex((view) => view.to === location.pathname);
                     navigate(to, { direction: index > from ? 'lateral-next' : 'lateral-prev', rootId: LATERAL_ROOT });
                   }}
-                  className={({ isActive }) => segmentedItemClass(isActive)}
+                  className={({ isActive }) => segmentedItemClass(isActive, true)}
                 >
                   <Icon aria-hidden size={20} />
                   {label}
                 </NavLink>
               ) : (
-                <span aria-disabled="true" title={es.explore.views.soon} className={`${segmentedItemClass(false)} cursor-not-allowed text-ink-soft hover:bg-transparent`}>
+                <span aria-disabled="true" title={es.explore.views.soon} className={`${segmentedItemClass(false, true)} cursor-not-allowed text-ink-soft hover:bg-transparent`}>
                   <Icon aria-hidden size={20} />
                   {label}
                 </span>
