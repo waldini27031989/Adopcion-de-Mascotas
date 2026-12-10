@@ -3,7 +3,10 @@ import { RequireSession } from './app/RequireSession';
 import { LoginPage } from './features/auth/LoginPage';
 import { BrowseLayout } from './features/browse/BrowseLayout';
 import { CatalogView } from './features/browse/CatalogView';
+import { ExplorationView } from './features/browse/ExplorationView';
+import { MapViewLazy } from './features/browse/MapViewLazy';
 import type { ViewOption } from './features/browse/ViewSwitcher';
+import { FavoritesPage } from './features/favorites/FavoritesPage';
 import { MyRequestsPage } from './features/requests/MyRequestsPage';
 import { ReceivedRequestsPage } from './features/requests/ReceivedRequestsPage';
 import { PetDetailPage } from './features/pet-detail/PetDetailPage';
@@ -20,21 +23,23 @@ export const PATHS = {
   login: '/acceso',
   explore: '/explorar',
   catalog: '/explorar/catalogo',
+  exploration: '/explorar/exploracion',
+  map: '/explorar/mapa',
   pet: '/mascotas/:id',
   publish: '/publicar',
   myPets: '/mis-mascotas',
   editPet: '/mis-mascotas/:id/editar',
+  favorites: '/favoritos',
   myRequests: '/mis-solicitudes',
   petRequests: '/mis-mascotas/:id/solicitudes',
 } as const;
 
 const petPath = (petId: string) => `/mascotas/${petId}`;
 
-// Cover Flow and map arrive in IMP-18 and IMP-19.
 const VIEWS: readonly ViewOption[] = [
   { id: 'catalog', to: PATHS.catalog, enabled: true },
-  { id: 'cards', to: '/explorar/exploracion', enabled: false },
-  { id: 'map', to: '/explorar/mapa', enabled: false },
+  { id: 'cards', to: PATHS.exploration, enabled: true },
+  { id: 'map', to: PATHS.map, enabled: true },
 ];
 
 const requestsPath = (petId: string) => `/mis-mascotas/${petId}/solicitudes`;
@@ -50,6 +55,7 @@ export function AppRoutes({ auth }: { auth: AuthService }) {
   const navLinks = [
     { to: PATHS.explore, label: es.nav.explore },
     { to: PATHS.myRequests, label: es.myRequests.nav, badge: resolved },
+    { to: PATHS.favorites, label: es.nav.favorites },
     { to: PATHS.publish, label: es.nav.publish },
     { to: PATHS.myPets, label: es.nav.myPets, badge: newRequests },
   ];
@@ -57,13 +63,16 @@ export function AppRoutes({ auth }: { auth: AuthService }) {
     <Routes>
       <Route path={PATHS.login} element={<LoginPage auth={auth} homePath={PATHS.explore} />} />
       <Route element={<RequireSession auth={auth} loginPath={PATHS.login} navLinks={navLinks} />}>
-        <Route path={PATHS.explore} element={<BrowseLayout views={VIEWS} petPath={petPath} />}>
+        <Route path={PATHS.explore} element={<BrowseLayout views={VIEWS} petPath={petPath} catalogPath={PATHS.catalog} requestsPath={PATHS.myRequests} />}>
           <Route index element={<Navigate to={PATHS.catalog} replace />} />
           <Route path="catalogo" element={<CatalogView />} />
+          <Route path="exploracion" element={<ExplorationView />} />
+          <Route path="mapa" element={<MapViewLazy />} />
         </Route>
         <Route path={PATHS.pet} element={<PetDetailPage catalogPath={PATHS.catalog} />} />
         <Route path={PATHS.publish} element={<PublishPetPage myPetsPath={PATHS.myPets} />} />
         <Route path={PATHS.myPets} element={<MyPetsPage publishPath={PATHS.publish} editPath={editPath} requestsPath={requestsPath} />} />
+        <Route path={PATHS.favorites} element={<FavoritesPage explorePath={PATHS.catalog} petPath={petPath} />} />
         <Route path={PATHS.myRequests} element={<MyRequestsPage explorePath={PATHS.catalog} petPath={petPath} />} />
         <Route path={PATHS.petRequests} element={<ReceivedRequestsPage myPetsPath={PATHS.myPets} />} />
         <Route path={PATHS.editPet} element={<EditPetPage myPetsPath={PATHS.myPets} />} />

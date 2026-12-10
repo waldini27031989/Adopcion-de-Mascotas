@@ -3,11 +3,13 @@ import { session } from '../session';
 import { canvasImageProcessor } from '../lib/canvasImageProcessor';
 import { createAdoptionService } from './adoptionService';
 import { createAuthService } from './authService';
+import { createFavoriteService } from './favoriteService';
 import { createNoticeService } from './noticeService';
 import { createPetService } from './petService';
 import { createPhotoService } from './photoService';
 
 export type { AdoptionService, RequestRefusal, RequestResult, ResolveRefusal, ResolveResult } from './adoptionService';
+export type { FavoriteResult, FavoriteService } from './favoriteService';
 export type { NoticeService } from './noticeService';
 export type { AuthService, RegisterResult } from './authService';
 export type { AvailabilityResult, PetService, PhotoChange, PublishField, PublishResult } from './petService';
@@ -19,3 +21,4 @@ export const photoService = createPhotoService(persistence, canvasImageProcessor
 export const petService = createPetService(persistence, photoService);
 export const adoptionService = createAdoptionService(persistence);
 export const noticeService = createNoticeService(persistence);
+export const favoriteService = createFavoriteService(persistence);

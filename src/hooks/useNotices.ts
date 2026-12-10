@@ -78,3 +78,9 @@ export function useMyRequests(requesterId: string): MyRequest[] {
     return result.reverse().sort((a, b) => b.request.createdAt.localeCompare(a.request.createdAt));
   }, [requests, pets, photos, users, requesterId]);
 }
+
+/** Ids of the pets the user already asked to adopt, in any state; live across tabs (RN-007, D-31). */
+export function useRequestedPetIds(requesterId: string): ReadonlySet<string> {
+  const requests = usePersistenceValue((db) => db.requests.get());
+  return useMemo(() => new Set(requests.filter((r) => r.requesterId === requesterId).map((r) => r.petId)), [requests, requesterId]);
+}
